@@ -1,0 +1,92 @@
+<v:ToolView xmlns="https://github.com/avaloniaui"
+            xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+            xmlns:vm="using:XamppControl.ViewModels"
+            xmlns:v="using:XamppControl.Views"
+            x:Class="XamppControl.Views.DoctorView"
+            x:DataType="vm:DoctorViewModel">
+
+    <v:ToolView.Styles>
+        <!-- The round mark before a finding: green when fine, amber for a warning, red for a problem -->
+        <Style Selector="Border.mark">
+            <Setter Property="Width" Value="22" />
+            <Setter Property="Height" Value="22" />
+            <Setter Property="CornerRadius" Value="11" />
+            <Setter Property="VerticalAlignment" Value="Top" />
+            <Setter Property="Margin" Value="0,1,0,0" />
+            <Setter Property="Background" Value="{DynamicResource StartBgBrush}" />
+        </Style>
+        <Style Selector="Border.mark TextBlock">
+            <Setter Property="FontSize" Value="12" />
+            <Setter Property="FontWeight" Value="Bold" />
+            <Setter Property="HorizontalAlignment" Value="Center" />
+            <Setter Property="VerticalAlignment" Value="Center" />
+            <Setter Property="Foreground" Value="{DynamicResource StartFgBrush}" />
+        </Style>
+        <Style Selector="Border.mark.advice">
+            <Setter Property="Background" Value="{DynamicResource ControlHoverBrush}" />
+        </Style>
+        <Style Selector="Border.mark.advice TextBlock">
+            <Setter Property="Foreground" Value="{DynamicResource InfoBrush}" />
+        </Style>
+        <Style Selector="Border.mark.warning">
+            <Setter Property="Background" Value="{DynamicResource WarnBgBrush}" />
+        </Style>
+        <Style Selector="Border.mark.warning TextBlock">
+            <Setter Property="Foreground" Value="{DynamicResource WarnBrush}" />
+        </Style>
+        <Style Selector="Border.mark.problem">
+            <Setter Property="Background" Value="{DynamicResource StopBgBrush}" />
+        </Style>
+        <Style Selector="Border.mark.problem TextBlock">
+            <Setter Property="Foreground" Value="{DynamicResource StopFgBrush}" />
+        </Style>
+    </v:ToolView.Styles>
+
+    <Grid RowDefinitions="Auto,*,Auto" Margin="16">
+
+        <!-- The headline, and the button that runs the checks again -->
+        <Grid Grid.Row="0" ColumnDefinitions="*,16,Auto" Margin="0,0,0,12">
+            <StackPanel Grid.Column="0" Spacing="2" VerticalAlignment="Center">
+                <TextBlock Text="{Binding Summary}" FontSize="15" FontWeight="SemiBold" TextWrapping="Wrap" />
+                <TextBlock Classes="muted" FontSize="12" Text="{DynamicResource Doctor.Intro}" TextWrapping="Wrap" />
+            </StackPanel>
+            <Button Grid.Column="2" Classes="accent" Height="34" Padding="16,0" Content="{DynamicResource Doctor.CheckAgain}"
+                    Click="Check_Click" IsEnabled="{Binding IsIdle}" />
+        </Grid>
+
+        <!-- The findings: what was checked, what was found, and the fix where the panel has one -->
+        <Border Grid.Row="1" Classes="card">
+            <ScrollViewer VerticalScrollBarVisibility="Auto">
+                <ItemsControl ItemsSource="{Binding Rows}" IsEnabled="{Binding IsIdle}">
+                    <ItemsControl.ItemTemplate>
+                        <DataTemplate x:DataType="vm:DoctorRow">
+                            <Border BorderBrush="{DynamicResource RowLineBrush}" BorderThickness="0,0,0,1" Padding="14,11">
+                                <Grid ColumnDefinitions="Auto,12,*,16,Auto">
+                                    <Border Grid.Column="0" Classes="mark" Classes.advice="{Binding IsAdvice}"
+                                            Classes.warning="{Binding IsWarning}"
+                                            Classes.problem="{Binding IsProblem}">
+                                        <TextBlock Text="{Binding Mark}" />
+                                    </Border>
+                                    <StackPanel Grid.Column="2" Spacing="2" VerticalAlignment="Center">
+                                        <TextBlock Text="{Binding Title}" FontWeight="SemiBold" />
+                                        <TextBlock Text="{Binding Detail}" FontSize="12" TextWrapping="Wrap"
+                                                   Foreground="{DynamicResource MutedBrush}" />
+                                    </StackPanel>
+                                    <Button Grid.Column="4" Classes="tool" Content="{Binding FixLabel}" IsVisible="{Binding HasFix}"
+                                            Click="Fix_Click" VerticalAlignment="Center" />
+                                </Grid>
+                            </Border>
+                        </DataTemplate>
+                    </ItemsControl.ItemTemplate>
+                </ItemsControl>
+            </ScrollViewer>
+        </Border>
+
+        <Grid Grid.Row="2" ColumnDefinitions="*,16,Auto" Margin="2,12,0,0">
+            <TextBlock Grid.Column="0" Text="{Binding Status}" FontSize="12" TextWrapping="Wrap"
+                       Foreground="{DynamicResource MutedBrush}" VerticalAlignment="Center" />
+            <Button Grid.Column="2" Classes="tool" Height="34" Width="90" Content="{DynamicResource Common.Close}"
+                    x:Name="CloseButton" Click="Close_Click" IsEnabled="{Binding IsIdle}" />
+        </Grid>
+    </Grid>
+</v:ToolView>

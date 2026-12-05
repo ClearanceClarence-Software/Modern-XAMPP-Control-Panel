@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{{title}} · Modern XAMPP Control Panel</title>
+<meta name="description" content="{{description}}">
+<link rel="canonical" href="{{canonical}}">
+<meta property="og:type" content="website">
+<meta property="og:title" content="{{title}} · Modern XAMPP Control Panel">
+<meta property="og:description" content="{{description}}">
+<meta property="og:url" content="{{canonical}}">
+<meta property="og:image" content="{{base}}assets/img/social-preview.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#FB7A24">
+<link rel="icon" href="{{root}}assets/img/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="{{root}}assets/fonts/bricolage-grotesque.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="{{root}}assets/css/site.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to the content</a>
+<header class="bar">
+  <div class="wrap">
+    <a class="brand" href="{{root}}"><img src="{{root}}assets/img/app.svg" alt="" width="30" height="30">Modern XAMPP Control Panel</a>
+    <button class="menu" type="button" aria-expanded="false" aria-controls="nav">Menu</button>
+    <nav class="nav" id="nav" aria-label="Main">
+      <a href="{{root}}features/"{{current:features}}>Features</a>
+      <a href="{{root}}guides/"{{current:guides}}>Guides</a>
+      <a href="{{root}}docs/"{{current:docs}}>Docs</a>
+      <a href="{{root}}changelog/"{{current:changelog}}>Changelog</a>
+    </nav>
+    <a class="btn go small" href="{{root}}download/">Download</a>
+  </div>
+</header>
+<main id="main">
+{{content}}
+</main>
+<footer class="foot">
+  <div class="wrap">
+    <div>
+      <a class="brand" href="{{root}}"><img src="{{root}}assets/img/app.svg" alt="" width="30" height="30">Modern XAMPP Control Panel</a>
+      <p>An unofficial, community project by CC Software. Not affiliated with or endorsed by Apache Friends. XAMPP is a trademark of Apache Friends.</p>
+    </div>
+    <div>
+      <h4>The panel</h4>
+      <a href="{{root}}features/">Features</a>
+      <a href="{{root}}download/">Download</a>
+      <a href="{{root}}changelog/">Changelog</a>
+    </div>
+    <div>
+      <h4>Help</h4>
+      <a href="{{root}}guides/">Guides</a>
+      <a href="{{root}}docs/">Reference</a>
+      <a href="{{repository}}/issues">Report a problem</a>
+    </div>
+    <div>
+      <h4>Source</h4>
+      <a href="{{repository}}">GitHub</a>
+      <a href="{{repository}}/blob/main/LICENSE">MIT license</a>
+      <a href="{{root}}docs/translating/">Translate it</a>
+    </div>
+  </div>
+</footer>
+<script src="{{root}}assets/js/site.js" defer></script>
+</body>
+</html>

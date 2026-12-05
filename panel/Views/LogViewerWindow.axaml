@@ -1,0 +1,13 @@
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:vm="using:XamppControl.ViewModels"
+        xmlns:v="using:XamppControl.Views"
+        x:Class="XamppControl.Views.LogViewerWindow"
+        x:DataType="vm:LogViewerViewModel"
+        Title="{DynamicResource LogViewer.Title}"
+        Width="1040" Height="640" MinWidth="760" MinHeight="420"
+        WindowStartupLocation="CenterOwner">
+
+    <!-- The window only frames the view; the Modern layout shows the same view as a page -->
+    <v:LogViewerView x:Name="View" />
+</Window>

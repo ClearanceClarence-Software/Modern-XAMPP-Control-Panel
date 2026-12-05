@@ -1,11 +1,11 @@
 # Translating Modern XAMPP Control Panel
 
-Every piece of text the panel shows lives in one JSON file per language in `Lang/`. `Lang/en.json` is the source
+Every piece of text the panel shows lives in one JSON file per language in `panel/Lang/`. `panel/Lang/en.json` is the source
 of truth; a translation is a copy of it with the right-hand sides translated.
 
 ## Add or improve a language
 
-1. Copy `Lang/en.json` to `Lang/<code>.json`, where `<code>` is the language code Windows uses: `de`, `fr`, `es`,
+1. Copy `panel/Lang/en.json` to `panel/Lang/<code>.json`, where `<code>` is the language code Windows uses: `de`, `fr`, `es`,
    `pt-BR`, `nb`... A plain language code (`de`) serves every region (`de-AT`, `de-CH`) unless a more specific file
    exists.
 2. Set `"$name"` to the language's own name, as it should appear in Config (`"Deutsch"`, `"Norsk bokmål"`).
@@ -13,7 +13,7 @@ of truth; a translation is a copy of it with the right-hand sides translated.
 4. Try it without building: put the file in a `lang` folder next to `XamppControl.exe` (or in
    `%AppData%\XamppControl\lang`), start the panel, and choose the language under **Config › Language**. Open
    windows switch at once.
-5. Send a pull request with the file in `Lang/`. `dotnet test XamppControl.slnx` checks it (see below).
+5. Send a pull request with the file in `panel/Lang/`. `dotnet test XamppControl.slnx` checks it (see below).
 
 You don't have to translate everything. A key you leave out, or delete, shows in English.
 
@@ -42,7 +42,7 @@ own wording.
 ## For developers
 
 - XAML: `Text="{DynamicResource Area.Key}"`. Code: `Loc.T("Area.Key")`, `Loc.T("Area.Key", value)`,
-  `Loc.Plural("Area.Key", count)`. Add the English text to `Lang/en.json` in the same change.
+  `Loc.Plural("Area.Key", count)`. Add the English text to `panel/Lang/en.json` in the same change.
 - Keys are `Area.PascalCaseWords`, where the area is the window or feature (`Main`, `Sites`, `Updates`,
   `Common` for text shared by several windows).
 - Never build a sentence from translated fragments; give it one key with placeholders, so translators can reorder.

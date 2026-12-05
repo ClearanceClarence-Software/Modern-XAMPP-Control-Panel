@@ -9,7 +9,8 @@ namespace XamppControl.Tests;
 /// </summary>
 public sealed partial class LocalizationTests
 {
-    private static readonly string _root = FindRepositoryRoot();
+    // The panel's own folder: its views, language files and code.
+    private static readonly string _root = Path.Combine(FindRepositoryRoot(), "panel");
     private static readonly Dictionary<string, string> _english = ReadLanguage("en");
 
     [Fact]

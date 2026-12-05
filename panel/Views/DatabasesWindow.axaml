@@ -1,0 +1,13 @@
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:vm="using:XamppControl.ViewModels"
+        xmlns:v="using:XamppControl.Views"
+        x:Class="XamppControl.Views.DatabasesWindow"
+        x:DataType="vm:DatabasesViewModel"
+        Title="{DynamicResource Common.Databases}"
+        Width="900" Height="600" MinWidth="740" MinHeight="480"
+        WindowStartupLocation="CenterOwner">
+
+    <!-- The window only frames the view; the Modern layout shows the same view as a page -->
+    <v:DatabasesView x:Name="View" />
+</Window>

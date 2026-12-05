@@ -6,7 +6,7 @@ Certum Open Source Code Signing certificate whose key lives in Certum's cloud, r
 
 ## Making a release
 
-1. Set `<Version>` in `XamppControl.csproj` and add the version's section to `CHANGELOG.md`:
+1. Set `<Version>` in `panel\XamppControl.csproj` and add the version's section to `CHANGELOG.md` (and, for a release that deserves more than the list, a post in `docs\releases\v<version>.md`, which then becomes the release notes):
 
    ```markdown
    ## [0.2.2] - 2026-11-02

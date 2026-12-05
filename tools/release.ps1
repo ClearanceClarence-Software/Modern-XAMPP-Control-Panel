@@ -5,13 +5,17 @@
 
 .DESCRIPTION
     Run from anywhere; the script works in the repository root. Steps:
-      1. reads the version from XamppControl.csproj and its section from CHANGELOG.md,
+      1. reads the version from panel\XamppControl.csproj and its section from CHANGELOG.md,
       2. checks formatting, runs the tests and publishes the self-contained single-file exe,
       3. with -Sign, signs it with the code-signing certificate in your certificate store (Certum through
          SimplySign Desktop, which must be running and logged in) and verifies the signature,
       4. zips the exe and writes a SHA-256 file next to it in artifacts\,
-      5. with -Upload, creates a draft release for the tag (or updates the existing draft) with the changelog
-         section as its notes. Publish it by hand on GitHub when you're ready.
+      5. with -Upload, creates a draft release for the tag (or updates the existing draft). Its notes are
+         docs\releases\v<version>.md when that file exists, otherwise the version's changelog section.
+         Publish it by hand on GitHub when you're ready.
+
+    Before building it warns about what would make the release look unfinished: uncommitted changes, and
+    pictures the README shows that are not in docs\assets\screenshots.
 
 .PARAMETER Sign
     Sign XamppControl.exe before packaging. Without it the build is unsigned and the notes say so.
@@ -47,7 +51,7 @@ function Write-Step([string] $text) {
 }
 
 function Get-ProjectVersion {
-    [xml] $project = Get-Content (Join-Path $repoRoot 'XamppControl.csproj')
+    [xml] $project = Get-Content (Join-Path $repoRoot 'panel\XamppControl.csproj')
     $version = ($project.Project.PropertyGroup | ForEach-Object { $_.Version } | Where-Object { $_ }) | Select-Object -First 1
     if ($version -notmatch '^\d+\.\d+\.\d+$') {
         throw "XamppControl.csproj has no <Version> like 1.2.3 (found '$version')."
@@ -71,6 +75,35 @@ function Get-ChangelogSection([string] $version) {
         throw "CHANGELOG.md has no section for $version. Add '## [$version] - <date>' first."
     }
     return $text
+}
+
+# The notes of the release: a post written for it when there is one, otherwise the changelog's section.
+function Get-ReleaseNotes([string] $tag, [string] $changelogSection) {
+    $post = Join-Path $repoRoot "docs\releases\$tag.md"
+    if (Test-Path $post) {
+        Write-Host "Release notes: docs\releases\$tag.md"
+        return (Get-Content $post -Raw).Trim()
+    }
+    Write-Host 'Release notes: the changelog section'
+    return $changelogSection
+}
+
+# Things that don't stop a build but would make the release look unfinished.
+function Test-ReleaseReadiness {
+    $pending = git status --porcelain 2>$null
+    if ($pending) {
+        Write-Warning "There are uncommitted changes. The exe is built from your folder, but the tag points at main."
+    }
+
+    $readme = Get-Content (Join-Path $repoRoot 'README.md') -Raw
+    $missing = [regex]::Matches($readme, 'src="(docs/assets/[^"]+)"') |
+        ForEach-Object { $_.Groups[1].Value } |
+        Sort-Object -Unique |
+        Where-Object { -not (Test-Path (Join-Path $repoRoot $_)) }
+    if ($missing) {
+        Write-Warning "The README shows pictures that don't exist yet (run tools\screenshots.ps1 and tools\brand.ps1):"
+        $missing | ForEach-Object { Write-Warning "  $_" }
+    }
 }
 
 function Find-SignTool {
@@ -105,6 +138,7 @@ $version = Get-ProjectVersion
 $tag = "v$version"
 $changelog = Get-ChangelogSection $version
 Write-Host "Releasing Modern XAMPP Control Panel $tag" -ForegroundColor Green
+Test-ReleaseReadiness
 
 Write-Step 'Checking formatting'
 dotnet format XamppControl.slnx --verify-no-changes
@@ -115,9 +149,9 @@ dotnet test XamppControl.slnx --configuration Release
 if ($LASTEXITCODE -ne 0) { throw 'Tests failed.' }
 
 Write-Step 'Publishing'
-$publishDir = Join-Path $repoRoot 'bin\publish\win-x64'
+$publishDir = Join-Path $repoRoot 'panel\bin\publish\win-x64'
 if (Test-Path $publishDir) { Remove-Item $publishDir -Recurse -Force }
-dotnet publish XamppControl.csproj -p:PublishProfile=win-x64 -p:Version=$version
+dotnet publish panel\XamppControl.csproj -p:PublishProfile=win-x64 -p:Version=$version
 if ($LASTEXITCODE -ne 0) { throw 'dotnet publish failed.' }
 $exe = Join-Path $publishDir 'XamppControl.exe'
 
@@ -150,7 +184,7 @@ $hashFile = "$zip.sha256"
 Write-Host "$zip"
 Write-Host "SHA-256 $hash"
 
-$notes = $changelog
+$notes = Get-ReleaseNotes $tag $changelog
 if ($signedBy) {
     # The signer's name is deliberately left out of the public release notes.
     $notes += "`n`n> XamppControl.exe is code-signed."
@@ -180,10 +214,10 @@ if ($LASTEXITCODE -eq 0) {
         throw "Release $tag is already published. Bump the version instead of replacing a published build."
     }
     gh release upload $tag $zip $hashFile --repo $repository --clobber
-    gh release edit $tag --repo $repository --notes-file $notesFile
+    gh release edit $tag --repo $repository --title "Modern XAMPP Control Panel $version" --notes-file $notesFile
 }
 else {
-    gh release create $tag $zip $hashFile --repo $repository --draft --title "$tag" --notes-file $notesFile --target main
+    gh release create $tag $zip $hashFile --repo $repository --draft --title "Modern XAMPP Control Panel $version" --notes-file $notesFile --target main
 }
 if ($LASTEXITCODE -ne 0) { throw 'Uploading to GitHub failed.' }
 

@@ -382,4 +382,28 @@ public sealed class ToolsTests : IDisposable
         Assert.Equal(8081, PortConflicts.FirstFree([8080, 8081], listeners));
         Assert.Null(PortConflicts.FirstFree([8080], listeners));
     }
+
+    [Theory]
+    [InlineData("Modern", AppLayout.Modern)]
+    [InlineData("modern", AppLayout.Modern)]
+    [InlineData("Classic", AppLayout.Classic)]
+    [InlineData("Sidebar", AppLayout.Classic)]
+    [InlineData("", AppLayout.Classic)]
+    [InlineData(null, AppLayout.Classic)]
+    public void AppLayout_Normalize_KnowsModernAndFallsBackToClassic(string? stored, string expected) =>
+        Assert.Equal(expected, AppLayout.Normalize(stored));
+
+    [Fact]
+    public void AppSettings_KeepTheLayoutThroughCloneAndCopy()
+    {
+        var settings = new AppSettings();
+        Assert.Equal(AppLayout.Classic, settings.Layout);
+
+        AppSettings edited = settings.Clone();
+        edited.Layout = AppLayout.Modern;
+        settings.CopyFrom(edited);
+
+        Assert.Equal(AppLayout.Modern, settings.Layout);
+        Assert.Equal(AppLayout.Modern, settings.Clone().Layout);
+    }
 }

@@ -1045,9 +1045,13 @@ The call site then reads `KillTreeQuietly(process);` with no `try` in sight. `Fi
 
 The tool windows share one shape: a list on the left, the chosen entry's details and actions on the right (Netstat, Databases), or a side list with the content beside it (Logs). Build a new window from the same parts instead of inventing a look for it.
 
+### A tool is a view, and its window only frames it
+
+Sites, CMS, Databases, Logs, Netstat, PHP settings and Versions are each a `ToolView` (`panel\Views\SitesView.axaml`): the markup and every click handler. `SitesWindow` holds nothing but that view, and the Modern layout (`ModernShell`) shows the same view as a page. So a tool is written once and works in both layouts. In a view, do not reach for the window: use the base class's `Owner` for a dialog's owner, `StorageProvider` and `Clipboard` for pickers and copying, and `Close()` for a Close button (name the button `CloseButton`; it is hidden on a page). Loading goes in `OnShownAsync`, stopping timers and watchers in `OnHidden`, and `IsBusy` says when the view must not be closed or left. A new tool gets a view, a window of a few lines, a sidebar entry in `ModernShell.axaml` and a line in its `CreatePage`.
+
 ### A look used by two windows lives in the theme
 
-`Styles\Theme.axaml` holds what more than one window uses: `ListBox.rows` (a list with an accent bar on the chosen entry), `Border.tag` (a small gray label beside a name), `Button.seg` (a segment of a switch), `Button.wide` and `Button.end` (the full-width actions of a detail pane), `TextBlock.field` (a field name). A window's own `<Window.Styles>` is for what only that window draws: Netstat's port labels, the Logs window's level labels and timeline bars. When a second window needs a style, move it to the theme; do not copy it.
+`panel\Styles\Theme.axaml` holds what more than one window uses: `ListBox.rows` (a list with an accent bar on the chosen entry), `Border.tag` (a small gray label beside a name), `Button.seg` (a segment of a switch), `Button.wide` and `Button.end` (the full-width actions of a detail pane), `TextBlock.field` (a field name). A window's own `<Window.Styles>` is for what only that window draws: Netstat's port labels, the Logs window's level labels and timeline bars. When a second window needs a style, move it to the theme; do not copy it.
 
 ### Colors come from the theme's brushes
 

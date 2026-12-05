@@ -1,0 +1,13 @@
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:vm="using:XamppControl.ViewModels"
+        xmlns:v="using:XamppControl.Views"
+        x:Class="XamppControl.Views.PhpSettingsWindow"
+        x:DataType="vm:PhpSettingsViewModel"
+        Title="{DynamicResource PhpSettings.Title}"
+        Width="960" Height="680" MinWidth="780" MinHeight="480"
+        WindowStartupLocation="CenterOwner">
+
+    <!-- The window only frames the view; the Modern layout shows the same view as a page -->
+    <v:PhpSettingsView x:Name="View" />
+</Window>

@@ -1,0 +1,80 @@
+<v:ToolView xmlns="https://github.com/avaloniaui"
+            xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+            xmlns:vm="using:XamppControl.ViewModels"
+            xmlns:v="using:XamppControl.Views"
+            x:Class="XamppControl.Views.CmsView"
+            x:DataType="vm:CmsViewModel">
+
+    <v:ToolView.Styles>
+        <Style Selector="v|Glyph.cms">
+            <Setter Property="Foreground" Value="{DynamicResource LinkBrush}" />
+        </Style>
+    </v:ToolView.Styles>
+
+    <Grid RowDefinitions="Auto,*,Auto" Margin="16">
+
+        <!-- What the window is for, and the way to a new site -->
+        <Grid Grid.Row="0" ColumnDefinitions="*,16,Auto" Margin="0,0,0,12">
+            <TextBlock Grid.Column="0" Text="{DynamicResource Cms.Intro}" TextWrapping="Wrap" VerticalAlignment="Center" />
+            <Button Grid.Column="2" Classes="accent" Height="34" Padding="16,0" Content="{DynamicResource Cms.NewSite}"
+                    Click="NewSite_Click" IsEnabled="{Binding IsIdle}"
+                    ToolTip.Tip="{DynamicResource Cms.NewSiteTip}" />
+        </Grid>
+
+        <!-- The sites that run a system -->
+        <Border Grid.Row="1" Classes="card">
+            <Panel>
+                <ScrollViewer VerticalScrollBarVisibility="Auto">
+                    <ItemsControl ItemsSource="{Binding Sites}" IsEnabled="{Binding IsIdle}">
+                        <ItemsControl.ItemTemplate>
+                            <DataTemplate x:DataType="vm:SiteRow">
+                                <Border BorderBrush="{DynamicResource RowLineBrush}" BorderThickness="0,0,0,1" Padding="14,10">
+                                    <Grid ColumnDefinitions="Auto,12,*,12,Auto,16,Auto">
+                                        <Border Grid.Column="0" Width="36" Height="36" CornerRadius="9"
+                                                Background="{DynamicResource UpdatePillBrush}" VerticalAlignment="Center">
+                                            <v:Glyph Classes="cms" Width="18" Height="18" Data="{StaticResource IconCms}"
+                                                     Tint="{StaticResource IconCmsTint}" />
+                                        </Border>
+                                        <StackPanel Grid.Column="2" VerticalAlignment="Center" Spacing="1" ClipToBounds="True">
+                                            <TextBlock Text="{Binding Host}" FontSize="14" FontWeight="SemiBold"
+                                                       TextTrimming="CharacterEllipsis" />
+                                            <TextBlock Classes="mono" Text="{Binding Folder}" FontSize="11"
+                                                       Foreground="{DynamicResource FaintBrush}" TextTrimming="CharacterEllipsis" />
+                                        </StackPanel>
+                                        <Border Grid.Column="4" Classes="tag">
+                                            <TextBlock Text="{Binding SystemLabel}" />
+                                        </Border>
+                                        <StackPanel Grid.Column="6" Orientation="Horizontal" Spacing="6" VerticalAlignment="Center">
+                                            <Button Classes="tool" Content="{Binding AdminLabel}" Command="{Binding AdminCommand}"
+                                                    ToolTip.Tip="{Binding AdminTip}" />
+                                            <Button Classes="tool" Content="{DynamicResource Common.Open}" Command="{Binding OpenCommand}"
+                                                    ToolTip.Tip="{Binding Url}" />
+                                            <Button Classes="tool" Content="{DynamicResource Common.Editor}" Command="{Binding EditorCommand}"
+                                                    ToolTip.Tip="{DynamicResource Sites.OpenTheFolderInTheTip}" />
+                                            <Button Classes="tool" Content="{DynamicResource Sites.Terminal}" Command="{Binding TerminalCommand}"
+                                                    ToolTip.Tip="{DynamicResource Sites.CommandPromptInTheFolderTip}" />
+                                            <Button Classes="tool end" Content="{DynamicResource Cms.Delete}" Click="Delete_Click"
+                                                    ToolTip.Tip="{DynamicResource Cms.DeleteTip}" />
+                                        </StackPanel>
+                                    </Grid>
+                                </Border>
+                            </DataTemplate>
+                        </ItemsControl.ItemTemplate>
+                    </ItemsControl>
+                </ScrollViewer>
+                <TextBlock Text="{DynamicResource Cms.NoSitesYet}" IsVisible="{Binding IsEmpty}" TextWrapping="Wrap"
+                           TextAlignment="Center" Foreground="{DynamicResource MutedBrush}" HorizontalAlignment="Center"
+                           VerticalAlignment="Center" MaxWidth="460" Margin="32" />
+            </Panel>
+        </Border>
+
+        <Grid Grid.Row="2" ColumnDefinitions="*,16,Auto,16,Auto" Margin="2,12,0,0">
+            <TextBlock Grid.Column="0" Text="{Binding Status}" FontSize="12" TextWrapping="Wrap"
+                       Foreground="{DynamicResource MutedBrush}" VerticalAlignment="Center" />
+            <TextBlock Grid.Column="2" Text="{Binding Summary}" FontSize="12" Foreground="{DynamicResource MutedBrush}"
+                       VerticalAlignment="Center" />
+            <Button Grid.Column="4" Classes="tool" Height="34" Width="90" Content="{DynamicResource Common.Close}" x:Name="CloseButton" Click="Close_Click"
+                    IsEnabled="{Binding IsIdle}" />
+        </Grid>
+    </Grid>
+</v:ToolView>

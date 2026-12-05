@@ -1,0 +1,347 @@
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:vm="using:XamppControl.ViewModels"
+        xmlns:wp="using:XamppControl.Cms"
+        x:Class="XamppControl.Views.NewCmsSiteWindow"
+        x:DataType="vm:NewCmsSiteViewModel"
+        Title="{DynamicResource NewSite.Title}"
+        Width="640" Height="820" MinWidth="560" MinHeight="520"
+        WindowStartupLocation="CenterOwner">
+
+    <Window.Styles>
+        <!-- A group of the form: a card with a small heading -->
+        <Style Selector="Border.group">
+            <Setter Property="Padding" Value="16,13,16,15" />
+        </Style>
+        <Style Selector="TextBlock.heading">
+            <Setter Property="FontSize" Value="11" />
+            <Setter Property="FontWeight" Value="SemiBold" />
+            <Setter Property="Foreground" Value="{DynamicResource MutedBrush}" />
+            <Setter Property="Margin" Value="0,0,0,8" />
+        </Style>
+        <Style Selector="TextBlock.label">
+            <Setter Property="FontSize" Value="12" />
+            <Setter Property="Foreground" Value="{DynamicResource MutedBrush}" />
+            <Setter Property="Margin" Value="0,0,0,4" />
+        </Style>
+        <Style Selector="TextBlock.note">
+            <Setter Property="FontSize" Value="12" />
+            <Setter Property="Foreground" Value="{DynamicResource FaintBrush}" />
+            <Setter Property="TextWrapping" Value="Wrap" />
+        </Style>
+        <Style Selector="TextBox.code">
+            <Setter Property="FontFamily" Value="Cascadia Mono, Consolas, Courier New" />
+            <Setter Property="FontSize" Value="12" />
+        </Style>
+
+        <!-- The label beside a version: green for the latest, amber for unfinished builds -->
+        <Style Selector="Border.tag.latest">
+            <Setter Property="Background" Value="{DynamicResource StartBgBrush}" />
+        </Style>
+        <Style Selector="Border.tag.latest TextBlock">
+            <Setter Property="Foreground" Value="{DynamicResource StartFgBrush}" />
+        </Style>
+        <Style Selector="Border.tag.pre">
+            <Setter Property="Background" Value="{DynamicResource WarnBgBrush}" />
+        </Style>
+        <Style Selector="Border.tag.pre TextBlock">
+            <Setter Property="Foreground" Value="{DynamicResource WarnBrush}" />
+        </Style>
+
+        <!-- The mark before a step: a ring while it waits or runs, a filled disc when it is done or failed -->
+        <Style Selector="Border.mark">
+            <Setter Property="Width" Value="20" />
+            <Setter Property="Height" Value="20" />
+            <Setter Property="CornerRadius" Value="10" />
+            <Setter Property="VerticalAlignment" Value="Top" />
+        </Style>
+        <Style Selector="Border.mark TextBlock">
+            <Setter Property="FontSize" Value="12" />
+            <Setter Property="FontWeight" Value="Bold" />
+            <Setter Property="HorizontalAlignment" Value="Center" />
+            <Setter Property="VerticalAlignment" Value="Center" />
+        </Style>
+        <Style Selector="TextBlock.step.waiting">
+            <Setter Property="Foreground" Value="{DynamicResource FaintBrush}" />
+        </Style>
+        <Style Selector="TextBlock.stepnote.failed">
+            <Setter Property="Foreground" Value="{DynamicResource StopFgBrush}" />
+        </Style>
+
+        <Style Selector="TextBlock.donenote.warning">
+            <Setter Property="Foreground" Value="{DynamicResource WarnBrush}" />
+        </Style>
+        <Style Selector="Button.copy">
+            <Setter Property="Height" Value="26" />
+            <Setter Property="Padding" Value="9,0" />
+            <Setter Property="FontSize" Value="12" />
+        </Style>
+    </Window.Styles>
+
+    <Panel Margin="16">
+
+        <!-- 1 · The form. A name is enough; every other field follows it until it is typed into. -->
+        <Grid RowDefinitions="*,Auto,Auto" IsVisible="{Binding IsForm}">
+            <ScrollViewer Grid.Row="0" VerticalScrollBarVisibility="Auto">
+                <StackPanel Spacing="12" Margin="0,0,4,0">
+
+                    <Border Classes="card group">
+                        <StackPanel>
+                            <TextBlock Classes="heading" Text="{DynamicResource NewSite.GroupSite}" />
+                            <Grid ColumnDefinitions="*,10,*" RowDefinitions="Auto,Auto,10,Auto,Auto">
+                                <TextBlock Grid.Row="0" Grid.Column="0" Classes="label" Text="{DynamicResource NewSite.Name}" />
+                                <TextBox x:Name="NameBox" Grid.Row="1" Grid.Column="0" Text="{Binding Name}"
+                                         PlaceholderText="{DynamicResource NewSite.NamePlaceholder}" />
+                                <TextBlock Grid.Row="0" Grid.Column="2" Classes="label" Text="{DynamicResource NewSite.SiteTitle}" />
+                                <TextBox Grid.Row="1" Grid.Column="2" Text="{Binding Title}" />
+
+                                <TextBlock Grid.Row="3" Grid.Column="0" Classes="label" Text="{DynamicResource NewSite.Address}" />
+                                <TextBox Grid.Row="4" Grid.Column="0" Classes="code" Text="{Binding Address, Mode=OneWay}" IsReadOnly="True"
+                                         Focusable="False" />
+                                <TextBlock Grid.Row="3" Grid.Column="2" Classes="label" Text="{DynamicResource NewSite.Folder}" />
+                                <Grid Grid.Row="4" Grid.Column="2" ColumnDefinitions="*,6,Auto">
+                                    <TextBox Grid.Column="0" Classes="code" Text="{Binding Folder}" />
+                                    <Button Grid.Column="2" Classes="tool" Content="{DynamicResource Common.Browse}" Click="Browse_Click" />
+                                </Grid>
+                            </Grid>
+                        </StackPanel>
+                    </Border>
+
+                    <Border Classes="card group">
+                        <StackPanel>
+                            <TextBlock Classes="heading" Text="{DynamicResource NewSite.GroupSystem}" />
+                            <Grid ColumnDefinitions="4*,10,5*,10,5*" RowDefinitions="Auto,Auto">
+                                <TextBlock Grid.Row="0" Grid.Column="0" Classes="label" Text="{DynamicResource NewSite.System}" />
+                                <ComboBox Grid.Row="1" Grid.Column="0" ItemsSource="{Binding Systems}" SelectedItem="{Binding ChosenSystem}"
+                                          HorizontalAlignment="Stretch" />
+                                <TextBlock Grid.Row="0" Grid.Column="2" Classes="label" Text="{DynamicResource NewSite.Version}" />
+                                <ComboBox x:Name="VersionBox" Grid.Row="1" Grid.Column="2" ItemsSource="{Binding Releases}"
+                                          SelectedItem="{Binding Release}" HorizontalAlignment="Stretch" MaxDropDownHeight="420">
+                                    <ComboBox.ItemTemplate>
+                                        <DataTemplate x:DataType="wp:CmsRelease">
+                                            <StackPanel Orientation="Horizontal" Spacing="8">
+                                                <TextBlock Text="{Binding Label}" VerticalAlignment="Center" />
+                                                <Border Classes="tag" Classes.latest="{Binding IsLatest}" Classes.pre="{Binding IsPrerelease}"
+                                                        IsVisible="{Binding HasChannelText}">
+                                                    <TextBlock Text="{Binding ChannelText}" />
+                                                </Border>
+                                            </StackPanel>
+                                        </DataTemplate>
+                                    </ComboBox.ItemTemplate>
+                                </ComboBox>
+                                <TextBlock Grid.Row="0" Grid.Column="4" Classes="label" Text="{DynamicResource NewSite.Language}"
+                                           IsVisible="{Binding IsFullInstall}" />
+                                <ComboBox Grid.Row="1" Grid.Column="4" ItemsSource="{Binding Languages}" SelectedItem="{Binding Language}"
+                                          HorizontalAlignment="Stretch" MaxDropDownHeight="420" IsVisible="{Binding IsFullInstall}" />
+                            </Grid>
+                            <TextBlock Classes="note" Text="{Binding VersionNote}" Margin="0,8,0,0" />
+                            <!-- For a system that finishes in its own installer: what the panel does, and what is left -->
+                            <TextBlock Text="{Binding SystemNote}" IsVisible="{Binding HasSystemNote}" FontSize="12" TextWrapping="Wrap"
+                                       Foreground="{DynamicResource MutedBrush}" Margin="0,6,0,0" />
+                        </StackPanel>
+                    </Border>
+
+                    <Border Classes="card group">
+                        <StackPanel>
+                            <TextBlock Classes="heading" Text="{DynamicResource NewSite.GroupDatabase}" />
+                            <Grid ColumnDefinitions="6*,10,5*,10,3*" RowDefinitions="Auto,Auto">
+                                <TextBlock Grid.Row="0" Grid.Column="0" Classes="label" Text="{DynamicResource NewSite.DatabaseName}" />
+                                <TextBox Grid.Row="1" Grid.Column="0" Classes="code" Text="{Binding Database}" />
+                                <TextBlock Grid.Row="0" Grid.Column="2" Classes="label" Text="{DynamicResource NewSite.DatabaseUser}" />
+                                <TextBox Grid.Row="1" Grid.Column="2" Classes="code" Text="{Binding DatabaseUser}"
+                                         IsEnabled="{Binding CreatesUser}" />
+                                <!-- Asked by the system's own installer when the panel doesn't install it -->
+                                <TextBlock Grid.Row="0" Grid.Column="4" Classes="label" Text="{DynamicResource NewSite.TablePrefix}"
+                                           IsVisible="{Binding IsFullInstall}" />
+                                <TextBox Grid.Row="1" Grid.Column="4" Classes="code" Text="{Binding TablePrefix}"
+                                         IsVisible="{Binding IsFullInstall}" />
+                            </Grid>
+                            <CheckBox IsChecked="{Binding CreatesUser}" Margin="0,10,0,0">
+                                <StackPanel>
+                                    <TextBlock Text="{DynamicResource NewSite.CreateUser}" />
+                                    <TextBlock Classes="note" Text="{DynamicResource NewSite.CreateUserNote}" />
+                                </StackPanel>
+                            </CheckBox>
+                        </StackPanel>
+                    </Border>
+
+                    <Border Classes="card group" IsVisible="{Binding IsFullInstall}">
+                        <StackPanel>
+                            <TextBlock Classes="heading" Text="{DynamicResource NewSite.GroupLogin}" />
+                            <Grid ColumnDefinitions="*,10,*" RowDefinitions="Auto,Auto,10,Auto,Auto">
+                                <TextBlock Grid.Row="0" Grid.Column="0" Classes="label" Text="{DynamicResource NewSite.Username}" />
+                                <TextBox Grid.Row="1" Grid.Column="0" Text="{Binding AdminUser}" />
+                                <TextBlock Grid.Row="0" Grid.Column="2" Classes="label" Text="{DynamicResource NewSite.Email}" />
+                                <TextBox Grid.Row="1" Grid.Column="2" Text="{Binding AdminEmail}" />
+
+                                <TextBlock Grid.Row="3" Grid.Column="0" Grid.ColumnSpan="3" Classes="label"
+                                           Text="{DynamicResource NewSite.Password}" />
+                                <Grid Grid.Row="4" Grid.Column="0" Grid.ColumnSpan="3" ColumnDefinitions="*,6,Auto,6,Auto">
+                                    <TextBox Grid.Column="0" Classes="code" Text="{Binding AdminPassword}" />
+                                    <Button Grid.Column="2" Classes="tool" Content="{DynamicResource NewSite.NewPassword}"
+                                            Click="NewPassword_Click" ToolTip.Tip="{DynamicResource NewSite.NewPasswordTip}" />
+                                    <Button Grid.Column="4" Classes="tool" Content="{DynamicResource Common.Copy}" Click="CopyPassword_Click" />
+                                </Grid>
+                            </Grid>
+                        </StackPanel>
+                    </Border>
+                </StackPanel>
+            </ScrollViewer>
+
+            <TextBlock Grid.Row="1" Text="{Binding Problem}" IsVisible="{Binding HasProblem}" TextWrapping="Wrap"
+                       Foreground="{DynamicResource StopFgBrush}" Margin="2,10,0,0" />
+
+            <Grid Grid.Row="2" ColumnDefinitions="Auto,16,Auto,*,Auto,8,Auto" Margin="0,12,0,0">
+                <CheckBox Grid.Column="0" IsChecked="{Binding IsDebug}" Content="{DynamicResource NewSite.DebugMode}"
+                          ToolTip.Tip="{DynamicResource NewSite.DebugModeTip}" IsVisible="{Binding IsFullInstall}" />
+                <CheckBox Grid.Column="2" IsChecked="{Binding OpensWhenDone}" Content="{DynamicResource NewSite.OpenWhenDone}" />
+                <Button Grid.Column="4" Classes="tool" Height="34" Content="{DynamicResource Common.Cancel}" Click="Close_Click" />
+                <Button Grid.Column="6" Classes="accent" Height="34" Padding="16,0" Content="{Binding InstallLabel}"
+                        Click="Install_Click" IsEnabled="{Binding CanInstall}" />
+            </Grid>
+        </Grid>
+
+        <!-- 2 · The steps, as they run -->
+        <Grid RowDefinitions="Auto,*,Auto" IsVisible="{Binding IsInstalling}">
+            <Border Grid.Row="0" Classes="card group">
+                <StackPanel Spacing="9">
+                    <Grid ColumnDefinitions="*,12,Auto">
+                        <TextBlock Grid.Column="0" Text="{Binding Heading}" FontSize="14" FontWeight="SemiBold"
+                                   TextTrimming="CharacterEllipsis" />
+                        <TextBlock Grid.Column="2" Text="{Binding ProgressText}" Foreground="{DynamicResource MutedBrush}"
+                                   VerticalAlignment="Center" />
+                    </Grid>
+                    <ProgressBar Height="6" Minimum="0" Maximum="100" Value="{Binding ProgressValue}"
+                                 Foreground="{DynamicResource AccentBrush}" />
+                </StackPanel>
+            </Border>
+
+            <Border Grid.Row="1" Classes="card" Margin="0,12,0,0">
+                <ScrollViewer VerticalScrollBarVisibility="Auto">
+                    <ItemsControl ItemsSource="{Binding Steps}" Margin="16,6">
+                        <ItemsControl.ItemTemplate>
+                            <DataTemplate x:DataType="vm:CmsStepRow">
+                                <Border BorderBrush="{DynamicResource RowLineBrush}" BorderThickness="0,0,0,1" Padding="0,10">
+                                    <Grid ColumnDefinitions="20,12,*">
+                                        <Panel Grid.Column="0">
+                                            <Border Classes="mark" BorderBrush="{DynamicResource ControlBorderBrush}" BorderThickness="1.5"
+                                                    IsVisible="{Binding IsWaiting}" />
+                                            <Border Classes="mark" BorderBrush="{DynamicResource AccentBrush}" BorderThickness="2.5"
+                                                    IsVisible="{Binding IsRunning}" />
+                                            <Border Classes="mark" Background="{DynamicResource StartBgBrush}" IsVisible="{Binding IsDone}">
+                                                <TextBlock Text="✓" Foreground="{DynamicResource StartFgBrush}" />
+                                            </Border>
+                                            <Border Classes="mark" Background="{DynamicResource StopBgBrush}" IsVisible="{Binding IsFailed}">
+                                                <TextBlock Text="✕" Foreground="{DynamicResource StopFgBrush}" />
+                                            </Border>
+                                        </Panel>
+                                        <StackPanel Grid.Column="2" Spacing="1">
+                                            <TextBlock Classes="step" Classes.waiting="{Binding IsWaiting}" Text="{Binding Title}"
+                                                       FontWeight="SemiBold" TextWrapping="Wrap" />
+                                            <TextBlock Classes="stepnote" Classes.failed="{Binding IsFailed}" Text="{Binding Detail}"
+                                                       IsVisible="{Binding HasDetail}" FontSize="12" TextWrapping="Wrap"
+                                                       Foreground="{DynamicResource MutedBrush}" />
+                                        </StackPanel>
+                                    </Grid>
+                                </Border>
+                            </DataTemplate>
+                        </ItemsControl.ItemTemplate>
+                    </ItemsControl>
+                </ScrollViewer>
+            </Border>
+
+            <Grid Grid.Row="2" ColumnDefinitions="*,12,Auto,8,Auto" Margin="2,12,0,0">
+                <TextBlock Grid.Column="0" Text="{Binding StartedNote}" FontSize="12" TextWrapping="Wrap" VerticalAlignment="Center"
+                           Foreground="{DynamicResource MutedBrush}" />
+                <Button Grid.Column="2" Classes="tool" Height="34" Content="{DynamicResource NewSite.BackToForm}" Click="Back_Click"
+                        IsVisible="{Binding IsFailed}" />
+                <Button Grid.Column="4" Classes="tool" Height="34" Content="{DynamicResource Common.Cancel}" Click="Cancel_Click"
+                        IsVisible="{Binding IsRunning}" ToolTip.Tip="{DynamicResource NewSite.CancelTip}" />
+            </Grid>
+        </Grid>
+
+        <!-- 3 · Done: the logins, and the ways in -->
+        <Grid RowDefinitions="*,Auto" IsVisible="{Binding IsDone}">
+            <ScrollViewer Grid.Row="0" VerticalScrollBarVisibility="Auto">
+                <StackPanel Spacing="12" Margin="0,0,4,0">
+                    <Border Classes="card group">
+                        <Grid ColumnDefinitions="Auto,14,*">
+                            <Border Grid.Column="0" Width="44" Height="44" CornerRadius="22" Background="{DynamicResource StartBgBrush}">
+                                <TextBlock Text="✓" FontSize="22" FontWeight="Bold" Foreground="{DynamicResource StartFgBrush}"
+                                           HorizontalAlignment="Center" VerticalAlignment="Center" />
+                            </Border>
+                            <StackPanel Grid.Column="2" VerticalAlignment="Center" Spacing="2">
+                                <TextBlock Text="{Binding DoneTitle}" FontSize="16" FontWeight="Bold" TextWrapping="Wrap" />
+                                <TextBlock Classes="donenote" Classes.warning="{Binding HasWarning}" Text="{Binding DoneNote}"
+                                           TextWrapping="Wrap" Foreground="{DynamicResource MutedBrush}" />
+                            </StackPanel>
+                        </Grid>
+                    </Border>
+
+                    <Border Classes="card group" IsVisible="{Binding IsFullInstall}">
+                        <StackPanel>
+                            <TextBlock Classes="heading" Text="{DynamicResource NewSite.GroupWordPressLogin}" />
+                            <Grid ColumnDefinitions="96,*,Auto" RowDefinitions="Auto,8,Auto,8,Auto">
+                                <TextBlock Grid.Row="0" Grid.Column="0" Classes="field" Text="{DynamicResource NewSite.Address}" />
+                                <SelectableTextBlock Grid.Row="0" Grid.Column="1" Classes="mono" Text="{Binding AdminUrl}"
+                                                     VerticalAlignment="Center" TextWrapping="Wrap" />
+                                <TextBlock Grid.Row="2" Grid.Column="0" Classes="field" Text="{DynamicResource NewSite.Username}" />
+                                <SelectableTextBlock Grid.Row="2" Grid.Column="1" Classes="mono" Text="{Binding AdminUser}"
+                                                     VerticalAlignment="Center" />
+                                <TextBlock Grid.Row="4" Grid.Column="0" Classes="field" Text="{DynamicResource NewSite.Password}" />
+                                <SelectableTextBlock Grid.Row="4" Grid.Column="1" Classes="mono" Text="{Binding AdminPassword}"
+                                                     VerticalAlignment="Center" />
+                                <Button Grid.Row="4" Grid.Column="2" Classes="tool copy" Content="{DynamicResource Common.Copy}"
+                                        Click="CopyPassword_Click" />
+                            </Grid>
+                        </StackPanel>
+                    </Border>
+
+                    <Border Classes="card group">
+                        <StackPanel>
+                            <TextBlock Classes="heading" Text="{DynamicResource NewSite.GroupDatabase}" />
+                            <Grid ColumnDefinitions="96,*,Auto" RowDefinitions="Auto,8,Auto,8,Auto,8,Auto">
+                                <TextBlock Grid.Row="0" Grid.Column="0" Classes="field" Text="{DynamicResource NewSite.DatabaseName}" />
+                                <SelectableTextBlock Grid.Row="0" Grid.Column="1" Classes="mono" Text="{Binding Database}"
+                                                     VerticalAlignment="Center" />
+                                <TextBlock Grid.Row="2" Grid.Column="0" Classes="field" Text="{DynamicResource NewSite.DatabaseUser}" />
+                                <SelectableTextBlock Grid.Row="2" Grid.Column="1" Classes="mono" Text="{Binding DatabaseLogin}"
+                                                     VerticalAlignment="Center" />
+                                <TextBlock Grid.Row="4" Grid.Column="0" Classes="field" Text="{DynamicResource NewSite.Password}" />
+                                <SelectableTextBlock Grid.Row="4" Grid.Column="1" Classes="mono" Text="{Binding DatabasePasswordText}"
+                                                     VerticalAlignment="Center" />
+                                <Button Grid.Row="4" Grid.Column="2" Classes="tool copy" Content="{Binding ShowPasswordLabel}"
+                                        Click="ShowPassword_Click" />
+                                <TextBlock Grid.Row="6" Grid.Column="0" Classes="field" Text="{DynamicResource NewSite.Host}" />
+                                <SelectableTextBlock Grid.Row="6" Grid.Column="1" Classes="mono" Text="{Binding DatabaseHost}"
+                                                     VerticalAlignment="Center" />
+                            </Grid>
+                            <TextBlock Classes="note" Text="{Binding LoginFileNote}" IsVisible="{Binding HasLoginFile}" Margin="0,12,0,0" />
+                            <!-- What the system's installer will ask for or complain about on XAMPP -->
+                            <TextBlock Text="{Binding Hint}" IsVisible="{Binding HasHint}" FontSize="12" TextWrapping="Wrap"
+                                       Foreground="{DynamicResource WarnBrush}" Margin="0,10,0,0" />
+                        </StackPanel>
+                    </Border>
+
+                    <Grid ColumnDefinitions="*,8,*" RowDefinitions="Auto,8,Auto">
+                        <Button Grid.Row="0" Grid.Column="0" Classes="accent wide" Content="{Binding OpenLabel}"
+                                Click="OpenAdmin_Click" />
+                        <Button Grid.Row="0" Grid.Column="2" Classes="tool wide" Content="{DynamicResource NewSite.OpenSite}"
+                                Click="OpenSite_Click" />
+                        <Button Grid.Row="2" Grid.Column="0" Classes="tool wide" Content="{DynamicResource NewSite.OpenInEditor}"
+                                Click="OpenEditor_Click" />
+                        <Button Grid.Row="2" Grid.Column="2" Classes="tool wide" Content="{DynamicResource NewSite.OpenFolder}"
+                                Click="OpenFolder_Click" />
+                    </Grid>
+                </StackPanel>
+            </ScrollViewer>
+
+            <Grid Grid.Row="1" ColumnDefinitions="*,12,Auto,8,Auto" Margin="2,12,0,0">
+                <TextBlock Grid.Column="0" Text="{Binding StartedNote}" FontSize="12" TextWrapping="Wrap" VerticalAlignment="Center"
+                           Foreground="{DynamicResource MutedBrush}" />
+                <Button Grid.Column="2" Classes="tool" Height="34" Content="{DynamicResource NewSite.CopyLogins}" Click="CopyLogins_Click" />
+                <Button Grid.Column="4" Classes="tool" Height="34" Content="{DynamicResource Common.Close}" Click="Close_Click" />
+            </Grid>
+        </Grid>
+    </Panel>
+</Window>

@@ -24,7 +24,7 @@
   </ItemGroup>
 
   <ItemGroup>
-    <ProjectReference Include="..\..\XamppControl.csproj" />
+    <ProjectReference Include="..\..\panel\XamppControl.csproj" />
   </ItemGroup>
 
 </Project>

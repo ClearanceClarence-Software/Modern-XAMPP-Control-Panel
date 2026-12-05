@@ -1,0 +1,13 @@
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:vm="using:XamppControl.ViewModels"
+        xmlns:v="using:XamppControl.Views"
+        x:Class="XamppControl.Views.CmsWindow"
+        x:DataType="vm:CmsViewModel"
+        Title="{DynamicResource Cms.Title}"
+        Width="940" Height="520" MinWidth="780" MinHeight="360"
+        WindowStartupLocation="CenterOwner">
+
+    <!-- The window only frames the view; the Modern layout shows the same view as a page -->
+    <v:CmsView x:Name="View" />
+</Window>

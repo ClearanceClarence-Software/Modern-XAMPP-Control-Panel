@@ -12,17 +12,18 @@ nothing on your computer.
 It builds Release, then starts `XamppControl.exe --scene <name> --shot <file.png> --theme <light|dark>` once per
 scene and theme. Each run poses the window, captures it off the screen with its title bar, and exits.
 
-Without arguments it takes the **showcase set**: the twelve scenes the README's tour is built from, one per
-feature worth showing (`main`, `new-versions`, `versions`, `versions-mariadb`, `port-conflict`, `netstat`,
-`config-error`, `sites`, `php`, `databases`, `logs`, `config`), in the light theme. They go to
+Without arguments it takes the **showcase set**: the fifteen scenes the README's tour is built from, one per
+feature worth showing (`main`, `modern`, `doctor`, `wordpress`, `versions`, `versions-mariadb`, `new-versions`,
+`port-conflict`, `config-error`, `sites`, `php`, `databases`, `logs`, `netstat`, `extras`), in the light theme.
+They go to
 `docs\assets\screenshots` as `<scene>-light.png` and are committed, so run it again after a change that shows
 in them.
 
 ```powershell
-.\tools\screenshots.ps1 -Set all          # all 42 scenes, into artifacts\screenshots (not committed)
+.\tools\screenshots.ps1 -Set all          # all 55 scenes, into artifacts\screenshots (not committed)
 .\tools\screenshots.ps1 main,netstat      # just those scenes
 .\tools\screenshots.ps1 -Themes dark      # the dark theme (light,dark for both)
-.\tools\screenshots.ps1 -Lang nb          # another language from Lang\
+.\tools\screenshots.ps1 -Lang nb          # another language from panel\Lang\
 .\tools\screenshots.ps1 -Size 1200x860    # the main window's client size
 ```
 
@@ -59,6 +60,11 @@ GitHub's social preview is uploaded by hand under the repository's Settings.
 | `no-xampp` | The "No XAMPP installation found" banner. |
 | `xampp-missing` | The "XAMPP wasn't found" window on the main window. |
 | `port-conflict` | The dialog when Windows (IIS) holds ports 80 and 443, on the main window. |
+| `modern` | The Modern layout: the sidebar, the modules as rows with a switch, the panel log. |
+| `modern-sites` | The Modern layout with Sites open as a page. |
+| `modern-logs` | The Modern layout with Logs open as a page. |
+| `doctor` | The Doctor's report, with a damaged MySQL and an untrusted certificate to fix. |
+| `extras` | The Extras window: Composer installed, WP-CLI and Node.js to install. |
 
 **Netstat**
 
@@ -86,6 +92,14 @@ GitHub's social preview is uploaded by hand under the repository's Settings.
 | `sites` | Four sites, the local certificate authority trusted. |
 | `sites-untrusted` | The same with the Trust button, before Windows trusts the authority. |
 | `sites-empty` | No sites yet. |
+| `cms` | The CMS window with the WordPress and the Joomla site of the pretend PC. |
+| `cms-empty` | The same before any site runs a system. |
+| `wordpress` | New WordPress site: the form, filled in from the name "portfolio". |
+| `wordpress-versions` | The same with the version list open: latest, release candidate, beta, nightly, older branches. |
+| `wordpress-installing` | The install halfway: four steps done, the fifth running. |
+| `wordpress-done` | The install finished: the logins and the buttons into the site. |
+| `joomla` | The same form with Joomla chosen: no login or language, and a note about its own installer. |
+| `joomla-done` | Joomla prepared: the database details to copy and "Open the installer". |
 | `php` | Settings, extensions and Xdebug on. |
 | `php-no-xdebug` | Xdebug not installed, with the Install button. |
 | `php-xdebug-update` | An older Xdebug with the update offered. |
@@ -118,13 +132,13 @@ GitHub's social preview is uploaded by hand under the repository's Settings.
 Scene names take wildcards: `.\tools\screenshots.ps1 versions*` or `*-conflict`.
 
 The tool windows are captured alone; the small dialogs are captured on top of the main window. The list
-lives in `Views/MainWindow.Showcase.cs` (`Scenes` and `PoseSceneAsync`); add a scene there and to the script.
+lives in `panel/Views/MainWindow.Showcase.cs` (`Scenes` and `PoseSceneAsync`); add a scene there and to the script.
 
 ## The pretend PC
 
 ```powershell
 XamppControl.exe --mock
-dotnet run --project XamppControl.csproj -- --mock
+dotnet run --project panel -- --mock
 ```
 
 starts the panel on the pretend PC so you can click around; it looks like a normal install at `C:\xampp`. Downloads are only

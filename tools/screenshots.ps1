@@ -1,13 +1,13 @@
 # Renders the screenshots with the app itself: every scene is the real window, posed on the pretend PC
 # (Core/MockMachine.cs), captured off the screen with its title bar.
 #
-#   .\tools\screenshots.ps1                    the 12 showcase scenes the README shows (light theme),
+#   .\tools\screenshots.ps1                    the 15 showcase scenes the README shows (light theme),
 #                                              into docs\assets\screenshots
-#   .\tools\screenshots.ps1 -Set all           all 42 scenes, into artifacts\screenshots (not committed)
+#   .\tools\screenshots.ps1 -Set all           all 55 scenes, into artifacts\screenshots (not committed)
 #   .\tools\screenshots.ps1 main,netstat       just those scenes
 #   .\tools\screenshots.ps1 versions*          every scene whose name matches (wildcards)
 #   .\tools\screenshots.ps1 -Themes dark       the dark theme (or light,dark for both)
-#   .\tools\screenshots.ps1 -Lang nb           in another language from Lang\
+#   .\tools\screenshots.ps1 -Lang nb           in another language from panel\Lang\
 #   .\tools\screenshots.ps1 -Size 1200x860     the main window's client size (default: the app's own)
 #
 # Windows only (the capture is GDI). Nothing on this PC is started, stopped or changed. Keep the mouse and other
@@ -26,7 +26,7 @@ param(
 
 $ErrorActionPreference = "Stop"
 $root = Split-Path $PSScriptRoot -Parent
-$project = Join-Path $root "XamppControl.csproj"
+$project = Join-Path $root "panel\XamppControl.csproj"
 
 # The showcase set is what the README shows and is committed; the full set is for looking, not for the repo.
 if (-not $Out) { $Out = if ($Set -eq "all") { "artifacts\screenshots" } else { "docs\assets\screenshots" } }
@@ -35,24 +35,25 @@ $outFolder = Join-Path $root $Out
 Write-Host "Building $Configuration..."
 dotnet build $project -c $Configuration --nologo -v quiet | Out-Host
 if ($LASTEXITCODE -ne 0) { throw "Build failed." }
-$exe = Get-ChildItem (Join-Path $root "bin\$Configuration") -Recurse -Filter "XamppControl.exe" |
+$exe = Get-ChildItem (Join-Path $root "panel\bin\$Configuration") -Recurse -Filter "XamppControl.exe" |
     Where-Object { $_.FullName -notmatch "\\publish\\" } | Select-Object -First 1
-if (-not $exe) { throw "XamppControl.exe not found under bin\$Configuration." }
+if (-not $exe) { throw "XamppControl.exe not found under panel\bin\$Configuration." }
 
-# Every scene, in the order of Views/MainWindow.Showcase.cs. Wildcards pick from it: versions*, *-conflict.
+# Every scene, in the order of panel/Views/MainWindow.Showcase.cs. Wildcards pick from it: versions*, *-conflict.
 $known = @(
     "main", "stopped", "starting", "services", "new-versions", "update", "config-error", "menu", "quit", "no-xampp",
-    "xampp-missing", "port-conflict", "netstat", "netstat-xampp", "netstat-filter", "netstat-conflict",
+    "xampp-missing", "port-conflict", "modern", "modern-sites", "modern-logs", "doctor", "extras", "netstat", "netstat-xampp", "netstat-filter", "netstat-conflict",
     "versions", "versions-mariadb", "versions-tools", "versions-installing", "versions-switched",
-    "sites", "sites-untrusted", "sites-empty", "php", "php-no-xdebug", "php-xdebug-update",
+    "sites", "sites-untrusted", "sites-empty", "cms", "cms-empty", "wordpress", "wordpress-versions", "wordpress-installing",
+    "wordpress-done", "joomla", "joomla-done", "php", "php-no-xdebug", "php-xdebug-update",
     "databases", "databases-drop", "databases-stopped", "logs", "logs-filter", "logs-php",
     "config", "config-language", "ports", "user-files", "log-options",
     "about", "whats-new", "whats-new-installing", "crash")
 
 # The scenes the README's tour is built from: one per feature worth showing, in the README's order.
 $showcase = @(
-    "main", "new-versions", "versions", "versions-mariadb", "port-conflict", "netstat", "config-error",
-    "sites", "php", "databases", "logs", "config")
+    "main", "modern", "doctor", "wordpress", "versions", "versions-mariadb", "new-versions", "port-conflict",
+    "config-error", "sites", "php", "databases", "logs", "netstat", "extras")
 if (-not $Scenes) { $Scenes = if ($Set -eq "all") { $known } else { $showcase } }
 $Scenes = @($Scenes | ForEach-Object {
         $pattern = $_

@@ -1,0 +1,48 @@
+<v:ToolView xmlns="https://github.com/avaloniaui"
+            xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+            xmlns:vm="using:XamppControl.ViewModels"
+            xmlns:v="using:XamppControl.Views"
+            x:Class="XamppControl.Views.ExtrasView"
+            x:DataType="vm:ExtrasViewModel">
+
+    <Grid RowDefinitions="Auto,Auto,*,Auto" Margin="16">
+
+        <TextBlock Grid.Row="0" Text="{DynamicResource Extras.Intro}" TextWrapping="Wrap" Margin="0,0,0,12" />
+
+        <!-- One row per extra: what it is, whether it is installed, and the button that fetches the newest -->
+        <Border Grid.Row="1" Classes="card">
+            <ItemsControl ItemsSource="{Binding Rows}" Margin="0,0,0,-1" IsEnabled="{Binding IsIdle}">
+                <ItemsControl.ItemTemplate>
+                    <DataTemplate x:DataType="vm:ExtraRow">
+                        <Border BorderBrush="{DynamicResource RowLineBrush}" BorderThickness="0,0,0,1" Padding="14,12">
+                            <Grid ColumnDefinitions="*,16,Auto">
+                                <StackPanel Grid.Column="0" Spacing="2" VerticalAlignment="Center">
+                                    <TextBlock Text="{Binding Name}" FontSize="14" FontWeight="SemiBold" />
+                                    <TextBlock Text="{Binding Description}" FontSize="12" TextWrapping="Wrap"
+                                               Foreground="{DynamicResource MutedBrush}" />
+                                    <TextBlock Classes="muted" Classes.ok="{Binding IsInstalled}" Text="{Binding State}"
+                                               FontSize="12" />
+                                </StackPanel>
+                                <Button Grid.Column="2" Classes="tool" MinWidth="120" Content="{Binding ActionLabel}"
+                                        Click="Install_Click" VerticalAlignment="Center" />
+                            </Grid>
+                        </Border>
+                    </DataTemplate>
+                </ItemsControl.ItemTemplate>
+            </ItemsControl>
+        </Border>
+
+        <StackPanel Grid.Row="2" Spacing="8" Margin="2,12,0,0">
+            <TextBlock Classes="muted" FontSize="12" Text="{Binding FolderNote}" TextWrapping="Wrap" />
+            <ProgressBar Minimum="0" Maximum="100" Value="{Binding Progress}" Height="6" IsVisible="{Binding IsBusy}"
+                         IsIndeterminate="{Binding IsProgressIndeterminate}" />
+        </StackPanel>
+
+        <Grid Grid.Row="3" ColumnDefinitions="*,16,Auto" Margin="2,12,0,0">
+            <TextBlock Grid.Column="0" Text="{Binding Status}" FontSize="12" TextWrapping="Wrap"
+                       Foreground="{DynamicResource MutedBrush}" VerticalAlignment="Center" />
+            <Button Grid.Column="2" Classes="tool" Height="34" Width="90" Content="{DynamicResource Common.Close}"
+                    x:Name="CloseButton" Click="Close_Click" IsEnabled="{Binding IsIdle}" />
+        </Grid>
+    </Grid>
+</v:ToolView>

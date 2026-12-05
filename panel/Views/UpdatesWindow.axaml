@@ -1,0 +1,14 @@
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:vm="using:XamppControl.ViewModels"
+        xmlns:up="using:XamppControl.Updates"
+        xmlns:v="using:XamppControl.Views"
+        x:Class="XamppControl.Views.UpdatesWindow"
+        x:DataType="vm:UpdatesViewModel"
+        Title="{DynamicResource Common.Versions}"
+        Width="680" Height="820" MinHeight="500"
+        WindowStartupLocation="CenterOwner">
+
+    <!-- The window only frames the view; the Modern layout shows the same view as a page -->
+    <v:UpdatesView x:Name="View" />
+</Window>

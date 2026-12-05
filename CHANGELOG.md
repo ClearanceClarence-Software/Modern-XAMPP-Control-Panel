@@ -3,6 +3,64 @@
 All notable changes to Modern XAMPP Control Panel. The release script copies the section for each version into
 its GitHub release.
 
+## [1.0.0] - 2026-12-05
+
+The first stable release. The panel now does the whole job: it runs the servers safely, says what is wrong,
+repairs what it can, keeps PHP and MariaDB current, and sets up sites from a name. It also has a second,
+Modern layout beside the Classic one.
+
+### Added
+
+- **A Modern layout.** Config › Layout switches the main window between Classic and Modern. Modern has a
+  sidebar: Sites, CMS, Databases, Logs, Ports, PHP settings and Versions open as pages in the main window
+  instead of windows of their own. The modules are rows with a switch that starts and stops them, with their
+  ports and process ids as labels, and the panel log sits below them. Classic stays the default and works as
+  before; both layouts share the same tools, so nothing is missing from either.
+- **Doctor.** A new Doctor button (a page in the Modern layout) runs every check the panel knows in one go:
+  the Visual C++ runtime, who holds Apache's and MySQL's ports, Apache's config syntax, MySQL's data, the
+  hosts file, the HTTPS certificate, and each site's folder and PHP version. Each finding has its fix beside
+  it where the panel has one.
+- **MySQL repair.** When MySQL "shut down unexpectedly" because its data is damaged, Doctor repairs it. The
+  first step sets the Aria log files aside and keeps everything. If MySQL still doesn't start, the second
+  step restores the system tables from XAMPP's `mysql\backup`, keeps all your databases, and sets root's
+  password and the logins of your CMS sites again. Nothing is deleted: the old data folder is kept whole.
+- **Security suggestions in Doctor.** With the servers running, Doctor says when MySQL's root has no
+  password and when MySQL or Apache answer other computers on the network. They are suggestions, not faults:
+  that is how XAMPP ships. "Set a password…" makes one up, gives it to root, saves it under Config and writes
+  it to phpMyAdmin's config. "This PC only" binds MySQL to 127.0.0.1 in `my.ini`.
+- **Extras: Composer, WP-CLI and Node.js.** Versions › Extras… (a page in the Modern layout) installs them
+  into `tools\` in the XAMPP folder and gets the newest version later. The Terminal button on a site has them
+  on its path, beside PHP and MySQL. Windows' own PATH is not changed.
+- **A CMS button.** The panel has a new CMS button. Its window lists the local sites that run WordPress, Joomla
+  or Drupal, with their version and buttons for the admin pages, the site, the editor and a terminal, and it
+  sets up new ones and deletes old ones.
+- **New WordPress site, in one go.** CMS › New site: type a name and press Install, and the panel downloads
+  WordPress from wordpress.org and checks it against the published checksum, unpacks it, creates the database
+  and a database user that can reach that database and nothing else, writes `wp-config.php` with fresh secret
+  keys, runs WordPress's own installer with XAMPP's PHP, and adds the site with its `https://name.test`
+  address and certificate. MySQL and Apache are started when they were stopped.
+- **Joomla and Drupal too.** Choose the system in the same window. For these the panel does everything up to
+  the system's own installer: the download, the database and its user, and the address. The last page shows
+  the database details to copy and opens the installer. It also says what that installer needs on XAMPP, such
+  as the `gd` extension for Drupal.
+- **Any version, including unfinished ones.** The version list has the latest release, the release candidate
+  or beta of the next one when it is out, and the newest release of the previous branches; WordPress also
+  offers its nightly build. It says which PHP the version needs and which one you run.
+- **Your language.** WordPress is installed in the language you pick; the list starts on the panel's own.
+- **Every step is shown, and a failed one is undone.** The window lists the steps with what each did. If one
+  fails it stops there, says why in red, and removes the folder, database and user it had made. An existing
+  database, database user or non-empty folder is never touched: the setup refuses to start instead.
+- **The logins, once.** When it is done the window shows the logins with Copy buttons, and saves them to
+  `.local-login.txt` in the site's folder, which a rule in `.htaccess` keeps browsers out of.
+- **Delete a site.** Each site in the CMS window has Delete. It first says exactly what goes: the folder, the
+  database, the database user when it can reach that database only, and the address. The names come from the
+  system's own config file. A copy of the database is saved to `mysql_dumps` before it is dropped, and the
+  files are deleted last, so a delete that stops halfway never leaves a site without its files. The XAMPP
+  folder, `htdocs` itself and drive roots are never deleted.
+- **Admin pages from Sites.** A site whose folder holds one of the three systems also gets a button to its
+  admin pages in the Sites list. A system you set up by hand shows in both places once its folder is one of
+  your sites.
+
 ## [0.5.0] - 2026-11-25
 
 ### Added
@@ -211,6 +269,7 @@ First release: the XAMPP-style panel with clean MySQL/MariaDB shutdown, explaine
 conflict finder, Netstat, XAMPP-style configuration, and installing, switching and rolling back PHP and
 MariaDB versions.
 
+[1.0.0]: https://github.com/ClearanceClarence-Software/Modern-XAMPP-Control-Panel/releases/tag/v1.0.0
 [0.5.0]: https://github.com/ClearanceClarence-Software/Modern-XAMPP-Control-Panel/releases/tag/v0.5.0
 [0.4.0]: https://github.com/ClearanceClarence-Software/Modern-XAMPP-Control-Panel/releases/tag/v0.4.0
 [0.3.2]: https://github.com/ClearanceClarence-Software/Modern-XAMPP-Control-Panel/releases/tag/v0.3.2

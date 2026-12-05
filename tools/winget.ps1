@@ -5,9 +5,9 @@
 #
 # Then, with winget's own tools:
 #
-#   winget validate artifacts\winget\0.5.0
-#   winget install --manifest artifacts\winget\0.5.0      a test install from the local files
-#   wingetcreate submit artifacts\winget\0.5.0            opens the pull request (winget install wingetcreate)
+#   winget validate artifacts\winget\1.0.0
+#   winget install --manifest artifacts\winget\1.0.0      a test install from the local files
+#   wingetcreate submit artifacts\winget\1.0.0            opens the pull request (winget install wingetcreate)
 #
 # The release must be published first: winget's checks download the zip from the release's URL and compare it
 # with the SHA-256 written here. The panel is a portable program in a zip, which winget installs by unpacking the
@@ -22,7 +22,7 @@ $repository = "ClearanceClarence-Software/Modern-XAMPP-Control-Panel"
 $identifier = "ClearanceClarence.ModernXamppControlPanel"
 
 if (-not $Version) {
-    $Version = ([xml](Get-Content (Join-Path $root "XamppControl.csproj"))).Project.PropertyGroup.Version |
+    $Version = ([xml](Get-Content (Join-Path $root "panel\XamppControl.csproj"))).Project.PropertyGroup.Version |
         Where-Object { $_ } | Select-Object -First 1
 }
 $tag = "v$Version"
@@ -66,12 +66,13 @@ PackageName: Modern XAMPP Control Panel
 PackageUrl: https://github.com/$repository
 License: MIT
 LicenseUrl: https://github.com/$repository/blob/main/LICENSE
-ShortDescription: A replacement for the control panel that ships with XAMPP on Windows.
+ShortDescription: The control panel XAMPP should have shipped with.
 Description: |-
-  Keeps the layout of the XAMPP Control Panel (module rows, Start/Stop, Admin, Config, Logs) and adds clean
-  MySQL shutdowns, readable errors, port conflict fixes, PHP and MariaDB versions side by side, HTTPS for local
-  sites, Xdebug and Mailpit. One self-contained exe; XAMPP itself is not included and is not changed unless
-  you ask. Unofficial, not affiliated with Apache Friends.
+  A replacement for the control panel that ships with XAMPP on Windows, in a Classic or a Modern layout. Clean
+  MySQL shutdowns, readable errors, port conflict fixes, a Doctor that repairs a MySQL that "shut down
+  unexpectedly", PHP and MariaDB versions side by side, HTTPS for local sites, WordPress, Joomla and Drupal
+  sites set up from a name, Xdebug, Mailpit, Composer, WP-CLI and Node.js. One self-contained exe; XAMPP itself
+  is not included and is not changed unless you ask. Unofficial, not affiliated with Apache Friends.
 Tags:
 - apache
 - mariadb

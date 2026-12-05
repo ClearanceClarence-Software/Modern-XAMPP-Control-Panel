@@ -1,0 +1,326 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:vm="using:XamppControl.ViewModels"
+             xmlns:v="using:XamppControl.Views"
+             x:Class="XamppControl.Views.ModernShell"
+             x:DataType="vm:MainViewModel">
+
+    <Grid ColumnDefinitions="220,*">
+
+        <!-- Sidebar: the pages, the tools, and the panel's own buttons at the bottom -->
+        <Border Grid.Column="0" Background="{DynamicResource SidebarBrush}" BorderBrush="{DynamicResource LineBrush}"
+                BorderThickness="0,0,1,0" Padding="10,14,10,10">
+            <DockPanel>
+                <StackPanel DockPanel.Dock="Top" Orientation="Horizontal" Spacing="10" Margin="8,2,0,14">
+                    <!-- The app icon from Assets\app.png when present; otherwise the fallback glyph -->
+                    <Image x:Name="Logo" Width="34" Height="34" IsVisible="False"
+                           RenderOptions.BitmapInterpolationMode="HighQuality" />
+                    <Border x:Name="LogoFallback" Width="34" Height="34" CornerRadius="9"
+                            Background="{DynamicResource AccentBrush}">
+                        <v:Glyph Data="{StaticResource IconStack}" Tint="{StaticResource IconStackTint}"
+                                 Width="20" Height="20" Foreground="White" Accent="White"
+                                 HorizontalAlignment="Center" VerticalAlignment="Center" />
+                    </Border>
+                    <StackPanel VerticalAlignment="Center">
+                        <TextBlock Text="XAMPP" FontSize="15" FontWeight="Bold" />
+                        <TextBlock Text="{Binding Version}" FontSize="11" Foreground="{DynamicResource FaintBrush}" />
+                    </StackPanel>
+                </StackPanel>
+
+                <!-- What runs, and the About and theme buttons -->
+                <Border DockPanel.Dock="Bottom" BorderBrush="{DynamicResource LineBrush}" BorderThickness="0,1,0,0"
+                        Padding="8,8,0,0" Margin="0,8,0,0">
+                    <Grid ColumnDefinitions="*,Auto,Auto">
+                        <TextBlock Grid.Column="0" x:Name="RunningText" FontSize="12" VerticalAlignment="Center"
+                                   Foreground="{DynamicResource MutedBrush}" TextTrimming="CharacterEllipsis" />
+                        <Button Grid.Column="1" Classes="ghost" Width="32" Height="32" Click="About_Click"
+                                ToolTip.Tip="{DynamicResource Main.AboutThisPanelTip}">
+                            <v:Glyph Data="{StaticResource IconInfo}" Tint="{StaticResource IconInfoTint}" />
+                        </Button>
+                        <Button Grid.Column="2" Classes="ghost" Width="32" Height="32" Click="Theme_Click"
+                                ToolTip.Tip="{DynamicResource Modern.SwitchTheme}">
+                            <v:Glyph Data="{StaticResource IconMoon}" Tint="{StaticResource IconMoonTint}" />
+                        </Button>
+                    </Grid>
+                </Border>
+
+                <!-- A newer version of the panel itself -->
+                <Button DockPanel.Dock="Bottom" Content="{Binding AppUpdateText}" Click="AppUpdate_Click"
+                        IsVisible="{Binding HasAppUpdate}" HorizontalAlignment="Stretch"
+                        HorizontalContentAlignment="Center" Padding="8,4" FontSize="11.5" CornerRadius="8"
+                        Background="{DynamicResource UpdatePillBrush}" BorderBrush="{DynamicResource UpdatePillBorderBrush}"
+                        BorderThickness="1" Foreground="{DynamicResource LinkBrush}"
+                        ToolTip.Tip="{DynamicResource Main.SeeWhatSNewAndTip}" />
+
+                <!-- Tag is the page's name; an entry without one is a tool that opens outside the panel -->
+                <ScrollViewer VerticalScrollBarVisibility="Auto">
+                    <StackPanel x:Name="NavList" Spacing="2">
+                        <Button Classes="nav sel" Tag="modules" Click="Nav_Click">
+                            <StackPanel Orientation="Horizontal" Spacing="10">
+                                <v:Glyph Data="{StaticResource IconServices}" Tint="{StaticResource IconServicesTint}" />
+                                <TextBlock Text="{DynamicResource Modern.Modules}" VerticalAlignment="Center" />
+                            </StackPanel>
+                        </Button>
+                        <Button Classes="nav" Tag="sites" Click="Nav_Click">
+                            <StackPanel Orientation="Horizontal" Spacing="10">
+                                <v:Glyph Data="{StaticResource IconSites}" Tint="{StaticResource IconSitesTint}" />
+                                <TextBlock Text="{DynamicResource Main.Sites}" VerticalAlignment="Center" />
+                            </StackPanel>
+                        </Button>
+                        <Button Classes="nav" Tag="cms" Click="Nav_Click" ToolTip.Tip="{DynamicResource Main.CmsTip}">
+                            <StackPanel Orientation="Horizontal" Spacing="10">
+                                <v:Glyph Data="{StaticResource IconCms}" Tint="{StaticResource IconCmsTint}" />
+                                <TextBlock Text="{DynamicResource Main.Cms}" VerticalAlignment="Center" />
+                            </StackPanel>
+                        </Button>
+                        <Button Classes="nav" Tag="databases" Click="Nav_Click">
+                            <StackPanel Orientation="Horizontal" Spacing="10">
+                                <v:Glyph Data="{StaticResource IconDatabase}" Tint="{StaticResource IconDatabaseTint}" />
+                                <TextBlock Text="{DynamicResource Common.Databases}" VerticalAlignment="Center" />
+                            </StackPanel>
+                        </Button>
+                        <Button Classes="nav" Tag="logs" Click="Nav_Click">
+                            <StackPanel Orientation="Horizontal" Spacing="10">
+                                <v:Glyph Data="{StaticResource IconLogs}" Tint="{StaticResource IconLogsTint}" />
+                                <TextBlock Text="{DynamicResource Main.Logs}" VerticalAlignment="Center" />
+                            </StackPanel>
+                        </Button>
+
+                        <TextBlock Classes="navhead" Text="{DynamicResource Modern.Tools}" />
+                        <Button Classes="nav" Tag="ports" Click="Nav_Click">
+                            <StackPanel Orientation="Horizontal" Spacing="10">
+                                <v:Glyph Data="{StaticResource IconGlobe}" Tint="{StaticResource IconGlobeTint}" />
+                                <TextBlock Text="{DynamicResource Modern.Ports}" VerticalAlignment="Center" />
+                            </StackPanel>
+                        </Button>
+                        <Button Classes="nav" Tag="doctor" Click="Nav_Click" ToolTip.Tip="{DynamicResource Main.DoctorTip}">
+                            <StackPanel Orientation="Horizontal" Spacing="10">
+                                <v:Glyph Data="{StaticResource IconDoctor}" Tint="{StaticResource IconDoctorTint}" />
+                                <TextBlock Text="{DynamicResource Main.Doctor}" VerticalAlignment="Center" />
+                            </StackPanel>
+                        </Button>
+                        <Button Classes="nav" Tag="php" Click="Nav_Click" ToolTip.Tip="{Binding XdebugUpdateTip}">
+                            <Grid ColumnDefinitions="Auto,10,*,Auto">
+                                <v:Glyph Grid.Column="0" Data="{StaticResource IconCode}" />
+                                <TextBlock Grid.Column="2" Text="{DynamicResource Modern.Php}" VerticalAlignment="Center" />
+                                <!-- A newer Xdebug for the active PHP; it is installed on the PHP page -->
+                                <Border Grid.Column="3" Classes="badge" IsVisible="{Binding HasXdebugUpdate}">
+                                    <TextBlock Text="1" />
+                                </Border>
+                            </Grid>
+                        </Button>
+                        <Button Classes="nav" Tag="versions" Click="Nav_Click" ToolTip.Tip="{Binding ComponentUpdateTip}">
+                            <Grid ColumnDefinitions="Auto,10,*,Auto">
+                                <v:Glyph Grid.Column="0" Data="{StaticResource IconUpdate}" Tint="{StaticResource IconUpdateTint}" />
+                                <TextBlock Grid.Column="2" Text="{DynamicResource Common.Versions}" VerticalAlignment="Center" />
+                                <!-- How many of PHP, MariaDB and Mailpit have a newer build -->
+                                <Border Grid.Column="3" Classes="badge" IsVisible="{Binding HasVersionUpdates}">
+                                    <TextBlock Text="{Binding ComponentUpdateCount}" />
+                                </Border>
+                            </Grid>
+                        </Button>
+                        <Button Classes="nav" Tag="extras" Click="Nav_Click" ToolTip.Tip="{DynamicResource Extras.OpenTip}">
+                            <StackPanel Orientation="Horizontal" Spacing="10">
+                                <v:Glyph Data="{StaticResource IconCode}" />
+                                <TextBlock Text="{DynamicResource Extras.Title}" VerticalAlignment="Center" />
+                            </StackPanel>
+                        </Button>
+                        <Button Classes="nav" Click="Settings_Click">
+                            <StackPanel Orientation="Horizontal" Spacing="10">
+                                <v:Glyph Data="{StaticResource IconGear}" Tint="{StaticResource IconGearTint}" />
+                                <TextBlock Text="{DynamicResource Modern.Settings}" VerticalAlignment="Center" />
+                            </StackPanel>
+                        </Button>
+
+                        <TextBlock Classes="navhead" Text="{DynamicResource Modern.More}" />
+                        <Button Classes="nav" Command="{Binding ShellCommand}">
+                            <StackPanel Orientation="Horizontal" Spacing="10">
+                                <v:Glyph Data="{StaticResource IconShell}" Tint="{StaticResource IconShellTint}" />
+                                <TextBlock Text="{DynamicResource Main.Shell}" VerticalAlignment="Center" />
+                            </StackPanel>
+                        </Button>
+                        <Button Classes="nav" Command="{Binding ExplorerCommand}">
+                            <StackPanel Orientation="Horizontal" Spacing="10">
+                                <v:Glyph Data="{StaticResource IconFolder}" Tint="{StaticResource IconFolderTint}" />
+                                <TextBlock Text="{DynamicResource Main.Explorer}" VerticalAlignment="Center" />
+                            </StackPanel>
+                        </Button>
+                        <Button Classes="nav" Command="{Binding ServicesCommand}">
+                            <StackPanel Orientation="Horizontal" Spacing="10">
+                                <v:Glyph Data="{StaticResource IconServices}" Tint="{StaticResource IconServicesTint}" />
+                                <TextBlock Text="{DynamicResource Modern.WindowsServices}" VerticalAlignment="Center" />
+                            </StackPanel>
+                        </Button>
+                        <Button Classes="nav" Command="{Binding HelpCommand}">
+                            <StackPanel Orientation="Horizontal" Spacing="10">
+                                <v:Glyph Data="{StaticResource IconHelp}" Tint="{StaticResource IconHelpTint}" />
+                                <TextBlock Text="{DynamicResource Main.Help}" VerticalAlignment="Center" />
+                            </StackPanel>
+                        </Button>
+                        <Button Classes="nav" Click="Quit_Click">
+                            <StackPanel Orientation="Horizontal" Spacing="10">
+                                <v:Glyph Data="{StaticResource IconQuit}" Tint="{StaticResource IconQuitTint}" />
+                                <TextBlock Text="{DynamicResource Common.Quit}" VerticalAlignment="Center" />
+                            </StackPanel>
+                        </Button>
+                    </StackPanel>
+                </ScrollViewer>
+            </DockPanel>
+        </Border>
+
+        <!-- The Modules page: every module as a row with its switch, and the panel log below -->
+        <Grid Grid.Column="1" x:Name="ModulesArea" RowDefinitions="Auto,Auto,*,Auto" Margin="24,18,24,20">
+            <Grid Grid.Row="0" ColumnDefinitions="*,Auto,8,Auto" Margin="0,0,0,14">
+                <StackPanel Grid.Column="0" Spacing="2">
+                    <TextBlock Text="{DynamicResource Modern.Modules}" FontSize="22" FontWeight="SemiBold" />
+                    <StackPanel Orientation="Horizontal" Spacing="8">
+                        <TextBlock Text="{Binding Subtitle}" FontSize="12" Foreground="{DynamicResource MutedBrush}"
+                                   VerticalAlignment="Center" />
+                        <Button Classes="textlink" Content="{DynamicResource Main.Change}" Click="ChangeRoot_Click"
+                                ToolTip.Tip="{DynamicResource Main.ChooseTheXAMPPInstallationFolderTip}" />
+                    </StackPanel>
+                </StackPanel>
+                <!-- Start all: the Autostart modules, or Apache and MySQL. Stop all: everything that runs. -->
+                <Button Grid.Column="1" Classes="tool" Height="34" Padding="14,0" Content="{DynamicResource Main.StopAll}"
+                        Click="StopAll_Click" IsVisible="{Binding HasXampp}" ToolTip.Tip="{DynamicResource Main.StopAllTip}" />
+                <Button Grid.Column="3" Classes="accent" Height="34" Padding="16,0" Content="{DynamicResource Main.StartAll}"
+                        Click="StartAll_Click" IsVisible="{Binding HasXampp}" ToolTip.Tip="{DynamicResource Main.StartAllTip}" />
+            </Grid>
+
+            <!-- Shown until a XAMPP folder is chosen -->
+            <Border Grid.Row="1" Padding="14,10" CornerRadius="10" Margin="0,0,0,10" IsVisible="{Binding !HasXampp}"
+                    Background="{DynamicResource UpdatePillBrush}" BorderBrush="{DynamicResource UpdatePillBorderBrush}"
+                    BorderThickness="1">
+                <Grid ColumnDefinitions="*,Auto,8,Auto">
+                    <StackPanel Grid.Column="0" Spacing="2" VerticalAlignment="Center" Margin="0,0,12,0">
+                        <TextBlock Text="{DynamicResource Main.NoXAMPPInstallationFound}" FontWeight="SemiBold" />
+                        <TextBlock Classes="muted" FontSize="12" TextWrapping="Wrap" Text="{Binding MissingXamppText}" />
+                    </StackPanel>
+                    <Button Grid.Column="1" Classes="tool" Content="{DynamicResource Common.DownloadXAMPP}"
+                            Click="DownloadXampp_Click" />
+                    <Button Grid.Column="3" Classes="accent" Content="{DynamicResource Common.ChooseFolder}"
+                            Click="ChangeRoot_Click" />
+                </Grid>
+            </Border>
+
+            <ScrollViewer Grid.Row="2" VerticalScrollBarVisibility="Auto">
+                <ItemsControl ItemsSource="{Binding Modules}">
+                    <ItemsControl.ItemTemplate>
+                        <DataTemplate x:DataType="vm:ModuleViewModel">
+                            <Border Classes="card" CornerRadius="12" Padding="16,11" Margin="0,0,0,8"
+                                    Opacity="{Binding RowOpacity}">
+                                <Grid ColumnDefinitions="Auto,12,210,*,Auto,16,Auto">
+                                    <Ellipse Grid.Column="0" Classes="dot" Width="10" Height="10"
+                                             Classes.running="{Binding IsRunning}" Classes.busy="{Binding IsBusy}" />
+
+                                    <StackPanel Grid.Column="2" VerticalAlignment="Center" Spacing="1">
+                                        <TextBlock Text="{Binding Name}" FontSize="14.5" FontWeight="SemiBold" />
+                                        <StackPanel Orientation="Horizontal" Spacing="6">
+                                            <TextBlock Text="{Binding Subtitle}" FontSize="11.5"
+                                                       Foreground="{DynamicResource MutedBrush}" />
+                                            <!-- A newer build of the row's component, found by the startup check -->
+                                            <Button Classes="textlink" Content="{Binding UpdateHint}"
+                                                    IsVisible="{Binding HasUpdateHint}" Click="UpdateHint_Click"
+                                                    ToolTip.Tip="{Binding UpdateTip}" />
+                                        </StackPanel>
+                                    </StackPanel>
+
+                                    <!-- Ports and process ids as chips, and the tick that runs the module as a
+                                         Windows service -->
+                                    <StackPanel Grid.Column="3" Orientation="Horizontal" Spacing="6" VerticalAlignment="Center">
+                                        <Border Classes="tag" Padding="8,3"
+                                                IsVisible="{Binding Ports, Converter={x:Static StringConverters.IsNotNullOrEmpty}}">
+                                            <StackPanel Orientation="Horizontal" Spacing="5">
+                                                <TextBlock Text="{DynamicResource Modern.Port}" />
+                                                <TextBlock Classes="mono" Text="{Binding Ports}" />
+                                            </StackPanel>
+                                        </Border>
+                                        <Border Classes="tag" Padding="8,3"
+                                                IsVisible="{Binding Pids, Converter={x:Static StringConverters.IsNotNullOrEmpty}}">
+                                            <StackPanel Orientation="Horizontal" Spacing="5">
+                                                <TextBlock Text="{DynamicResource Modern.Pid}" />
+                                                <TextBlock Classes="mono" Text="{Binding Pids}" />
+                                            </StackPanel>
+                                        </Border>
+                                        <CheckBox Content="{DynamicResource Modern.Service}" FontSize="12" Margin="6,0,0,0"
+                                                  IsChecked="{Binding IsServiceInstalled, Mode=OneWay}"
+                                                  IsEnabled="{Binding CanUseService}"
+                                                  Command="{Binding ToggleServiceCommand}"
+                                                  ToolTip.Tip="{Binding ServiceTip}" ToolTip.ShowOnDisabled="True" />
+                                    </StackPanel>
+
+                                    <StackPanel Grid.Column="4" Orientation="Horizontal" Spacing="6" VerticalAlignment="Center">
+                                        <Button Classes="tool" Content="{DynamicResource Main.Admin}" Command="{Binding AdminCommand}" />
+                                        <Button Classes="tool" Content="{DynamicResource Main.Config}" IsEnabled="{Binding HasConfig}">
+                                            <Button.Flyout>
+                                                <MenuFlyout Placement="BottomEdgeAlignedLeft" ItemsSource="{Binding ConfigFiles}" />
+                                            </Button.Flyout>
+                                        </Button>
+                                        <Button Classes="tool" Content="{DynamicResource Main.Logs}" IsEnabled="{Binding HasLogs}">
+                                            <Button.Flyout>
+                                                <MenuFlyout Placement="BottomEdgeAlignedLeft" ItemsSource="{Binding LogFiles}" />
+                                            </Button.Flyout>
+                                        </Button>
+                                    </StackPanel>
+
+                                    <!-- The switch starts and stops the module; its tooltip says which -->
+                                    <Button Grid.Column="6" Classes="switch" VerticalAlignment="Center"
+                                            Classes.on="{Binding IsRunning}" Classes.busy="{Binding IsBusy}"
+                                            Command="{Binding ActionCommand}" ToolTip.Tip="{Binding ActionLabel}" />
+                                </Grid>
+                            </Border>
+                        </DataTemplate>
+                    </ItemsControl.ItemTemplate>
+                </ItemsControl>
+            </ScrollViewer>
+
+            <!-- The panel log, docked under the modules -->
+            <Border Grid.Row="3" Classes="card" CornerRadius="12" Margin="0,6,0,0" Height="170">
+                <DockPanel>
+                    <TextBlock DockPanel.Dock="Top" Text="{DynamicResource Modern.PanelLog}" FontSize="12" FontWeight="SemiBold"
+                               Foreground="{DynamicResource MutedBrush}" Margin="14,9,14,2" />
+                    <ListBox x:Name="LogList" Classes="log" ItemsSource="{Binding Log}" FontSize="{Binding LogFontSize}"
+                             Background="Transparent" Padding="0,2,0,6" SelectionMode="Multiple">
+                        <ListBox.ContextMenu>
+                            <ContextMenu>
+                                <MenuItem Header="{DynamicResource Common.CopySelected}" Click="CopySelected_Click" />
+                                <MenuItem Header="{DynamicResource Main.CopyAll}" Click="CopyAll_Click" />
+                                <Separator />
+                                <MenuItem Header="{DynamicResource Main.Clear}" Command="{Binding ClearLogCommand}" />
+                            </ContextMenu>
+                        </ListBox.ContextMenu>
+                        <ListBox.ItemTemplate>
+                            <DataTemplate x:DataType="vm:LogEntry">
+                                <Grid ColumnDefinitions="Auto,Auto,*">
+                                    <TextBlock Grid.Column="0" Classes="logtext" Text="{Binding Time}"
+                                               Foreground="{DynamicResource LogTimeBrush}" Margin="0,0,14,0" />
+                                    <TextBlock Grid.Column="1" Classes="logtext source" Text="{Binding Source}"
+                                               Classes.apache="{Binding IsApache}" Classes.mysql="{Binding IsMySql}"
+                                               Classes.filezilla="{Binding IsFileZilla}" Classes.mercury="{Binding IsMercury}"
+                                               Classes.tomcat="{Binding IsTomcat}" Classes.update="{Binding IsUpdate}"
+                                               Classes.sites="{Binding IsSites}" Classes.php="{Binding IsPhp}"
+                                               MinWidth="90" Margin="0,0,14,0" />
+                                    <TextBlock Grid.Column="2" Classes="logtext" Text="{Binding Message}"
+                                               Classes.error="{Binding IsError}" Classes.warn="{Binding IsWarn}"
+                                               Classes.ok="{Binding IsOk}" Classes.debug="{Binding IsDebug}"
+                                               TextWrapping="Wrap" />
+                                </Grid>
+                            </DataTemplate>
+                        </ListBox.ItemTemplate>
+                    </ListBox>
+                </DockPanel>
+            </Border>
+        </Grid>
+
+        <!-- A tool as a page: its name, then the same view its window shows in the Classic layout -->
+        <DockPanel Grid.Column="1" x:Name="PageArea" IsVisible="False">
+            <Grid DockPanel.Dock="Top" ColumnDefinitions="Auto,16,*" Margin="24,18,24,0">
+                <TextBlock Grid.Column="0" x:Name="PageTitle" FontSize="22" FontWeight="SemiBold" />
+                <!-- Shown when another page is asked for while this one is in the middle of something -->
+                <TextBlock Grid.Column="2" x:Name="BusyNote" Text="{DynamicResource Modern.PageBusy}" IsVisible="False"
+                           FontSize="12" Foreground="{DynamicResource WarnBrush}" VerticalAlignment="Center" />
+            </Grid>
+            <ContentControl x:Name="PageHost" Margin="8,0,8,4" />
+        </DockPanel>
+    </Grid>
+</UserControl>

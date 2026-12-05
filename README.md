@@ -17,11 +17,11 @@
   &nbsp;·&nbsp;
   <a href="https://clearanceclarence-software.github.io/Modern-XAMPP-Control-Panel/">Website</a>
   &nbsp;·&nbsp;
+  <a href="#a-quick-tour">Tour</a>
+  &nbsp;·&nbsp;
   <a href="#features">Features</a>
   &nbsp;·&nbsp;
   <a href="#quick-start">Quick start</a>
-  &nbsp;·&nbsp;
-  <a href="#how-versions-work">How versions work</a>
   &nbsp;·&nbsp;
   <a href="#troubleshooting">Troubleshooting</a>
   &nbsp;·&nbsp;
@@ -30,13 +30,22 @@
 
 <br>
 
-**Modern XAMPP Control Panel** is a drop-in replacement for the control panel that ships with XAMPP
-on Windows. It keeps the layout you already know (module rows, Start/Stop, Admin, Config, Logs) and
-fixes the things that hurt: databases corrupted by hard kills, cryptic "shutdown unexpectedly"
-errors, ports taken by something you can't see, and no way to change PHP or MariaDB versions.
+**Modern XAMPP Control Panel** is the control panel XAMPP should have shipped with. It starts and
+stops your servers without corrupting a database, says in plain words why something won't start,
+repairs it when it can, keeps PHP and MariaDB current, and sets up a WordPress site with HTTPS from
+nothing but a name.
 
-One signed, self-contained `.exe`. No installer, no runtime to install, nothing moved in your XAMPP
-folder that you didn't ask for.
+It replaces only the panel. Apache, MariaDB, PHP and your projects stay where they are, and the
+original `xampp-control.exe` keeps working beside it. One signed, self-contained `.exe`: no
+installer, no runtime, nothing moved in your XAMPP folder that you didn't ask for.
+
+<table>
+<tr>
+<td width="33%" valign="top"><b>Safe</b><br>MySQL is shut down, never killed. Configs are tested before a start. Anything the panel replaces is kept, so every change can be taken back.</td>
+<td width="33%" valign="top"><b>Clear</b><br>No more "shutdown unexpectedly". The panel names the port, the program, the file and the line, and Doctor checks everything in one go.</td>
+<td width="33%" valign="top"><b>Complete</b><br>PHP and MariaDB versions, HTTPS sites, WordPress in one step, Xdebug, Mailpit, Composer, databases and logs, without opening a config file.</td>
+</tr>
+</table>
 
 > [!NOTE]
 > This is an unofficial, community project by [CC Software](https://github.com/ClearanceClarence-Software).
@@ -44,9 +53,23 @@ folder that you didn't ask for.
 
 <br>
 
-<p align="center">
-  <img src="docs/assets/screenshots/main-light.png" alt="The main window with Apache, MySQL and Mailpit running" width="88%">
-</p>
+<table>
+<tr>
+<td width="50%" align="center"><img src="docs/assets/screenshots/main-light.png" alt="The Classic layout: the module table with Apache, MySQL and Mailpit running" width="100%"><br><sub><b>Classic</b>: the layout you already know</sub></td>
+<td width="50%" align="center"><img src="docs/assets/screenshots/modern-light.png" alt="The Modern layout: a sidebar, and the modules as rows with a switch" width="100%"><br><sub><b>Modern</b>: everything in one window</sub></td>
+</tr>
+</table>
+
+## New in 1.0
+
+- **Modern layout.** A sidebar with every tool as a page, and a switch on every module. Classic stays the default.
+- **Doctor.** One check of ports, configs, data, hosts, certificate and sites, with the fix beside each finding.
+- **MySQL repair.** "MySQL shutdown unexpectedly" fixed in two guarded steps that keep your databases.
+- **CMS sites.** WordPress installed from a name; Joomla and Drupal prepared for their installer; delete with a backup.
+- **Extras.** Composer, WP-CLI and Node.js, on the path of every terminal the panel opens.
+- **Security suggestions.** A password for MySQL's root and MySQL kept to this PC, each one click.
+
+The full list is in the [changelog](CHANGELOG.md).
 
 ## A quick tour
 
@@ -54,8 +77,16 @@ Every picture here is the app itself, taken by `tools\screenshots.ps1` on a pret
 
 <table>
 <tr>
-<td width="38%" valign="top"><h3>It tells you when there is an update</h3>At startup, and once a day, the panel looks for newer builds of the PHP, MariaDB, Mailpit and Xdebug you have installed. A count on Versions and an arrow on the row are the whole notice; a click takes you there.</td>
-<td><img src="docs/assets/screenshots/new-versions-light.png" alt="It tells you when there is an update" width="100%"></td>
+<td width="38%" valign="top"><h3>Two layouts, one panel</h3>Classic is the module table you know, with the tools as windows. Modern puts the same tools in a sidebar as pages of one window, with a switch on every module. Change between them under Config › Layout.</td>
+<td><img src="docs/assets/screenshots/modern-light.png" alt="The Modern layout" width="100%"></td>
+</tr>
+<tr>
+<td width="38%" valign="top"><h3>Doctor finds it, and fixes it</h3>One check of everything that usually goes wrong: ports, Apache's config, MySQL's data, the hosts file, the certificate and your sites. Each finding has its fix beside it, including the repair for "MySQL shutdown unexpectedly".</td>
+<td><img src="docs/assets/screenshots/doctor-light.png" alt="The Doctor's report" width="100%"></td>
+</tr>
+<tr>
+<td width="38%" valign="top"><h3>A new WordPress site from a name</h3>Type a name and press Install. The panel downloads WordPress in your language, creates the database and its own user, writes the config, runs the installer and gives the site an <code>https://name.test</code> address. Joomla and Drupal are prepared up to their own installer.</td>
+<td><img src="docs/assets/screenshots/wordpress-light.png" alt="The New site window" width="100%"></td>
 </tr>
 <tr>
 <td width="38%" valign="top"><h3>Several PHP versions, side by side</h3>Install another PHP from the official builds (checksum verified), switch between installed versions in seconds, and update the active one with one button. The version you leave stays installed until you remove it.</td>
@@ -66,12 +97,12 @@ Every picture here is the app itself, taken by `tools\screenshots.ps1` on a pret
 <td><img src="docs/assets/screenshots/versions-mariadb-light.png" alt="MariaDB too, with your data" width="100%"></td>
 </tr>
 <tr>
-<td width="38%" valign="top"><h3>Port conflicts, solved</h3>When something else holds port 80 or 443, the panel names it and offers the fix: stop it, or move Apache to a free port and update the config for you.</td>
-<td><img src="docs/assets/screenshots/port-conflict-light.png" alt="Port conflicts, solved" width="100%"></td>
+<td width="38%" valign="top"><h3>Updates announce themselves</h3>At startup, and once a day, the panel looks for newer builds of the PHP, MariaDB, Mailpit and Xdebug you have installed. A count on Versions and an arrow on the row are the whole notice.</td>
+<td><img src="docs/assets/screenshots/new-versions-light.png" alt="Updates announce themselves" width="100%"></td>
 </tr>
 <tr>
-<td width="38%" valign="top"><h3>See what listens where</h3>Every program that listens on a port, with what the port is for. XAMPP's own are marked, anything standing in the way of Apache or MySQL is called out, and the chosen program's details and actions sit beside the list.</td>
-<td><img src="docs/assets/screenshots/netstat-light.png" alt="See what listens where" width="100%"></td>
+<td width="38%" valign="top"><h3>Port conflicts, solved</h3>When something else holds port 80 or 443, the panel names it and offers the fix: stop it, or move Apache to a free port and update the config for you.</td>
+<td><img src="docs/assets/screenshots/port-conflict-light.png" alt="Port conflicts, solved" width="100%"></td>
 </tr>
 <tr>
 <td width="38%" valign="top"><h3>Errors you can read</h3>Apache's config is tested before it starts. A typo shows up as the file and the line, not as "Apache shutdown unexpectedly".</td>
@@ -86,7 +117,7 @@ Every picture here is the app itself, taken by `tools\screenshots.ps1` on a pret
 <td><img src="docs/assets/screenshots/php-light.png" alt="PHP settings and Xdebug" width="100%"></td>
 </tr>
 <tr>
-<td width="38%" valign="top"><h3>Databases at a glance</h3>Every database with its size, and the chosen one beside the list: tables, collation and its last export. Export to a plain <code>.sql</code> file in <code>mysql_dumps</code>, import, drop, or open it in phpMyAdmin.</td>
+<td width="38%" valign="top"><h3>Databases at a glance</h3>Every database with its size, and the chosen one beside the list: tables, collation and its last export. Export to a plain <code>.sql</code> file, import, drop, or open it in phpMyAdmin.</td>
 <td><img src="docs/assets/screenshots/databases-light.png" alt="Databases at a glance" width="100%"></td>
 </tr>
 <tr>
@@ -94,8 +125,12 @@ Every picture here is the app itself, taken by `tools\screenshots.ps1` on a pret
 <td><img src="docs/assets/screenshots/logs-light.png" alt="Logs in one place" width="100%"></td>
 </tr>
 <tr>
-<td width="38%" valign="top"><h3>Options that stay out of the way</h3>Theme, language, autostart, tray, editor and browser. Everything is stored in one settings file; nothing in your XAMPP folder moves unless you ask.</td>
-<td><img src="docs/assets/screenshots/config-light.png" alt="Options that stay out of the way" width="100%"></td>
+<td width="38%" valign="top"><h3>See what listens where</h3>Every program that listens on a port, with what the port is for. XAMPP's own are marked, and anything standing in the way of Apache or MySQL is called out.</td>
+<td><img src="docs/assets/screenshots/netstat-light.png" alt="See what listens where" width="100%"></td>
+</tr>
+<tr>
+<td width="38%" valign="top"><h3>Composer, WP-CLI and Node.js</h3>Extras installs them into the XAMPP folder with one click. Every terminal the panel opens has them on its path, beside PHP and MySQL; Windows itself is not changed.</td>
+<td><img src="docs/assets/screenshots/extras-light.png" alt="The Extras window" width="100%"></td>
 </tr>
 </table>
 
@@ -104,17 +139,20 @@ Every picture here is the app itself, taken by `tools\screenshots.ps1` on a pret
 | | XAMPP Control Panel | Modern XAMPP Control Panel |
 |---|---|---|
 | Stopping MySQL/MariaDB | Ends the process | Clean shutdown with `mariadb-admin`, so InnoDB flushes its logs |
+| "MySQL shutdown unexpectedly" | A forum search | Doctor says why and repairs the data, keeping your databases |
 | When a server won't start | "Shutdown unexpectedly" | `httpd -t` runs first; otherwise the last lines of the error log show in the panel |
 | Ports in use | Generic warning | Names the program and PID, then offers to end it, stop IIS, or move the module |
 | PHP / MariaDB versions | Whatever came with XAMPP | Install, update, switch and roll back, from the official feeds |
 | Local sites | Edit `httpd-vhosts.conf` and the hosts file by hand | `https://myproject.test` in one click, with a certificate Windows trusts |
+| A new WordPress, Joomla or Drupal site | Download, unzip, phpMyAdmin, config, installer | A name and one button |
 | php.ini | Open it in Notepad | Common settings, every extension, and Xdebug with one button |
+| Composer, WP-CLI, Node.js | Install each yourself and fix PATH | One click each, on the path of the panel's terminals |
 | Mail from PHP | Goes nowhere, or everywhere | Mailpit catches it at `localhost:8025` |
 | Databases | phpMyAdmin | Sizes, export, import and drop from the panel, with phpMyAdmin one click away |
 | Logs | One file at a time, in Notepad | One window: every log, lines split into time and level, errors counted |
 | Updates for PHP and MariaDB | You find out yourself | Announced in the panel, installed with one click |
 | Admin prompts | Every service action | Once per session |
-| Look and feel | 2010s VCL, one theme | Light and dark, tray icon, same familiar layout |
+| Look and feel | 2010s VCL, one theme | Classic or Modern layout, light and dark, tray icon |
 
 ## Quick start
 
@@ -124,7 +162,8 @@ Every picture here is the app itself, taken by `tools\screenshots.ps1` on a pret
 3. Run it. It finds XAMPP in its own folder, the folder above it, or `C:\xampp`. If none of those has
    an install it says which folders it checked and lets you pick the right one or download XAMPP.
 
-To find it from Windows search afterwards, tick **Config › Show in the Start menu**.
+To find it from Windows search afterwards, tick **Config › Show in the Start menu**. To try the
+sidebar layout, choose **Config › Layout › Modern**.
 
 **Requirements:** Windows 10 or 11 (x64) and XAMPP for Windows, any recent version. The original
 control panel keeps working; the two can be used side by side.
@@ -140,25 +179,25 @@ control panel keeps working; the two can be used side by side.
 <summary><b>The panel</b></summary>
 <br>
 
-- **Familiar layout.** Module rows for Apache, MySQL, FileZilla, Mercury, Tomcat and Mailpit with
-  Service, PID(s), Port(s), Start/Stop, Admin, Config and Logs, plus Config, Netstat, Versions,
-  Databases, Logs, Sites, PHP, Shell, Explorer, Services, Help and About buttons.
+- **Two layouts.** Classic is the familiar module table (Service, PIDs, Ports, Start/Stop, Admin,
+  Config, Logs) with the tools as windows. Modern (Config › Layout) has a sidebar, the tools as pages
+  of one window, and a switch on every module. Both have every feature.
 - **Your language.** English and Norwegian Bokmål are built in; Config › Language switches at once. Adding a
   language is one JSON file, see [docs/translating.md](docs/translating.md).
-- **Light and dark themes.** Follows Windows by default; the sun/moon button in the header switches.
+- **Light and dark themes.** Follows Windows by default; the sun/moon button switches.
 - **Tray icon.** Shows what runs, starts and stops modules from its menu, keeps the panel out of
   the taskbar when minimized.
 - **One admin prompt per session.** Service actions and the hosts file reuse a single elevation.
-- **Start all and Stop all.** In the header of the module list and in the tray menu. Start all starts the
-  modules ticked as Autostart, or Apache and MySQL when none is.
+- **Start all and Stop all.** In the panel and in the tray menu. Start all starts the modules ticked
+  as Autostart, or Apache and MySQL when none is.
 - **Quit asks.** Closing with Apache or MySQL running offers a clean stop or leaving them running.
-- **Updates itself.** The header shows when a newer version exists; What's new lists every release since
+- **Updates itself.** The panel shows when a newer version exists; What's new lists every release since
   yours and installs the newest with one click (signed zip, checksum verified, the exe swapped on restart).
 - **Crash reports.** An unrecoverable error shows a window with the details and a button to open
   an issue; the report is also saved to `crash.log`.
 </details>
 
-<details open>
+<details>
 <summary><b>Safe servers</b></summary>
 <br>
 
@@ -174,12 +213,31 @@ control panel keeps working; the two can be used side by side.
   (Apache, MySQL, HTTP, Remote Desktop…), who can reach it, and a warning when a foreign program
   blocks a stopped module. Select one for its details and to open it in the browser, show its
   folder, copy, or end it. Search, or narrow to XAMPP's programs or the blocking ones.
-- **Logs window.** Every server log in one side list, each with a count of its recent errors. The
+- **Logs.** Every server log in one side list, each with a count of its recent errors. The
   chosen log is followed live, like `tail -f`, with each line split into time, level and message, a
   filter, a "Problems" switch, and a timeline that shows when things went wrong and jumps there.
 </details>
 
-<details open>
+<details>
+<summary><b>Doctor and repair</b></summary>
+<br>
+
+- **Doctor.** One check of everything the panel knows how to detect: the Visual C++ runtime, who
+  holds Apache's and MySQL's ports, Apache's config syntax, MySQL's data, the hosts file, the HTTPS
+  certificate, and each site's folder and PHP version. Each finding has its fix beside it where the
+  panel has one. Nothing is changed until you press a fix.
+- **MySQL repair.** When MySQL "shut down unexpectedly" because its data is damaged, Doctor repairs
+  it. The first step sets the Aria log files aside and keeps everything. If MySQL still doesn't
+  start, the second step restores the system tables from XAMPP's `mysql\backup`, keeps all your
+  databases, and sets root's password and the logins of your CMS sites again. Nothing is deleted:
+  the old data folder is kept whole beside the new one.
+- **Security suggestions.** With the servers running, Doctor says when MySQL's root has no password
+  and when MySQL or Apache answer other computers on the network. "Set a password…" makes one up,
+  gives it to root, saves it in the panel and writes it to phpMyAdmin's config. "This PC only"
+  binds MySQL to 127.0.0.1.
+</details>
+
+<details>
 <summary><b>Development tools</b></summary>
 <br>
 
@@ -187,6 +245,16 @@ control panel keeps working; the two can be used side by side.
   writes the virtual hosts to a marked block in `httpd-vhosts.conf`, tests the config, adds the
   names to the hosts file, issues a certificate from a local authority Windows trusts, and restarts
   Apache. `localhost` keeps serving `htdocs`. Each site has Editor and Terminal buttons.
+- **CMS sites in one go.** CMS › New site takes a name and does the rest. For WordPress that is
+  everything: it downloads the version you pick (latest, release candidate, beta, nightly or an older
+  branch) in your language, creates the database and a user for that site only, writes
+  `wp-config.php`, runs the installer and adds `https://name.test`. For Joomla and Drupal it does
+  everything up to their own installer and hands you the database details. Every step is shown and a
+  failed one is undone. The CMS list has the sites with their admin pages one click away, and
+  deletes one completely (folder, database, user and address) after saving a copy of its database.
+- **Extras.** Composer, WP-CLI and Node.js (the newest LTS) installed into `tools\` in the XAMPP
+  folder with one click each. The Terminal button on a site has them on its path, beside PHP and
+  MySQL; Composer and WP-CLI run with whichever PHP is active. Windows' own PATH is not changed.
 - **PHP settings.** The values everyone changes (memory limit, upload size, time limits, display
   errors, time zone) and every extension in `php\ext` with a check box. The previous file is kept
   as `php.ini.bak`.
@@ -199,7 +267,7 @@ control panel keeps working; the two can be used side by side.
   into a new or existing database, open it in phpMyAdmin, drop.
 </details>
 
-<details open>
+<details>
 <summary><b>Versions</b></summary>
 <br>
 
@@ -207,10 +275,10 @@ control panel keeps working; the two can be used side by side.
   downloads.mariadb.org (SHA-256 verified) or from a zip, switch between installed versions in
   seconds, switch back after any install or switch, remove what you no longer need.
 - **Updates are announced.** At startup and once a day the panel looks for newer builds of the PHP,
-  MariaDB, Mailpit and Xdebug you have installed. A count on the Versions button and an arrow on the
+  MariaDB, Mailpit and Xdebug you have installed. A count on Versions and an arrow on the
   module's row say so; "Update to 8.5.13" on the active row installs it, and the panel then asks
   whether to remove the build it replaced. A whole new PHP branch is mentioned once, not nagged about.
-- **FileZilla Server.** XAMPP still ships FileZilla Server 0.9.41 from 2012. The Versions window
+- **FileZilla Server.** XAMPP still ships FileZilla Server 0.9.41 from 2012. Versions
   runs the official 1.x installer you downloaded and the FileZilla row then controls the new
   server. (1.x can't read 0.9's settings, so FTP users are set up again in its Admin program.)
 - **XAMPP-style configuration.** Editor, browser, XAMPP folder, autostart per module, start
@@ -254,6 +322,8 @@ exact state from before the update. Downgrades are refused.
 | Installed versions | `C:\xampp\versions\` |
 | SQL dumps | `C:\xampp\mysql_dumps\` |
 | Mailpit | `C:\xampp\mailpit\` (exe, `mailpit.db`, `mailpit.log`) |
+| Extras (Composer, WP-CLI, Node.js) | `C:\xampp\tools\`, one folder each |
+| What a MySQL repair set aside | `C:\xampp\mysql\repair-<date>\` and `C:\xampp\mysql\data-before-repair-<date>\` |
 
 The local certificate authority's private key (`local-ca.pfx`) can sign certificates your browser
 trusts, the same way mkcert works. It never leaves your computer, but keep it private, and remove
@@ -266,8 +336,12 @@ fine for a local development machine but worth knowing.
 
 ## Troubleshooting
 
-Coming from the stock panel with a database that won't start? See
-[XAMPP: "Error: MySQL shutdown unexpectedly"](docs/guides/mysql-shutdown-unexpectedly.md) for the fix, step by step.
+Start with **Doctor**: it checks the usual causes in one go and offers the fix beside each finding.
+
+<details>
+<summary><b>MySQL shut down unexpectedly</b></summary>
+Open Doctor. If the MySQL data row says the data is damaged, <b>Repair…</b> fixes it in two steps and keeps your databases; the old data folder is kept beside the new one. To do it by hand on the stock panel, see <a href="docs/guides/mysql-shutdown-unexpectedly.md">the step-by-step guide</a>.
+</details>
 
 <details>
 <summary><b>MySQL won't stop cleanly</b></summary>
@@ -311,19 +385,29 @@ Requirements: the [.NET 10 SDK](https://dotnet.microsoft.com/download/dotnet/10.
 ```powershell
 git clone https://github.com/ClearanceClarence-Software/Modern-XAMPP-Control-Panel.git
 cd Modern-XAMPP-Control-Panel
-dotnet run --project XamppControl.csproj
+dotnet run --project panel
 ```
 
 Self-contained single-file build, as published in releases:
 
 ```powershell
-dotnet publish XamppControl.csproj -p:PublishProfile=win-x64
-# bin\publish\win-x64\XamppControl.exe
+dotnet publish panel -p:PublishProfile=win-x64
+# panel\bin\publish\win-x64\XamppControl.exe
 ```
 
 Releases are built, signed with a Certum code-signing certificate and uploaded as a draft on the
 maintainer's PC with `tools/release.ps1`; GitHub Actions checks that each push formats, builds and
 passes the tests. See [docs/code-signing.md](docs/code-signing.md) and [docs/testing.md](docs/testing.md).
+
+## Repository layout
+
+| Folder | What is in it |
+|---|---|
+| `panel/` | The control panel itself: the app's code, views, styles, icons and language files |
+| `tests/` | The unit tests |
+| `docs/` | Guides, the testing checklist, screenshots and brand assets |
+| `site/` | The website's builder, pages and styles |
+| `tools/` | Scripts for releases, screenshots, brand images, the website and winget |
 
 ## Contributing
 
@@ -339,7 +423,8 @@ dotnet test XamppControl.slnx
 ```
 
 and make sure none of them reports anything. The tests in `tests/` cover the parsers (release feeds,
-`php.ini`, virtual hosts, the hosts file, port rewriting, server log lines); add one when you change those.
+`php.ini`, virtual hosts, the hosts file, port rewriting, server log lines, the CMS release feeds,
+`wp-config.php`) and the file work of the MySQL repair; add one when you change those.
 
 ## Screenshots
 
@@ -350,7 +435,7 @@ screenshot. `XamppControl.exe --mock` opens the pretend PC to click around in. S
 
 ## Translating
 
-Every text is in `Lang/en.json`. Copy it to `Lang/<code>.json`, translate the values, and open a pull request;
+Every text is in `panel/Lang/en.json`. Copy it to `panel/Lang/<code>.json`, translate the values, and open a pull request;
 [docs/translating.md](docs/translating.md) has the rules and shows how to try a translation without building.
 
 ## Security
