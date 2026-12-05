@@ -4,15 +4,15 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Translating Modern XAMPP Control Panel · Modern XAMPP Control Panel</title>
-<meta name="description" content="Every piece of text the panel shows lives in one JSON file per language in Lang/. Lang/en.json is the source of truth; a translation is a copy of it with the right-hand sides translated.">
+<meta name="description" content="Every piece of text the panel shows lives in one JSON file per language in panel/Lang/. panel/Lang/en.json is the source of truth; a translation is a copy of it with the right-hand sides translated.">
 <link rel="canonical" href="https://clearanceclarence-software.github.io/Modern-XAMPP-Control-Panel/docs/translating/">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Translating Modern XAMPP Control Panel · Modern XAMPP Control Panel">
-<meta property="og:description" content="Every piece of text the panel shows lives in one JSON file per language in Lang/. Lang/en.json is the source of truth; a translation is a copy of it with the right-hand sides translated.">
+<meta property="og:description" content="Every piece of text the panel shows lives in one JSON file per language in panel/Lang/. panel/Lang/en.json is the source of truth; a translation is a copy of it with the right-hand sides translated.">
 <meta property="og:url" content="https://clearanceclarence-software.github.io/Modern-XAMPP-Control-Panel/docs/translating/">
 <meta property="og:image" content="https://clearanceclarence-software.github.io/Modern-XAMPP-Control-Panel/assets/img/social-preview.png">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="theme-color" content="#FB7A24">
+<meta name="theme-color" content="#0B0C0E">
 <link rel="icon" href="../../assets/img/favicon.svg" type="image/svg+xml">
 <link rel="preload" href="../../assets/fonts/bricolage-grotesque.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="../../assets/css/site.css">
@@ -45,11 +45,11 @@
 <a href="#what-is-not-translated">What is not translated</a>
 <a href="#for-developers">For developers</a>
   </nav>
-  <article class="prose"><p>Every piece of text the panel shows lives in one JSON file per language in <code>Lang/</code>. <code>Lang/en.json</code> is the source
+  <article class="prose"><p>Every piece of text the panel shows lives in one JSON file per language in <code>panel/Lang/</code>. <code>panel/Lang/en.json</code> is the source
 of truth; a translation is a copy of it with the right-hand sides translated.</p>
 <h2 id="add-or-improve-a-language">Add or improve a language</h2>
 <ol>
-<li>Copy <code>Lang/en.json</code> to <code>Lang/&lt;code&gt;.json</code>, where <code>&lt;code&gt;</code> is the language code Windows uses: <code>de</code>, <code>fr</code>, <code>es</code>,
+<li>Copy <code>panel/Lang/en.json</code> to <code>panel/Lang/&lt;code&gt;.json</code>, where <code>&lt;code&gt;</code> is the language code Windows uses: <code>de</code>, <code>fr</code>, <code>es</code>,
    <code>pt-BR</code>, <code>nb</code>... A plain language code (<code>de</code>) serves every region (<code>de-AT</code>, <code>de-CH</code>) unless a more specific file
    exists.</li>
 <li>Set <code>"$name"</code> to the language's own name, as it should appear in Config (<code>"Deutsch"</code>, <code>"Norsk bokmål"</code>).</li>
@@ -57,7 +57,7 @@ of truth; a translation is a copy of it with the right-hand sides translated.</p
 <li>Try it without building: put the file in a <code>lang</code> folder next to <code>XamppControl.exe</code> (or in
    <code>%AppData%\XamppControl\lang</code>), start the panel, and choose the language under <strong>Config › Language</strong>. Open
    windows switch at once.</li>
-<li>Send a pull request with the file in <code>Lang/</code>. <code>dotnet test XamppControl.slnx</code> checks it (see below).</li>
+<li>Send a pull request with the file in <code>panel/Lang/</code>. <code>dotnet test XamppControl.slnx</code> checks it (see below).</li>
 </ol>
 <p>You don't have to translate everything. A key you leave out, or delete, shows in English.</p>
 <h2 id="rules-for-the-values">Rules for the values</h2>
@@ -83,7 +83,7 @@ own wording.</p>
 <h2 id="for-developers">For developers</h2>
 <ul>
 <li>XAML: <code>Text="{DynamicResource Area.Key}"</code>. Code: <code>Loc.T("Area.Key")</code>, <code>Loc.T("Area.Key", value)</code>,
-  <code>Loc.Plural("Area.Key", count)</code>. Add the English text to <code>Lang/en.json</code> in the same change.</li>
+  <code>Loc.Plural("Area.Key", count)</code>. Add the English text to <code>panel/Lang/en.json</code> in the same change.</li>
 <li>Keys are <code>Area.PascalCaseWords</code>, where the area is the window or feature (<code>Main</code>, <code>Sites</code>, <code>Updates</code>,
   <code>Common</code> for text shared by several windows).</li>
 <li>Never build a sentence from translated fragments; give it one key with placeholders, so translators can reorder.</li>

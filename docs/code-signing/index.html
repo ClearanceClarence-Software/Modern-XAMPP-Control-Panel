@@ -12,7 +12,7 @@
 <meta property="og:url" content="https://clearanceclarence-software.github.io/Modern-XAMPP-Control-Panel/docs/code-signing/">
 <meta property="og:image" content="https://clearanceclarence-software.github.io/Modern-XAMPP-Control-Panel/assets/img/social-preview.png">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="theme-color" content="#FB7A24">
+<meta name="theme-color" content="#0B0C0E">
 <link rel="icon" href="../../assets/img/favicon.svg" type="image/svg+xml">
 <link rel="preload" href="../../assets/fonts/bricolage-grotesque.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="../../assets/css/site.css">
@@ -49,7 +49,7 @@ that every push builds (<code>.github/workflows/ci.yml</code>). This keeps the s
 Certum Open Source Code Signing certificate whose key lives in Certum's cloud, reached through SimplySign Desktop.</p>
 <h2 id="making-a-release">Making a release</h2>
 <ol>
-<li>Set <code>&lt;Version&gt;</code> in <code>XamppControl.csproj</code> and add the version's section to <code>CHANGELOG.md</code>:</li>
+<li>Set <code>&lt;Version&gt;</code> in <code>panel\XamppControl.csproj</code> and add the version's section to <code>CHANGELOG.md</code> (and, for a release that deserves more than the list, a post in <code>docs\releases\v&lt;version&gt;.md</code>, which then becomes the release notes):</li>
 </ol>
 <p><code>markdown
    ## [0.2.2] - 2026-11-02</code></p>

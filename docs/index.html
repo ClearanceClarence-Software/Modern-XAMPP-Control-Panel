@@ -12,7 +12,7 @@
 <meta property="og:url" content="https://clearanceclarence-software.github.io/Modern-XAMPP-Control-Panel/docs/">
 <meta property="og:image" content="https://clearanceclarence-software.github.io/Modern-XAMPP-Control-Panel/assets/img/social-preview.png">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="theme-color" content="#FB7A24">
+<meta name="theme-color" content="#0B0C0E">
 <link rel="icon" href="../assets/img/favicon.svg" type="image/svg+xml">
 <link rel="preload" href="../assets/fonts/bricolage-grotesque.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="../assets/css/site.css">
@@ -111,6 +111,14 @@ exact state from before the update. Downgrades are refused.</p>
 <td>Mailpit</td>
 <td><code>C:\xampp\mailpit\</code> (exe, <code>mailpit.db</code>, <code>mailpit.log</code>)</td>
 </tr>
+<tr>
+<td>Extras (Composer, WP-CLI, Node.js)</td>
+<td><code>C:\xampp\tools\</code>, one folder each</td>
+</tr>
+<tr>
+<td>What a MySQL repair set aside</td>
+<td><code>C:\xampp\mysql\repair-&lt;date&gt;\</code> and <code>C:\xampp\mysql\data-before-repair-&lt;date&gt;\</code></td>
+</tr>
 </tbody>
 </table>
 <p>The local certificate authority's private key (<code>local-ca.pfx</code>) can sign certificates your browser
@@ -121,8 +129,12 @@ Certification Authorities) if you stop using the panel.</p>
 dumps, the Databases window and upgrades. It is stored in plain text in <code>settings.json</code>, which is
 fine for a local development machine but worth knowing.</p>
 <h2 id="troubleshooting">Troubleshooting</h2>
-<p>Coming from the stock panel with a database that won't start? See
-<a href="../guides/mysql-shutdown-unexpectedly/">XAMPP: "Error: MySQL shutdown unexpectedly"</a> for the fix, step by step.</p>
+<p>Start with <strong>Doctor</strong>: it checks the usual causes in one go and offers the fix beside each finding.</p>
+<details>
+<summary><b>MySQL shut down unexpectedly</b></summary>
+Open Doctor. If the MySQL data row says the data is damaged, <b>Repair…</b> fixes it in two steps and keeps your databases; the old data folder is kept beside the new one. To do it by hand on the stock panel, see <a href="../guides/mysql-shutdown-unexpectedly/">the step-by-step guide</a>.
+</details>
+
 <details>
 <summary><b>MySQL won't stop cleanly</b></summary>
 Set the root password under Config › Service and Port Settings. If the server really is stuck, use <b>Force stop</b>.
@@ -162,11 +174,11 @@ Check that the Mailpit row is running and that <code>php.ini</code> has <code>se
 <p>Requirements: the <a href="https://dotnet.microsoft.com/download/dotnet/10.0">.NET 10 SDK</a>.</p>
 <pre><code class="language-powershell">git clone https://github.com/ClearanceClarence-Software/Modern-XAMPP-Control-Panel.git
 cd Modern-XAMPP-Control-Panel
-dotnet run --project XamppControl.csproj
+dotnet run --project panel
 </code></pre>
 <p>Self-contained single-file build, as published in releases:</p>
-<pre><code class="language-powershell">dotnet publish XamppControl.csproj -p:PublishProfile=win-x64
-# bin\publish\win-x64\XamppControl.exe
+<pre><code class="language-powershell">dotnet publish panel -p:PublishProfile=win-x64
+# panel\bin\publish\win-x64\XamppControl.exe
 </code></pre>
 <p>Releases are built, signed with a Certum code-signing certificate and uploaded as a draft on the
 maintainer's PC with <code>tools/release.ps1</code>; GitHub Actions checks that each push formats, builds and
