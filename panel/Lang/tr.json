@@ -74,6 +74,8 @@
   "Main.UnknownProcess": "bilinmeyen işlem",
   "Main.UsePort": "{0} portunu kullan",
   "Main.UsePortsAnd": "{0} ve {1} portlarını kullan",
+  "Main.UpdateAvailable": "Güncelleme var",
+  "Main.UpdateDetail": "{0} · Yenilikleri gör",
   "Main.VersionIsAvailable": "{0} kullanıma sunuldu",
   "Main.WindowTitle": "{0} {1}   [ Derleme: {2} ]",
   "Main.XamppNotFoundChooseFolder": "XAMPP bulunamadı - XAMPP klasörünüzü seçin",

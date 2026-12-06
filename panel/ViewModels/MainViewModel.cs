@@ -112,16 +112,22 @@ public sealed class MainViewModel : ObservableObject, IModuleHost, IDisposable
             {
                 OnPropertyChanged(nameof(HasAppUpdate));
                 OnPropertyChanged(nameof(AppUpdateText));
+                OnPropertyChanged(nameof(AppUpdateDetail));
                 OnPropertyChanged(nameof(CanInstallAppUpdate));
                 OnPropertyChanged(nameof(AppUpdateHint));
             }
         }
     }
 
-    /// <summary>True when <see cref="AppUpdate"/> is set; shows the header's update link.</summary>
+    /// <summary>True when <see cref="AppUpdate"/> is set; shows the update notice.</summary>
     public bool HasAppUpdate => AppUpdate is not null;
 
-    /// <summary>The header's update link, e.g. "v0.2.1 is available"; empty without an update.</summary>
+    /// <summary>
+    /// The second line of the update notice, e.g. "v1.0.1 · See what's new"; empty without an update.
+    /// </summary>
+    public string AppUpdateDetail => AppUpdate is { } update ? Loc.T("Main.UpdateDetail", update.Version) : "";
+
+    /// <summary>The What's new window's heading, e.g. "v0.2.1 is available"; empty without an update.</summary>
     public string AppUpdateText => AppUpdate is { } update ? Loc.T("Main.VersionIsAvailable", update.Version) : "";
 
     /// <summary>The line under the What's new title, naming the running version.</summary>
@@ -309,6 +315,7 @@ public sealed class MainViewModel : ObservableObject, IModuleHost, IDisposable
     /// </summary>
     private void OnLanguageChanged()
     {
+        OnPropertyChanged(nameof(AppUpdateDetail));
         OnPropertyChanged(nameof(AppUpdateText));
         OnPropertyChanged(nameof(AppUpdateSubtitle));
         OnPropertyChanged(nameof(AppUpdateHint));

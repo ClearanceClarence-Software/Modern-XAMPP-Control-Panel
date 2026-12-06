@@ -516,6 +516,33 @@
         <Setter Property="Background" Value="{DynamicResource CardBrush}" />
     </Style>
 
+    <!-- The notice that a newer version of the panel is out: a tinted button with an orange mark, the words
+         "Update available" and the version under them. Classic shows it in the header, Modern in the sidebar. -->
+    <Style Selector="Button.update">
+        <Setter Property="Background" Value="{DynamicResource UpdatePillBrush}" />
+        <Setter Property="BorderBrush" Value="{DynamicResource UpdatePillBorderBrush}" />
+        <Setter Property="BorderThickness" Value="1" />
+        <Setter Property="CornerRadius" Value="10" />
+        <Setter Property="Padding" Value="8,6,12,6" />
+        <Setter Property="Cursor" Value="Hand" />
+        <Setter Property="VerticalAlignment" Value="Center" />
+    </Style>
+    <Style Selector="Button.update:pointerover /template/ ContentPresenter#PART_ContentPresenter">
+        <Setter Property="Background" Value="{DynamicResource UpdatePillBrush}" />
+        <Setter Property="BorderBrush" Value="{DynamicResource AccentBrush}" />
+    </Style>
+    <Style Selector="Button.update:pressed /template/ ContentPresenter#PART_ContentPresenter">
+        <Setter Property="Background" Value="{DynamicResource UpdatePillBrush}" />
+        <Setter Property="BorderBrush" Value="{DynamicResource AccentBrush}" />
+    </Style>
+    <Style Selector="Border.updatemark">
+        <Setter Property="Width" Value="26" />
+        <Setter Property="Height" Value="26" />
+        <Setter Property="CornerRadius" Value="13" />
+        <Setter Property="Background" Value="{DynamicResource AccentBrush}" />
+        <Setter Property="VerticalAlignment" Value="Center" />
+    </Style>
+
     <!-- The Modern layout's sidebar: one entry per page or tool; the chosen page is tinted in the accent -->
     <Style Selector="Button.nav">
         <Setter Property="Height" Value="34" />

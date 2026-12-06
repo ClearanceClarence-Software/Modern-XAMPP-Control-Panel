@@ -74,6 +74,8 @@
   "Main.UnknownProcess": "unknown process",
   "Main.UsePort": "Use port {0}",
   "Main.UsePortsAnd": "Use ports {0} and {1}",
+  "Main.UpdateAvailable": "Update available",
+  "Main.UpdateDetail": "{0} · See what's new",
   "Main.VersionIsAvailable": "{0} is available",
   "Main.WindowTitle": "{0} {1}   [ Compiled: {2} ]",
   "Main.XamppNotFoundChooseFolder": "XAMPP not found - choose your XAMPP folder",

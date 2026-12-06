@@ -39,12 +39,6 @@
                             <TextBlock Text="{DynamicResource Main.ModernXAMPPControlPanel}" FontSize="20" FontWeight="Bold" />
                             <TextBlock Text="{Binding Version}" FontSize="13" Foreground="{DynamicResource MutedBrush}"
                                        VerticalAlignment="Bottom" Margin="0,0,0,3" />
-                            <Button Content="{Binding AppUpdateText}" Click="AppUpdate_Click"
-                                    IsVisible="{Binding HasAppUpdate}" VerticalAlignment="Bottom"
-                                    Padding="8,1" FontSize="11" MinHeight="0" CornerRadius="10"
-                                    Background="{DynamicResource UpdatePillBrush}" BorderBrush="{DynamicResource UpdatePillBorderBrush}"
-                                    BorderThickness="1" Foreground="{DynamicResource LinkBrush}"
-                                    ToolTip.Tip="{DynamicResource Main.SeeWhatSNewAndTip}" />
                         </StackPanel>
                         <StackPanel Orientation="Horizontal" Spacing="8">
                             <TextBlock Text="{Binding Subtitle}" FontSize="12" Foreground="{DynamicResource MutedBrush}"
@@ -56,8 +50,26 @@
                     </StackPanel>
                 </StackPanel>
 
-                <!-- About and the light/dark switch: the moon shows in the light theme, the sun in the dark one -->
+                <!-- A newer version of the panel, then About and the light/dark switch: the moon shows in the light
+                     theme, the sun in the dark one -->
                 <StackPanel Grid.Column="1" Orientation="Horizontal" Spacing="2" VerticalAlignment="Center">
+                    <Button Classes="update" Click="AppUpdate_Click" IsVisible="{Binding HasAppUpdate}" Margin="0,0,10,0"
+                            ToolTip.Tip="{DynamicResource Main.SeeWhatSNewAndTip}">
+                        <StackPanel Orientation="Horizontal" Spacing="10">
+                            <Border Classes="updatemark">
+                                <v:Glyph Data="{StaticResource IconUpdate}" Width="14" Height="14" Foreground="White"
+                                         Accent="White" HorizontalAlignment="Center" VerticalAlignment="Center" />
+                            </Border>
+                            <StackPanel VerticalAlignment="Center">
+                                <TextBlock Text="{DynamicResource Main.UpdateAvailable}" FontSize="12.5" FontWeight="SemiBold"
+                                           Foreground="{DynamicResource TextBrush}" />
+                                <TextBlock Text="{Binding AppUpdateDetail}" FontSize="11"
+                                           Foreground="{DynamicResource LinkBrush}" />
+                            </StackPanel>
+                            <TextBlock Text="›" FontSize="17" VerticalAlignment="Center" Margin="2,0,0,2"
+                                       Foreground="{DynamicResource MutedBrush}" />
+                        </StackPanel>
+                    </Button>
                     <Button Classes="ghost" Width="36" Height="36" Click="About_Click" ToolTip.Tip="{DynamicResource Main.AboutThisPanelTip}">
                         <v:Glyph Width="18" Height="18" Data="{StaticResource IconInfo}" Tint="{StaticResource IconInfoTint}" />
                     </Button>

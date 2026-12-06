@@ -3,6 +3,14 @@
 All notable changes to Modern XAMPP Control Panel. The release script copies the section for each version into
 its GitHub release.
 
+## [Unreleased]
+
+### Changed
+
+- **The update notice.** A newer version of the panel is now announced by a proper notice instead of a small
+  pill beside the version number: an orange mark, "Update available" and the version, in the header of the
+  Classic layout and at the bottom of the Modern sidebar. It opens What's new as before.
+
 ## [1.0.1] - 2026-12-06
 
 ### Added

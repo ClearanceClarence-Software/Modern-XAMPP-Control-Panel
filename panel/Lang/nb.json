@@ -74,6 +74,8 @@
   "Main.UnknownProcess": "ukjent prosess",
   "Main.UsePort": "Bruk port {0}",
   "Main.UsePortsAnd": "Bruk port {0} og {1}",
+  "Main.UpdateAvailable": "Oppdatering tilgjengelig",
+  "Main.UpdateDetail": "{0} · Se hva som er nytt",
   "Main.VersionIsAvailable": "{0} er tilgjengelig",
   "Main.WindowTitle": "{0} {1}   [ Kompilert: {2} ]",
   "Main.XamppNotFoundChooseFolder": "Fant ikke XAMPP - velg XAMPP-mappen din",
