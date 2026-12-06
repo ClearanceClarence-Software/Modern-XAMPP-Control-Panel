@@ -56,6 +56,16 @@
             </Grid>
         </Border>
 
+        <!-- Translators: one row per language someone contributed, the language in its own name -->
+        <Border Classes="card" Padding="14,10">
+            <Grid ColumnDefinitions="110,*" RowDefinitions="Auto,Auto">
+                <TextBlock Grid.Row="0" Grid.ColumnSpan="2" Text="{DynamicResource About.Translators}" FontSize="12"
+                           FontWeight="SemiBold" />
+                <TextBlock Grid.Row="1" Grid.Column="0" Classes="k" Text="Türkçe" Margin="0,6,0,0" />
+                <TextBlock Grid.Row="1" Grid.Column="1" Classes="v" Text="NovaYear" Margin="0,6,0,0" />
+            </Grid>
+        </Border>
+
         <!-- Update check -->
         <Grid ColumnDefinitions="Auto,12,*">
             <Button Grid.Column="0" Classes="tool" x:Name="CheckButton" Content="{DynamicResource About.CheckForUpdates}" Click="CheckUpdates_Click" />

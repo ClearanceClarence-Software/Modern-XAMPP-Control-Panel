@@ -3,6 +3,17 @@
 All notable changes to Modern XAMPP Control Panel. The release script copies the section for each version into
 its GitHub release.
 
+## [1.0.1] - 2026-12-06
+
+### Added
+
+- **Turkish.** The whole panel is available in Turkish (Config › Language), translated by NovaYear. Thank you!
+  The About window lists the translators.
+
+### Changed
+
+- Avalonia, the framework the panel is drawn with, is updated from 12.1.5 to 12.2.1.
+
 ## [1.0.0] - 2026-12-05
 
 The first stable release. The panel now does the whole job: it runs the servers safely, says what is wrong,
@@ -269,6 +280,7 @@ First release: the XAMPP-style panel with clean MySQL/MariaDB shutdown, explaine
 conflict finder, Netstat, XAMPP-style configuration, and installing, switching and rolling back PHP and
 MariaDB versions.
 
+[1.0.1]: https://github.com/ClearanceClarence-Software/Modern-XAMPP-Control-Panel/releases/tag/v1.0.1
 [1.0.0]: https://github.com/ClearanceClarence-Software/Modern-XAMPP-Control-Panel/releases/tag/v1.0.0
 [0.5.0]: https://github.com/ClearanceClarence-Software/Modern-XAMPP-Control-Panel/releases/tag/v0.5.0
 [0.4.0]: https://github.com/ClearanceClarence-Software/Modern-XAMPP-Control-Panel/releases/tag/v0.4.0

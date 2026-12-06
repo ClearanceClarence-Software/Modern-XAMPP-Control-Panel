@@ -2,17 +2,18 @@
 <!-- description: A free, open-source replacement for the XAMPP Control Panel on Windows: clean MySQL shutdowns, a Doctor that repairs "MySQL shutdown unexpectedly", PHP and MariaDB versions side by side, HTTPS local sites and WordPress in one step. -->
 <!-- nav: home -->
 <section class="hero">
-  <div class="field" aria-hidden="true"></div>
+  <div class="glow" aria-hidden="true"></div>
   <div class="wrap">
-    <div class="copy">
-      <p class="logline"><span class="t">for XAMPP on Windows</span><span class="s">[main]</span><span class="ok">Control Panel Ready</span></p>
-      <h1>The control panel XAMPP should have <em>shipped with.</em></h1>
-      <p class="lede">It runs your servers without corrupting a database, says in plain words why something won't start, repairs it when it can, and sets up a WordPress site with HTTPS from nothing but a name.</p>
-      <div class="cta">
-        <a class="btn go" href="{{root}}download/">Download for Windows <small data-latest="label"></small></a>
-        <a class="btn line" href="https://github.com/ClearanceClarence-Software/Modern-XAMPP-Control-Panel">Source on GitHub</a>
-      </div>
-      <p class="under">Version 1.0 · free · open source (MIT) · one signed .exe · no installer</p>
+    <a class="pill" href="{{root}}changelog/"><b>1.0</b><span>Doctor, MySQL repair and a Modern layout</span><i>What's new →</i></a>
+    <h1>The control panel XAMPP should have <em>shipped with.</em></h1>
+    <p class="lede">It runs your servers without corrupting a database, says in plain words why something won't start, repairs it when it can, and sets up a WordPress site with HTTPS from nothing but a name.</p>
+    <div class="cta">
+      <a class="btn go" href="{{root}}download/">Download for Windows <small data-latest="label"></small></a>
+      <a class="btn line" href="https://github.com/ClearanceClarence-Software/Modern-XAMPP-Control-Panel">Source on GitHub</a>
+    </div>
+    <p class="under">Free · open source (MIT) · one signed .exe · no installer</p>
+    <div class="stage">
+      <div class="shot" data-scene="main"><img src="{{root}}assets/screenshots/main-light.png" alt="The main window: Apache, MySQL and Mailpit running, with the log underneath" width="1564" height="1247"></div>
       <div class="boot" aria-hidden="true">
         <div><span class="t">09:17:49</span><span class="s">[Apache]</span>Attempting to start Apache app...</div>
         <div><span class="t">09:17:50</span><span class="s">[Apache]</span><span class="ok">Status change detected: running (PID: 21704)</span></div>
@@ -20,7 +21,6 @@
         <div><span class="t">09:18:12</span><span class="s">[update]</span><span class="ok">An update for PHP 8.5 is available: 8.5.13</span></div>
       </div>
     </div>
-    <div class="shot"><img src="{{root}}assets/screenshots/main-light.png" alt="The main window: Apache, MySQL and Mailpit running, with the log underneath" width="1560" height="1338"></div>
   </div>
 </section>
 
@@ -227,7 +227,7 @@
       <details><summary>Is it official?</summary><p>No. It is an unofficial, community project by CC Software, not affiliated with or endorsed by Apache Friends. The source is on GitHub under the MIT license.</p></details>
       <details><summary>Windows says "unrecognized app". Is that normal?</summary><p>For a small project, yes: SmartScreen warns about any program it has not seen many times yet. Releases are code-signed, and the reference shows how to check the signature. Choose <b>More info › Run anyway</b>.</p></details>
       <details><summary>Will my databases be safe during a MariaDB update?</summary><p>The new version starts with a copy of your databases, made after a full clean shutdown. The previous version keeps its own untouched copy, so switching back gives you the exact state from before the update.</p></details>
-      <details><summary>Which languages does it speak?</summary><p>English and Norwegian Bokmål are built in. A language is a single JSON file, so adding yours is a small pull request.</p></details>
+      <details><summary>Which languages does it speak?</summary><p>English, Norwegian Bokmål and Turkish are built in. A language is a single JSON file, so adding yours is a small pull request.</p></details>
     </div>
   </div>
 </section>

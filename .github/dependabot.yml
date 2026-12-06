@@ -1,0 +1,20 @@
+# Dependabot opens a pull request once a month when a package or an action has a newer version.
+# Related packages come as one pull request, so Avalonia's four packages are never half updated.
+version: 2
+updates:
+  - package-ecosystem: nuget
+    # The projects are not in the top folder: the panel and its tests each have their own.
+    directories:
+      - /panel
+      - /tests/XamppControl.Tests
+    schedule:
+      interval: monthly
+    groups:
+      avalonia:
+        patterns: ['Avalonia*']
+      test-packages:
+        patterns: ['xunit*', 'Microsoft.NET.Test.Sdk']
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: monthly
