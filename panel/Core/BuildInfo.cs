@@ -59,7 +59,7 @@ public static class BuildInfo
     /// <summary>The copyright line, for the About window, in the panel's language.</summary>
     public static string Copyright => Loc.T("About.Copyright");
 
-    /// <summary>The .NET runtime this build runs on, e.g. ".NET 10.0.2".</summary>
+    /// <summary>The .NET runtime this build runs on, e.g. ".NET 11.0.1".</summary>
     public static string Runtime => $".NET {Environment.Version}";
 
     /// <summary>The Avalonia version the UI is built with.</summary>

@@ -7,7 +7,7 @@
   <a href="https://github.com/ClearanceClarence-Software/Modern-XAMPP-Control-Panel/releases"><img alt="Downloads" src="https://img.shields.io/github/downloads/ClearanceClarence-Software/Modern-XAMPP-Control-Panel/total?style=flat-square&color=F47A26"></a>
   <a href="https://github.com/ClearanceClarence-Software/Modern-XAMPP-Control-Panel/actions/workflows/ci.yml"><img alt="Build" src="https://img.shields.io/github/actions/workflow/status/ClearanceClarence-Software/Modern-XAMPP-Control-Panel/ci.yml?style=flat-square&label=build"></a>
   <img alt="Windows 10 and 11" src="https://img.shields.io/badge/Windows-10%20%7C%2011-0078D4?style=flat-square">
-  <img alt=".NET 10 + Avalonia" src="https://img.shields.io/badge/.NET%2010-Avalonia-512BD4?style=flat-square">
+  <img alt=".NET 11 + Avalonia" src="https://img.shields.io/badge/.NET%2011-Avalonia-512BD4?style=flat-square">
   <img alt="Code signed" src="https://img.shields.io/badge/releases-code%20signed-2EA043?style=flat-square">
   <a href="LICENSE"><img alt="MIT license" src="https://img.shields.io/github/license/ClearanceClarence-Software/Modern-XAMPP-Control-Panel?style=flat-square"></a>
 </p>
@@ -380,7 +380,7 @@ Check that the Mailpit row is running and that <code>php.ini</code> has <code>se
 
 ## Building from source
 
-Requirements: the [.NET 10 SDK](https://dotnet.microsoft.com/download/dotnet/10.0).
+Requirements: the [.NET 11 SDK](https://dotnet.microsoft.com/download/dotnet/11.0).
 
 ```powershell
 git clone https://github.com/ClearanceClarence-Software/Modern-XAMPP-Control-Panel.git
@@ -451,5 +451,5 @@ XAMPP is a trademark of [Apache Friends](https://www.apachefriends.org/).
 Apache, MariaDB, MySQL, PHP, Xdebug and Mailpit are trademarks or projects of their respective owners.
 
 <p align="center">
-  <sub>Built with <a href="https://avaloniaui.net/">Avalonia</a> and .NET 10 · Made in Skien, Norway</sub>
+  <sub>Built with <a href="https://avaloniaui.net/">Avalonia</a> and .NET 11 · Made in Skien, Norway</sub>
 </p>

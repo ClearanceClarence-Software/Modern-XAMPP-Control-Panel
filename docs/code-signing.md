@@ -41,6 +41,6 @@ run it, so the first releases may show a warning that names the publisher instea
 
 ## Requirements on the release PC
 
-- PowerShell 7, the .NET 10 SDK and the GitHub CLI (`winget install GitHub.cli`)
+- PowerShell 7, the .NET 11 SDK and the GitHub CLI (`winget install GitHub.cli`)
 - `signtool.exe` from the Windows SDK (the "Signing Tools for Desktop Apps" feature is enough)
 - SimplySign Desktop with the Certum certificate

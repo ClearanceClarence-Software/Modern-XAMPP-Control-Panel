@@ -10,6 +10,8 @@ its GitHub release.
 - **The update notice.** A newer version of the panel is now announced by a proper notice instead of a small
   pill beside the version number: an orange mark, "Update available" and the version, in the header of the
   Classic layout and at the bottom of the Modern sidebar. It opens What's new as before.
+- The panel is built on .NET 11 instead of .NET 10. The runtime is inside the exe as before, so there is
+  nothing to install.
 
 ## [1.0.1] - 2026-12-06
 
