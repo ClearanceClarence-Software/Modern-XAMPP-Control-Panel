@@ -51,8 +51,10 @@
 <p>The active build always lives where XAMPP expects it (<code>C:\xampp\php</code> and <code>C:\xampp\mysql</code>), so
 Apache's config and <code>my.ini</code> keep working. Other builds are kept in <code>C:\xampp\versions\php\&lt;version&gt;</code>
 and <code>C:\xampp\versions\mariadb\&lt;version&gt;</code>, and switching swaps the folders.</p>
-<p><strong>PHP.</strong> Only PHP 8 Thread Safe x64 builds are supported, because XAMPP runs PHP as an Apache
-module. A new version carries over your <code>php.ini</code>, PEAR and XAMPP's extras. Extensions the new build
+<p><strong>PHP.</strong> Only PHP 8 Thread Safe x64 builds can be the default, because XAMPP runs PHP as an Apache
+module. A site with a PHP version of its own (Sites › PHP) is answered by that version's
+<code>php-cgi.exe</code> instead, which the panel runs on a local port while Apache runs; that is how PHP 5.6 and
+7 can serve single sites. A new version carries over your <code>php.ini</code>, PEAR and XAMPP's extras. Extensions the new build
 doesn't include are commented out in <code>php.ini</code> and listed in the log. On every install or switch,
 the DLLs PHP shares with Apache (OpenSSL, libssh2, nghttp2, …) are synced, using the newer copy of
 each, so <code>php_curl</code> and <code>mod_ssl</code> both load.</p>
@@ -171,7 +173,7 @@ Check that the Mailpit row is running and that <code>php.ini</code> has <code>se
 </details>
 
 <h2 id="building-from-source">Building from source</h2>
-<p>Requirements: the <a href="https://dotnet.microsoft.com/download/dotnet/10.0">.NET 10 SDK</a>.</p>
+<p>Requirements: the <a href="https://dotnet.microsoft.com/download/dotnet/11.0">.NET 11 SDK</a>.</p>
 <pre><code class="language-powershell">git clone https://github.com/ClearanceClarence-Software/Modern-XAMPP-Control-Panel.git
 cd Modern-XAMPP-Control-Panel
 dotnet run --project panel

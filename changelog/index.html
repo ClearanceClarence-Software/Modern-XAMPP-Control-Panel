@@ -35,11 +35,43 @@
 <main id="main">
 
 <div class="top"><div class="wrap">
-  <p class="logline"><span class="s">[update]</span><span class="ok">10 releases</span></p>
+  <p class="logline"><span class="s">[update]</span><span class="ok">11 releases</span></p>
   <h1>Changelog</h1>
   <p class="lede">What changed in each version. The panel shows the same notes before it updates itself.</p>
 </div></div>
-<div class="wrap" style="padding:24px 0 104px"><div class="release" id="v1.0.1"><div class="v"><b>1.0.1</b><span>2026-12-06</span></div><div class="prose"><h3 id="added">Added</h3>
+<div class="wrap" style="padding:24px 0 104px"><div class="release" id="v1.1.0"><div class="v"><b>1.1.0</b><span>2026-12-10</span></div><div class="prose"><h3 id="added">Added</h3>
+<ul>
+<li><strong>PHP version per site.</strong> Sites has a PHP column: a site stays on Default (the PHP XAMPP runs) or takes any
+  other version installed under Versions. Apache starts a helper for each version in use and stops it again,
+  and its row shows which ones run. A site's terminal gets its own PHP first on the PATH, and Doctor judges a
+  WordPress site by the version it runs on. A site on its own version can be slower than on Default.</li>
+<li><strong>Old PHP for old sites.</strong> Versions also offers the last builds of PHP 5.6 and 7.0 to 8.0, marked as old. They
+  are installed beside the others for single sites and never become the default, with a warning that they get
+  no security fixes anymore.</li>
+<li><strong>A layout button.</strong> One click on the new button beside the theme button switches between the Classic and
+  the Modern layout. The setting under Config stays.</li>
+<li><strong>German.</strong> The whole panel is available in German (Config › Language), translated by Zeynep GÜLER. Thank you!</li>
+<li>A language file can name its translator (<code>"$translator"</code>), and the About window lists them from the files.</li>
+</ul>
+<h3 id="changed">Changed</h3>
+<ul>
+<li><strong>The panel's own title bars.</strong> Every window now has a title bar in the theme's colors in place of Windows'
+  own. The main window's carries the name, the version and the About, layout and theme buttons, so the large
+  header under it is gone and the window is a little shorter; tool windows and dialogs show their title in the
+  middle.</li>
+<li><strong>The update notice.</strong> A newer version of the panel is now announced by a proper notice instead of a small
+  pill beside the version number: an orange mark, "Update available" and the version, in the header of the
+  Classic layout and at the bottom of the Modern sidebar. It opens What's new as before.</li>
+<li>The panel is built on .NET 11 instead of .NET 10. The runtime is inside the exe as before, so there is
+  nothing to install.</li>
+</ul>
+<h3 id="fixed">Fixed</h3>
+<ul>
+<li><strong>A failed clean shutdown of MySQL now says why.</strong> The log showed only "connect to server failed" and told
+  you to set the root password "under Config", whatever the cause. It now includes MySQL's own reason, and the
+  advice fits it: when the login was refused it names where the password goes (Config › Service and Ports ›
+  Root password); when MySQL doesn't answer at all it says so and points to Force stop and Doctor.</li>
+</ul></div></div><div class="release" id="v1.0.1"><div class="v"><b>1.0.1</b><span>2026-12-06</span></div><div class="prose"><h3 id="added">Added</h3>
 <ul>
 <li><strong>Turkish.</strong> The whole panel is available in Turkish (Config › Language), translated by NovaYear. Thank you!
   The About window lists the translators.</li>

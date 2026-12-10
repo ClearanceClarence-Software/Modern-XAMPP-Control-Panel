@@ -39,7 +39,7 @@
 <section class="hero">
   <div class="glow" aria-hidden="true"></div>
   <div class="wrap">
-    <a class="pill" href="changelog/"><b>1.0</b><span>Doctor, MySQL repair and a Modern layout</span><i>What's new →</i></a>
+    <a class="pill" href="changelog/"><b>1.1</b><span>A PHP version per site, and PHP 5.6 for old ones</span><i>What's new →</i></a>
     <h1>The control panel XAMPP should have <em>shipped with.</em></h1>
     <p class="lede">It runs your servers without corrupting a database, says in plain words why something won't start, repairs it when it can, and sets up a WordPress site with HTTPS from nothing but a name.</p>
     <div class="cta">
@@ -101,7 +101,7 @@
           <p class="logline"><span class="t">09:17:55</span><span class="s">[main]</span><span class="ok">Layout: Modern</span></p>
           <h3>Two layouts, one panel</h3>
           <p>Classic is the module table you know, with the tools as windows. Modern puts the same tools in a sidebar as pages of one window, with a switch on every module.</p>
-          <ul><li>Change under Config › Layout, any time</li><li>Both have every feature</li><li>Light and dark in either</li></ul>
+          <ul><li>One button in the title bar switches, any time</li><li>Both have every feature</li><li>Light and dark in either</li></ul>
         </div>
         <div class="frame" data-scene="modern"><img loading="lazy" src="assets/screenshots/modern-light.png" alt="The Modern layout: a sidebar with the tools, and the modules as rows with a switch"></div>
       </div>
@@ -141,7 +141,7 @@
           <p class="logline"><span class="t">09:21:40</span><span class="s">[update]</span><span class="ok">PHP 8.5.13 is installed and active</span></p>
           <h3>Several PHP versions, side by side</h3>
           <p>Install another PHP from the official builds with its checksum verified, switch between installed versions in seconds, and update the active one with a single button.</p>
-          <ul><li>Your php.ini and extensions carry over</li><li>Switch back after any install</li><li>MariaDB works the same way, each version with its own copy of your data</li></ul>
+          <ul><li>Your php.ini and extensions carry over</li><li>Switch back after any install</li><li>PHP 5.6 and 7 for old sites, kept away from the default</li><li>MariaDB works the same way, each version with its own copy of your data</li></ul>
         </div>
         <div class="frame tall" data-scene="versions"><img loading="lazy" src="assets/screenshots/versions-light.png" alt="The Versions window listing the active PHP and four more installed versions"></div>
       </div>
@@ -170,7 +170,7 @@
           <p class="logline"><span class="t">10:02:55</span><span class="s">[sites]</span><span class="ok">https://shop.test is ready</span></p>
           <h3>Local sites with HTTPS</h3>
           <p>Give a folder a name like <code>shop.test</code> and press Apply. The panel writes the virtual host, the hosts entry and a certificate from a local authority Windows trusts.</p>
-          <ul><li>The browser shows the padlock</li><li><code>localhost</code> keeps serving htdocs</li><li>Editor and Terminal buttons per site</li></ul>
+          <ul><li>The browser shows the padlock</li><li>A PHP version per site: the old project on 7.4, the new one on 8.5</li><li><code>localhost</code> keeps serving htdocs</li><li>Editor and Terminal buttons per site</li></ul>
         </div>
         <div class="frame" data-scene="sites"><img loading="lazy" src="assets/screenshots/sites-light.png" alt="The Sites window with four local sites and their folders"></div>
       </div>
@@ -258,11 +258,12 @@
     <div class="faq rise">
       <details><summary>Does it replace XAMPP?</summary><p>No. It replaces only the control panel, the window with the Start and Stop buttons. Apache, MariaDB, PHP and your projects stay exactly where they are, and the original <code>xampp-control.exe</code> keeps working next to it.</p></details>
       <details><summary>Classic or Modern: which layout should I use?</summary><p>Whichever you like; both have every feature. Classic looks like the panel you know and opens each tool in a window. Modern has a sidebar and keeps everything in one window. Switch under Config › Layout at any time.</p></details>
+      <details><summary>Can two sites run on different PHP versions?</summary><p>Yes. Each site has a PHP choice in Sites: Default, which is the PHP XAMPP runs, or any other installed version, including PHP 5.6 and 7 for old projects. A site on its own version can be a little slower, because a separate process answers it, and the old versions get no security fixes, so keep them to local work.</p></details>
       <details><summary>Does it change anything in my XAMPP folder?</summary><p>Not until you ask. Starting and stopping changes nothing. Installing a PHP or MariaDB version, adding a site or moving a port edits the files that job needs, keeps a backup where that makes sense, and says in the log what it did.</p></details>
       <details><summary>Is it official?</summary><p>No. It is an unofficial, community project by CC Software, not affiliated with or endorsed by Apache Friends. The source is on GitHub under the MIT license.</p></details>
       <details><summary>Windows says "unrecognized app". Is that normal?</summary><p>For a small project, yes: SmartScreen warns about any program it has not seen many times yet. Releases are code-signed, and the reference shows how to check the signature. Choose <b>More info › Run anyway</b>.</p></details>
       <details><summary>Will my databases be safe during a MariaDB update?</summary><p>The new version starts with a copy of your databases, made after a full clean shutdown. The previous version keeps its own untouched copy, so switching back gives you the exact state from before the update.</p></details>
-      <details><summary>Which languages does it speak?</summary><p>English, Norwegian Bokmål and Turkish are built in. A language is a single JSON file, so adding yours is a small pull request.</p></details>
+      <details><summary>Which languages does it speak?</summary><p>English, German, Norwegian Bokmål and Turkish are built in. A language is a single JSON file, so adding yours is a small pull request.</p></details>
     </div>
   </div>
 </section>

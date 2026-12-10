@@ -52,7 +52,9 @@ of truth; a translation is a copy of it with the right-hand sides translated.</p
 <li>Copy <code>panel/Lang/en.json</code> to <code>panel/Lang/&lt;code&gt;.json</code>, where <code>&lt;code&gt;</code> is the language code Windows uses: <code>de</code>, <code>fr</code>, <code>es</code>,
    <code>pt-BR</code>, <code>nb</code>... A plain language code (<code>de</code>) serves every region (<code>de-AT</code>, <code>de-CH</code>) unless a more specific file
    exists.</li>
-<li>Set <code>"$name"</code> to the language's own name, as it should appear in Config (<code>"Deutsch"</code>, <code>"Norsk bokmål"</code>).</li>
+<li>Set <code>"$name"</code> to the language's own name, as it should appear in Config (<code>"Deutsch"</code>, <code>"Norsk bokmål"</code>).
+   If you want credit, add <code>"$translator"</code> with the name or handle to show; the About window then lists you
+   under Translators. Leave it out to stay unnamed.</li>
 <li>Translate the values. Leave the keys alone.</li>
 <li>Try it without building: put the file in a <code>lang</code> folder next to <code>XamppControl.exe</code> (or in
    <code>%AppData%\XamppControl\lang</code>), start the panel, and choose the language under <strong>Config › Language</strong>. Open
