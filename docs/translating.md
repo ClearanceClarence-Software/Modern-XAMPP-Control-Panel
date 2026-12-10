@@ -9,6 +9,8 @@ of truth; a translation is a copy of it with the right-hand sides translated.
    `pt-BR`, `nb`... A plain language code (`de`) serves every region (`de-AT`, `de-CH`) unless a more specific file
    exists.
 2. Set `"$name"` to the language's own name, as it should appear in Config (`"Deutsch"`, `"Norsk bokmål"`).
+   If you want credit, add `"$translator"` with the name or handle to show; the About window then lists you
+   under Translators. Leave it out to stay unnamed.
 3. Translate the values. Leave the keys alone.
 4. Try it without building: put the file in a `lang` folder next to `XamppControl.exe` (or in
    `%AppData%\XamppControl\lang`), start the panel, and choose the language under **Config › Language**. Open

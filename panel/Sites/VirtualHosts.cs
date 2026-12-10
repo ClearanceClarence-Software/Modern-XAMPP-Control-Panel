@@ -70,10 +70,22 @@ public static partial class VirtualHosts
         block.Append("# block are replaced the next time sites are applied; add your own virtual hosts\r\n");
         block.Append("# outside it.\r\n\r\n");
 
+        if (sites.Any(site => site.Php.Trim().Length > 0))
+        {
+            // Sites with a PHP version of their own are answered by that version's php-cgi.exe.
+            block.Append("<IfModule !proxy_module>\r\n");
+            block.Append("    LoadModule proxy_module modules/mod_proxy.so\r\n");
+            block.Append("</IfModule>\r\n");
+            block.Append("<IfModule !proxy_fcgi_module>\r\n");
+            block.Append("    LoadModule proxy_fcgi_module modules/mod_proxy_fcgi.so\r\n");
+            block.Append("</IfModule>\r\n\r\n");
+        }
+
         AppendHost(block, httpPort, "localhost", mainDocumentRoot, useSsl: false, withDirectory: false);
         foreach (Site site in sites)
         {
-            AppendHost(block, httpPort, site.Host, ApachePath(site.Folder), useSsl: false, withDirectory: true);
+            AppendHost(
+                block, httpPort, site.Host, ApachePath(site.Folder), useSsl: false, withDirectory: true, PhpPort(site));
         }
 
         if (includeHttps)
@@ -82,7 +94,8 @@ public static partial class VirtualHosts
             AppendHost(block, httpsPort, "localhost", mainDocumentRoot, useSsl: true, withDirectory: false);
             foreach (Site site in sites.Where(site => site.UseHttps))
             {
-                AppendHost(block, httpsPort, site.Host, ApachePath(site.Folder), useSsl: true, withDirectory: true);
+                AppendHost(
+                    block, httpsPort, site.Host, ApachePath(site.Folder), useSsl: true, withDirectory: true, PhpPort(site));
             }
             block.Append("</IfModule>\r\n");
         }
@@ -100,13 +113,17 @@ public static partial class VirtualHosts
     /// <param name="withDirectory">
     /// True grants access to the folder, which Apache denies outside htdocs by default.
     /// </param>
+    /// <param name="phpPort">
+    /// The port of the php-cgi.exe that runs the site's .php files; null runs them on the PHP Apache loads.
+    /// </param>
     private static void AppendHost(
         StringBuilder block,
         int port,
         string hostName,
         string documentRoot,
         bool useSsl,
-        bool withDirectory)
+        bool withDirectory,
+        int? phpPort = null)
     {
         block.Append($"<VirtualHost *:{port}>\r\n");
         block.Append($"    ServerName {hostName}\r\n");
@@ -125,8 +142,22 @@ public static partial class VirtualHosts
             block.Append($"    SSLCertificateFile \"{LocalCertificates.ServerCertificate}\"\r\n");
             block.Append($"    SSLCertificateKeyFile \"{LocalCertificates.ServerKey}\"\r\n");
         }
+        if (phpPort is { } helperPort)
+        {
+            // php-cgi.exe needs the plain file path, which Apache otherwise prefixes with the proxy address.
+            block.Append("    ProxyFCGIBackendType GENERIC\r\n");
+            block.Append("    ProxyFCGISetEnvIf \"true\" SCRIPT_FILENAME \"%{reqenv:DOCUMENT_ROOT}%{reqenv:SCRIPT_NAME}\"\r\n");
+            block.Append("    <FilesMatch \"\\.php$\">\r\n");
+            block.Append("        <If \"-f %{REQUEST_FILENAME}\">\r\n");
+            block.Append($"            SetHandler \"proxy:fcgi://127.0.0.1:{helperPort}\"\r\n");
+            block.Append("        </If>\r\n");
+            block.Append("    </FilesMatch>\r\n");
+        }
         block.Append("</VirtualHost>\r\n\r\n");
     }
+
+    /// <summary>The port of the helper that runs a site's PHP; null for a site on the default PHP.</summary>
+    private static int? PhpPort(Site site) => site.Php.Trim().Length > 0 ? Php.SitePhp.Port(site.Php) : null;
 
     /// <summary>
     /// Puts the block at the top of httpd-vhosts.conf, replacing the previous one, or removes it when

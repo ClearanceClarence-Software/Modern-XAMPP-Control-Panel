@@ -34,12 +34,6 @@ public partial class ModernShell : UserControl
     public ModernShell()
     {
         InitializeComponent();
-        if (AppIcon.LoadLogo() is { } logo)
-        {
-            Logo.Source = logo;
-            Logo.IsVisible = true;
-            LogoFallback.IsVisible = false;
-        }
 
         _summaryTimer = new DispatcherTimer { Interval = _summaryInterval };
         _summaryTimer.Tick += (_, _) => UpdateSummary();
@@ -268,14 +262,6 @@ public partial class ModernShell : UserControl
         }
     }
 
-    private async void About_Click(object? sender, RoutedEventArgs e)
-    {
-        if (Main is { } main)
-        {
-            await main.OpenAboutAsync();
-        }
-    }
-
     private async void AppUpdate_Click(object? sender, RoutedEventArgs e)
     {
         if (Main is { } main)
@@ -283,8 +269,6 @@ public partial class ModernShell : UserControl
             await main.OpenAppUpdateAsync();
         }
     }
-
-    private void Theme_Click(object? sender, RoutedEventArgs e) => Main?.ToggleTheme();
 
     private void Quit_Click(object? sender, RoutedEventArgs e) => Main?.Close();
 

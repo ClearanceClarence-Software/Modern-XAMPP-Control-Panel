@@ -34,6 +34,7 @@ public partial class ConfirmWindow : Window
     {
         InitializeComponent();
         AppIcon.Apply(this);
+        WindowBar.Attach(this);
         Title = BuildInfo.AppName;
         TitleText.Text = title;
         MessageText.Text = message;

@@ -28,6 +28,7 @@ public partial class XamppMissingWindow : Window
     {
         InitializeComponent();
         AppIcon.Apply(this);
+        WindowBar.Attach(this);
         if (AppIcon.LoadLogo() is { } logo)
         {
             Logo.Source = logo;

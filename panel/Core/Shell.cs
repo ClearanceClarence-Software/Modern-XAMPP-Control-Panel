@@ -106,12 +106,13 @@ public static class Shell
     /// </summary>
     /// <param name="folder">The folder the prompt starts in.</param>
     /// <param name="root">The XAMPP folder whose php and mysql\bin folders go first on PATH.</param>
-    public static void OpenTerminal(string folder, string root)
+    /// <param name="phpFolder">The PHP folder to put first in place of root\php, for a site on its own version.</param>
+    public static void OpenTerminal(string folder, string root, string? phpFolder = null)
     {
         // The extras the panel installed (Composer, WP-CLI, Node.js) follow XAMPP's own folders.
         string[] folders =
         [
-            Path.Combine(root, "php"),
+            phpFolder ?? Path.Combine(root, "php"),
             Path.Combine(root, "mysql", "bin"),
             .. Updates.ExtraTools.PathFolders(root),
         ];

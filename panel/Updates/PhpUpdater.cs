@@ -140,6 +140,132 @@ public static partial class PhpUpdater
             rollbackLabel);
     }
 
+    /// <summary>
+    /// Installs an old PHP beside the others, in versions\php, without touching the PHP Apache loads. Such a
+    /// build only serves the sites that are set to it (Sites, PHP column).
+    /// </summary>
+    /// <param name="ctx">The update dialog's context.</param>
+    /// <param name="zipPath">Full path of the downloaded Thread Safe x64 zip.</param>
+    /// <returns>The outcome; nothing is left behind when it failed.</returns>
+    public static async Task<UpdateResult> InstallBesideAsync(UpdateContext ctx, string zipPath)
+    {
+        string root = ctx.Root;
+        string staging = Path.Combine(root, "_update_php");
+
+        ctx.Status(Loc.T("Updates.UnpackingPhp"));
+        ctx.Progress(null);
+        string content;
+        try
+        {
+            content = await Task.Run(() => FileTools.ExtractToStaging(zipPath, staging));
+        }
+        catch (Exception ex) when (ex is InvalidDataException or IOException or UnauthorizedAccessException)
+        {
+            FileTools.TryDelete(staging);
+            return UpdateResult.Fail(Loc.T("Updates.CouldntUnpackZip", ex.Message));
+        }
+
+        if (!File.Exists(Path.Combine(content, "php.exe")) || !File.Exists(Path.Combine(content, "php-cgi.exe")))
+        {
+            FileTools.TryDelete(staging);
+            return UpdateResult.Fail(Loc.T("Updates.ZipHasNoPhpCgi"));
+        }
+
+        string version = XamppPaths.FileVersion(Path.Combine(content, "php.exe")) ?? "old";
+        if (VersionStore.Find(root, Component.Php, version) is not null)
+        {
+            FileTools.TryDelete(staging);
+            return UpdateResult.Fail(Loc.T("Updates.PhpAlreadyInstalled", version));
+        }
+
+        string folder = VersionStore.ParkPath(root, Component.Php, version);
+        try
+        {
+            Directory.Move(content, folder);
+            WriteSiteIni(folder);
+        }
+        catch (Exception ex) when (ex is IOException or UnauthorizedAccessException)
+        {
+            FileTools.TryDelete(staging);
+            return UpdateResult.Fail(Loc.T("Updates.CouldntUnpackZip", ex.Message));
+        }
+        FileTools.TryDelete(staging);
+
+        ctx.Log($"PHP {version} is installed in \"{folder}\" for single sites; the default PHP is unchanged.",
+            LogLevel.Ok);
+        ctx.Log(
+            $"PHP {version} is old and gets no security fixes anymore. Use it for local work on old sites only.",
+            LogLevel.Warn);
+        return new UpdateResult(true, Loc.T("Updates.PhpOldInstalled", version));
+    }
+
+    /// <summary>The extensions a site usually needs, switched on in a fresh php.ini when the build has them.</summary>
+    private static readonly string[] _siteExtensions =
+    [
+        "curl", "fileinfo", "gd", "gd2", "intl", "mbstring", "mysql", "mysqli", "openssl", "pdo_mysql", "zip",
+    ];
+
+    /// <summary>Gives a build without a php.ini one made from php.ini-development (see <see cref="WithSiteDefaults"/>).</summary>
+    /// <param name="folder">The build's folder.</param>
+    private static void WriteSiteIni(string folder)
+    {
+        string ini = Path.Combine(folder, "php.ini");
+        string template = Path.Combine(folder, "php.ini-development");
+        if (File.Exists(ini) || !File.Exists(template))
+        {
+            return;
+        }
+
+        string extensions = Path.Combine(folder, "ext");
+        File.WriteAllText(
+            ini,
+            WithSiteDefaults(
+                File.ReadAllText(template),
+                extensions,
+                name => File.Exists(Path.Combine(extensions, $"php_{name}.dll"))));
+    }
+
+    /// <summary>
+    /// Turns PHP's php.ini-development into a php.ini a local site can run on: the extension folder is set, and
+    /// the usual extensions (MySQL, mbstring, curl, GD and so on) are switched on when the build has them.
+    /// </summary>
+    /// <param name="template">The text of php.ini-development.</param>
+    /// <param name="extensionFolder">Full path of the build's ext folder.</param>
+    /// <param name="hasExtension">Tells whether the build has an extension, by its name without php_ and .dll.</param>
+    /// <returns>The php.ini text, with the template's line endings.</returns>
+    internal static string WithSiteDefaults(string template, string extensionFolder, Func<string, bool> hasExtension)
+    {
+        string[] lines = template.Split('\n');
+        bool hasFolder = false;
+        for (int i = 0; i < lines.Length; i++)
+        {
+            string line = lines[i].TrimEnd('\r');
+            string ending = lines[i].EndsWith('\r') ? "\r" : "";
+
+            // The template has the line twice, for Unix ("./") and for Windows ("ext"); the Windows one counts.
+            if (!hasFolder && CommentedWindowsExtensionDir().IsMatch(line))
+            {
+                lines[i] = $"extension_dir = \"{extensionFolder}\"{ending}";
+                hasFolder = true;
+                continue;
+            }
+
+            Match extension = CommentedExtension().Match(line);
+            string name = extension.Groups["name"].Value.ToLowerInvariant();
+            if (extension.Success && _siteExtensions.Contains(name) && hasExtension(name))
+            {
+                lines[i] = line.TrimStart(';', ' ') + ending;
+            }
+        }
+        return string.Join('\n', lines);
+    }
+
+    [GeneratedRegex(@"^;\s*extension_dir\s*=\s*""ext""\s*$", RegexOptions.IgnoreCase)]
+    private static partial Regex CommentedWindowsExtensionDir();
+
+    [GeneratedRegex(@"^;\s*extension\s*=\s*(?:php_)?(?<name>[a-z0-9_]+)(?:\.dll)?\s*$", RegexOptions.IgnoreCase)]
+    private static partial Regex CommentedExtension();
+
     /// <summary>Checks that an unpacked zip is a build XAMPP's Apache can load.</summary>
     /// <param name="content">The folder that holds the unpacked build's files (php.exe at its top level).</param>
     /// <returns>A message for the user saying what is wrong, or null when the build is usable.</returns>

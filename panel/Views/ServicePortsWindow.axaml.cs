@@ -24,6 +24,7 @@ public partial class ServicePortsWindow : Window
     {
         InitializeComponent();
         AppIcon.Apply(this);
+        WindowBar.Attach(this);
         _settings = settings;
         FillControls(settings.Services, settings.MySqlRootPassword);
     }

@@ -24,7 +24,12 @@ public sealed record InstalledVersion(Component Component, string Version, strin
     public string Detail { get; init; } = "";
 
     /// <summary>True when the build is parked and can be switched to.</summary>
-    public bool CanSwitch => !IsActive;
+    public bool CanSwitch => !IsActive && !IsOldPhp;
+
+    /// <summary>
+    /// True for a PHP below 8: XAMPP's Apache cannot load it, so it only serves single sites (Sites, PHP column).
+    /// </summary>
+    public bool IsOldPhp => Component == Component.Php && VersionUtil.Parse(Version).Major < 8;
 
     /// <summary>
     /// On the active build: the newest version of the same branch or series when it is newer ("8.5.13" for an

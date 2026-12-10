@@ -4,7 +4,9 @@ using System.Security.Cryptography.X509Certificates;
 using XamppControl.Cms;
 using XamppControl.Core;
 using XamppControl.Modules;
+using XamppControl.Php;
 using XamppControl.Sites;
+using XamppControl.Updates;
 
 namespace XamppControl.ViewModels;
 
@@ -15,6 +17,8 @@ public sealed class SiteRow : ObservableObject
     private string _host;
     private string _folder;
     private bool _useHttps;
+    private readonly List<string> _phpVersions = [""];
+    private int _phpIndex;
 
     /// <summary>Creates a row from a stored site, or an empty one for "Add site".</summary>
     /// <param name="site">The stored site; its values are copied, so editing the row doesn't change it.</param>
@@ -22,7 +26,13 @@ public sealed class SiteRow : ObservableObject
     /// <param name="browser">Read on each click for the configured browser; null uses the system default.</param>
     /// <param name="editor">Read on each click for the configured editor; null opens the folder in Explorer.</param>
     /// <param name="root">The XAMPP folder, for the terminal's PATH.</param>
-    public SiteRow(Site site, ServiceSettings services, Func<string?> browser, Func<string?> editor, string root)
+    public SiteRow(
+        Site site,
+        ServiceSettings services,
+        Func<string?> browser,
+        Func<string?> editor,
+        string root,
+        IReadOnlyList<InstalledVersion>? phpVersions = null)
     {
         _services = services;
         _host = site.Host;
@@ -33,8 +43,41 @@ public sealed class SiteRow : ObservableObject
             () => Shell.OpenUrl(Url + (Installed?.System.AdminPath ?? ""), browser()),
             () => IsCms);
         EditorCommand = new RelayCommand(() => Shell.OpenFolderInEditor(Folder.Trim(), editor()), HasFolder);
-        TerminalCommand = new RelayCommand(() => Shell.OpenTerminal(Folder.Trim(), root), HasFolder);
+        TerminalCommand = new RelayCommand(
+            () => Shell.OpenTerminal(Folder.Trim(), root, SitePhp.Resolve(root, Php)?.Path),
+            HasFolder);
+
+        IReadOnlyList<InstalledVersion> installed = phpVersions ?? [];
+        string? active = installed.FirstOrDefault(build => build.IsActive)?.Version;
+        PhpChoices.Add(active is null ? Loc.T("Sites.PhpDefault") : Loc.T("Sites.PhpDefaultVersion", active));
+        foreach (InstalledVersion build in installed.Where(build => !build.IsActive))
+        {
+            _phpVersions.Add(build.Version);
+            PhpChoices.Add(build.IsOldPhp ? Loc.T("Sites.PhpOld", build.Version) : $"PHP {build.Version}");
+        }
+
+        // A version the site was set to that is no longer installed stays in its list, marked as missing.
+        string wanted = site.Php.Trim();
+        if (wanted.Length > 0 && !_phpVersions.Contains(wanted))
+        {
+            _phpVersions.Add(wanted);
+            PhpChoices.Add(Loc.T("Sites.PhpMissing", wanted));
+        }
+        _phpIndex = Math.Max(0, _phpVersions.IndexOf(wanted));
     }
+
+    /// <summary>The PHP list: the default first, then the other installed versions.</summary>
+    public List<string> PhpChoices { get; } = [];
+
+    /// <summary>The chosen line of <see cref="PhpChoices"/>; 0 is the default.</summary>
+    public int PhpIndex
+    {
+        get => _phpIndex;
+        set => SetField(ref _phpIndex, value >= 0 && value < _phpVersions.Count ? value : 0);
+    }
+
+    /// <summary>The chosen PHP version; empty for the default.</summary>
+    public string Php => _phpVersions[PhpIndex];
 
     /// <summary>The host name as typed, such as myproject.test.</summary>
     public string Host
@@ -137,6 +180,7 @@ public sealed class SiteRow : ObservableObject
         Host = NormalizedHost(Host),
         Folder = Folder.Trim().TrimEnd('\\', '/'),
         UseHttps = UseHttps,
+        Php = Php,
     };
 
     /// <summary>A host name as typed, cleaned up: trimmed, lowercase, without a scheme or a trailing slash.</summary>
@@ -164,6 +208,7 @@ public sealed class SitesViewModel : ObservableObject
     private string _status = "";
     private string _trustStatus = "";
     private bool _canTrust;
+    private List<InstalledVersion>? _phpVersions;
 
     /// <summary>Copies the stored sites into editable rows and reads whether the local authority is trusted.</summary>
     /// <param name="main">The panel; supplies the settings, the XAMPP folder and the log.</param>
@@ -328,5 +373,11 @@ public sealed class SitesViewModel : ObservableObject
     /// <param name="site">The site to copy into the row.</param>
     /// <returns>The new row.</returns>
     private SiteRow NewRow(Site site) =>
-        new(site, _main.Settings.Services, () => _main.Settings.Browser, () => _main.Settings.Editor, _main.Root);
+        new(
+            site,
+            _main.Settings.Services,
+            () => _main.Settings.Browser,
+            () => _main.Settings.Editor,
+            _main.Root,
+            _phpVersions ??= VersionStore.List(_main.Root, Component.Php));
 }

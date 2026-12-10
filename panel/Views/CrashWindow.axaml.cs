@@ -23,6 +23,7 @@ public partial class CrashWindow : Window
     {
         InitializeComponent();
         AppIcon.Apply(this);
+        WindowBar.Attach(this);
         _details = details;
         DetailsText.Text = details;
     }

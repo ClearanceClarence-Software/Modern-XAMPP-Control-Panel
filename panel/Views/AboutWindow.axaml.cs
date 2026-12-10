@@ -18,6 +18,7 @@ public partial class AboutWindow : Window
     {
         InitializeComponent();
         AppIcon.Apply(this);
+        WindowBar.Attach(this);
         if (AppIcon.LoadLogo() is { } logo)
         {
             Logo.Source = logo;
@@ -33,6 +34,10 @@ public partial class AboutWindow : Window
             ? MockMachine.PrettyRoot + @"\XamppControl.exe"
             : Environment.ProcessPath ?? "";
         CopyrightText.Text = BuildInfo.Copyright;
+
+        List<Language> credited = Loc.Languages().Where(language => language.Translator.Length > 0).ToList();
+        TranslatorList.ItemsSource = credited;
+        TranslatorsCard.IsVisible = credited.Count > 0;
     }
 
     private MainViewModel? ViewModel => DataContext as MainViewModel;

@@ -12,9 +12,14 @@ namespace XamppControl.Updates;
 /// <param name="Sha256">
 /// The checksum published in releases.json; null when the feed had none or the branch came from the folder listing.
 /// </param>
-public sealed record PhpBranch(string Branch, string Version, string ZipUrl, string? Sha256)
+/// <param name="IsOld">
+/// True for a branch that is out of support and only in the archive: it is installed beside the others for
+/// single sites and never becomes the PHP Apache loads.
+/// </param>
+public sealed record PhpBranch(string Branch, string Version, string ZipUrl, string? Sha256, bool IsOld = false)
 {
-    public override string ToString() => Loc.T("Updates.PhpBranchNewest", Branch, Version);
+    public override string ToString() =>
+        Loc.T(IsOld ? "Updates.PhpBranchOld" : "Updates.PhpBranchNewest", Branch, Version);
 }
 
 /// <summary>A stable MariaDB release series (e.g. 12.3).</summary>
@@ -47,6 +52,37 @@ public static partial class ReleaseFeeds
 {
     /// <summary>The windows.php.net release folder; feed files and zip paths are relative to it.</summary>
     public const string PhpBase = "https://windows.php.net/downloads/releases/";
+
+    /// <summary>The folder with the last builds of the branches that are out of support.</summary>
+    public const string PhpArchive = PhpBase + "archives/";
+
+    /// <summary>
+    /// The last Thread Safe x64 build of each old branch, for sites that still need one (Sites, PHP column). They
+    /// get no fixes anymore, so the list does not change.
+    /// </summary>
+    public static IReadOnlyList<PhpBranch> OldPhpBranches { get; } =
+    [
+        OldBranch("8.0", "8.0.30", "php-8.0.30-Win32-vs16-x64.zip"),
+        OldBranch("7.4", "7.4.33", "php-7.4.33-Win32-vc15-x64.zip"),
+        OldBranch("7.3", "7.3.33", "php-7.3.33-Win32-VC15-x64.zip"),
+        OldBranch("7.2", "7.2.34", "php-7.2.34-Win32-VC15-x64.zip"),
+        OldBranch("7.1", "7.1.33", "php-7.1.33-Win32-VC14-x64.zip"),
+        OldBranch("7.0", "7.0.33", "php-7.0.33-Win32-VC14-x64.zip"),
+        OldBranch("5.6", "5.6.40", "php-5.6.40-Win32-VC11-x64.zip"),
+    ];
+
+    private static PhpBranch OldBranch(string branch, string version, string file) =>
+        new(branch, version, PhpArchive + file, null, IsOld: true);
+
+    /// <summary>Adds the old branches the feed no longer lists, after the current ones.</summary>
+    /// <param name="current">The branches from the feed, newest first.</param>
+    /// <returns>The current branches followed by the old ones that are not among them.</returns>
+    internal static List<PhpBranch> WithOldBranches(IEnumerable<PhpBranch> current)
+    {
+        List<PhpBranch> all = [.. current];
+        all.AddRange(OldPhpBranches.Where(old => all.TrueForAll(branch => branch.Branch != old.Branch)));
+        return all;
+    }
     private const string MariaDbApi = "https://downloads.mariadb.org/rest-api/mariadb/";
 
     /// <summary>
@@ -86,7 +122,7 @@ public static partial class ReleaseFeeds
         if (MockMachine.IsActive)
         {
             await Task.Yield();
-            return MockMachine.PhpBranches();
+            return WithOldBranches(MockMachine.PhpBranches());
         }
 
         List<PhpBranch> branches;
@@ -108,7 +144,7 @@ public static partial class ReleaseFeeds
             branches = ParsePhpListing(await GetStringAsync(PhpBase));
         }
 
-        return branches.OrderByDescending(branch => VersionUtil.Parse(branch.Branch)).ToList();
+        return WithOldBranches(branches.OrderByDescending(branch => VersionUtil.Parse(branch.Branch)));
     }
 
     /// <summary>Reads the first Thread Safe x64 zip of each branch in windows.php.net's releases.json.</summary>

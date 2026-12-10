@@ -5,7 +5,7 @@
         x:Class="XamppControl.Views.SitesWindow"
         x:DataType="vm:SitesViewModel"
         Title="{DynamicResource Sites.Title}"
-        Width="1050" Height="600" MinWidth="900" MinHeight="420"
+        Width="1220" Height="600" MinWidth="1070" MinHeight="420"
         WindowStartupLocation="CenterOwner">
 
     <!-- The window only frames the view; the Modern layout shows the same view as a page -->

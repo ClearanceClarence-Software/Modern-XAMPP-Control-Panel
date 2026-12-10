@@ -29,6 +29,7 @@ public partial class LogOptionsWindow : Window
     {
         InitializeComponent();
         AppIcon.Apply(this);
+        WindowBar.Attach(this);
         _settings = settings;
 
         FontSizeBox.ItemsSource = _fontSizes;

@@ -320,6 +320,9 @@ public static partial class DoctorChecks
     private static List<DoctorFinding> CheckSites(MainViewModel main)
     {
         string activePhp = XamppPaths.FileVersion(Path.Combine(main.Root, "php", "php.exe")) ?? "";
+        List<InstalledVersion> installedPhp = main.Settings.Sites.Any(site => site.Php.Trim().Length > 0)
+            ? VersionStore.List(main.Root, Component.Php)
+            : [];
         var findings = new List<DoctorFinding>();
         foreach (Site site in main.Settings.Sites)
         {
@@ -333,15 +336,17 @@ public static partial class DoctorChecks
 
             string versionFile = Path.Combine(site.Folder, "wp-includes", "version.php");
             string? required = File.Exists(versionFile) ? RequiredPhp(ReadFile(versionFile)) : null;
+            // A site on a PHP version of its own is judged by that one.
+            string sitePhp = Php.SitePhp.Pick(installedPhp, site.Php)?.Version ?? activePhp;
             bool isPhpTooOld = required is not null
-                && activePhp.Length > 0
-                && VersionUtil.Parse(activePhp) < VersionUtil.Parse(required);
+                && sitePhp.Length > 0
+                && VersionUtil.Parse(sitePhp) < VersionUtil.Parse(required);
             if (isPhpTooOld)
             {
                 findings.Add(new DoctorFinding(
                     title,
                     DoctorState.Problem,
-                    Loc.T("Doctor.SitePhpTooOld", required ?? "", activePhp)));
+                    Loc.T("Doctor.SitePhpTooOld", required ?? "", sitePhp)));
             }
         }
 

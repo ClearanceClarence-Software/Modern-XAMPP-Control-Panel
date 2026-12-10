@@ -1,5 +1,7 @@
 using XamppControl.Core;
+using XamppControl.Php;
 using XamppControl.Sites;
+using XamppControl.Updates;
 
 namespace XamppControl.Tests;
 
@@ -134,5 +136,130 @@ public sealed class SitesTests
             count++;
         }
         return count;
+    }
+
+    [Fact]
+    public void BuildBlock_SendsASiteWithItsOwnPhpToThatVersionsHelper()
+    {
+        var sites = new List<Site>
+        {
+            new() { Host = "new.test", Folder = @"C:\sites\new", UseHttps = false },
+            new() { Host = "old.test", Folder = @"C:\sites\old", UseHttps = false, Php = "7.4.33" },
+        };
+
+        string block = VirtualHosts.BuildBlock(sites, "C:/xampp/htdocs", 80, 443, includeHttps: false);
+
+        Assert.Contains("LoadModule proxy_fcgi_module modules/mod_proxy_fcgi.so", block);
+        Assert.Single(block.Split("SetHandler \"proxy:fcgi://127.0.0.1:9074\"")[1..]);
+        int oldHost = block.IndexOf("ServerName old.test", StringComparison.Ordinal);
+        Assert.True(block.IndexOf("proxy:fcgi", StringComparison.Ordinal) > oldHost);
+    }
+
+    [Fact]
+    public void BuildBlock_LeavesTheProxyOutWhenEverySiteRunsOnTheDefaultPhp()
+    {
+        var sites = new List<Site> { new() { Host = "new.test", Folder = @"C:\sites\new", UseHttps = false } };
+
+        string block = VirtualHosts.BuildBlock(sites, "C:/xampp/htdocs", 80, 443, includeHttps: false);
+
+        Assert.DoesNotContain("proxy", block);
+    }
+
+    [Theory]
+    [InlineData("7.4.33", "7.4", 9074)]
+    [InlineData("8.3.29", "8.3", 9083)]
+    [InlineData("8.5", "8.5", 9085)]
+    public void SitePhp_NamesTheBranchAndItsPort(string version, string branch, int port)
+    {
+        Assert.Equal(branch, SitePhp.Branch(version));
+        Assert.Equal(port, SitePhp.Port(version));
+    }
+
+    [Fact]
+    public void SitePhp_InUse_ListsEachBranchOnceNewestFirst()
+    {
+        var sites = new List<Site>
+        {
+            new() { Host = "a.test", Php = "7.4.33" },
+            new() { Host = "b.test" },
+            new() { Host = "c.test", Php = "8.3.29" },
+            new() { Host = "d.test", Php = "7.4.33" },
+        };
+
+        Assert.Equal(new[] { "8.3.29", "7.4.33" }, SitePhp.InUse(sites));
+        Assert.Equal("8.3, 7.4", SitePhp.Summary(sites));
+    }
+
+    [Fact]
+    public void SitePhp_Pick_TakesTheExactVersionOrElseTheNewestOfItsBranch()
+    {
+        var installed = new List<InstalledVersion>
+        {
+            new(Component.Php, "8.5.13", @"C:\xampp\php", IsActive: true),
+            new(Component.Php, "8.3.30", @"C:\xampp\versions\php\8.3.30", IsActive: false),
+            new(Component.Php, "8.3.29", @"C:\xampp\versions\php\8.3.29", IsActive: false),
+        };
+
+        Assert.Equal("8.3.29", SitePhp.Pick(installed, "8.3.29")?.Version);
+        Assert.Equal("8.3.30", SitePhp.Pick(installed, "8.3.12")?.Version);
+        Assert.Null(SitePhp.Pick(installed, "7.4.33"));
+        Assert.Null(SitePhp.Pick(installed, ""));
+    }
+
+    [Fact]
+    public void WithOldBranches_AddsTheOldOnesTheFeedNoLongerLists()
+    {
+        var current = new List<PhpBranch>
+        {
+            new("8.5", "8.5.13", "https://example.test/php-8.5.13.zip", null),
+            new("8.0", "8.0.31", "https://example.test/php-8.0.31.zip", null),
+        };
+
+        List<PhpBranch> all = ReleaseFeeds.WithOldBranches(current);
+
+        Assert.Equal("8.5", all[0].Branch);
+        Assert.Single(all, branch => branch.Branch == "8.0");
+        Assert.False(all.Single(branch => branch.Branch == "8.0").IsOld);
+        PhpBranch oldest = all.Single(branch => branch.Branch == "5.6");
+        Assert.True(oldest.IsOld);
+        Assert.EndsWith("archives/php-5.6.40-Win32-VC11-x64.zip", oldest.ZipUrl);
+    }
+
+    [Fact]
+    public void WithSiteDefaults_SetsTheExtensionFolderAndSwitchesOnWhatTheBuildHas()
+    {
+        string template = string.Join("\r\n",
+            "; extension_dir = \"./\"",
+            "; extension_dir = \"ext\"",
+            ";extension=php_mysqli.dll",
+            ";extension=php_snmp.dll",
+            ";extension=curl",
+            ";extension=intl",
+            "");
+
+        string ini = PhpUpdater.WithSiteDefaults(template, @"C:\xampp\versions\php\5.6.40\ext", name => name != "intl");
+
+        Assert.Equal(
+            string.Join("\r\n",
+                "; extension_dir = \"./\"",
+                "extension_dir = \"C:\\xampp\\versions\\php\\5.6.40\\ext\"",
+                "extension=php_mysqli.dll",
+                ";extension=php_snmp.dll",
+                "extension=curl",
+                ";extension=intl",
+                ""),
+            ini);
+    }
+
+    [Theory]
+    [InlineData("5.6.40", true)]
+    [InlineData("7.4.33", true)]
+    [InlineData("8.3.29", false)]
+    public void InstalledVersion_AnOldPhpCannotBecomeTheDefault(string version, bool isOld)
+    {
+        var build = new InstalledVersion(Component.Php, version, @"C:\xampp\versions\php\" + version, IsActive: false);
+
+        Assert.Equal(isOld, build.IsOldPhp);
+        Assert.Equal(!isOld, build.CanSwitch);
     }
 }

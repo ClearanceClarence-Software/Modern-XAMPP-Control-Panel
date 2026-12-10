@@ -16,6 +16,9 @@ public sealed class ApacheDriver(string root, AppSettings settings) : ModuleDriv
 
     public override string? VersionLabel => XamppPaths.FileVersion(Exe);
 
+    /// <summary>The PHP versions started beside Apache for sites that ask for their own, e.g. "8.3, 7.4".</summary>
+    public override string RunningExtras => Php.SitePhp.Summary(Settings.Sites);
+
     public override string? ServiceName => Services.ApacheServiceName;
     public override (string Exe, string Args)? ServiceInstallCommand => (Exe, $"-k install -n \"{ServiceName}\"");
     public override (string Exe, string Args)? ServiceUninstallCommand => (Exe, $"-k uninstall -n \"{ServiceName}\"");
@@ -75,7 +78,11 @@ public sealed class ApacheDriver(string root, AppSettings settings) : ModuleDriv
                 $"Apache shut down unexpectedly (exit code {process.ExitCode}). Last lines of error.log:",
                 LogLevel.Error);
             host.TailLog(Tag, InRoot(@"apache\logs\error.log"), 6);
+            return;
         }
+
+        // The sites with a PHP version of their own.
+        Php.PhpHelpers.Start(host);
     }
 
     /// <summary>Runs httpd -t and logs what it finds, so a broken config is named before Apache starts.</summary>
@@ -136,6 +143,7 @@ public sealed class ApacheDriver(string root, AppSettings settings) : ModuleDriv
     {
         IReadOnlyList<int> pids = await PidsAsync();
         host.Write(Tag, $"Attempting to stop Apache{PidText(pids)}");
+        Php.PhpHelpers.Stop(Root);
         return await KillAllAsync(host);
     }
 }

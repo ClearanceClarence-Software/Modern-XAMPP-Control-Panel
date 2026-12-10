@@ -86,6 +86,11 @@ public sealed partial class LocalizationTests
 
             foreach ((string key, string text) in translation)
             {
+                if (key.StartsWith('$'))
+                {
+                    // "$name" and "$translator" describe the file; they are not texts of the panel.
+                    continue;
+                }
                 if (!_english.TryGetValue(key, out string? english))
                 {
                     problems.Add($"{code}: unknown key {key}");

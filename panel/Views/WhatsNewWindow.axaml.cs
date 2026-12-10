@@ -18,6 +18,7 @@ public partial class WhatsNewWindow : Window
     {
         InitializeComponent();
         AppIcon.Apply(this);
+        WindowBar.Attach(this);
 
         Closing += (_, closingArgs) =>
         {

@@ -1,0 +1,58 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:v="using:XamppControl.Views"
+             x:Class="XamppControl.Views.WindowBar"
+             Height="38">
+
+    <!-- The panel's own title bar: Windows' is switched off for every window (Theme.axaml). The bar is the drag
+         area; everything in it that is only looked at lets clicks through to it, and everything that is clicked
+         is marked as the panel's own so it is not dragged instead. -->
+    <Border Background="{DynamicResource SidebarBrush}" BorderBrush="{DynamicResource LineBrush}"
+            BorderThickness="0,0,0,1" WindowDecorationProperties.ElementRole="TitleBar">
+        <Panel>
+            <!-- Tool windows and dialogs: the title in the middle -->
+            <TextBlock x:Name="CenterTitle" FontSize="13" FontWeight="Bold" IsHitTestVisible="False"
+                       HorizontalAlignment="Center" VerticalAlignment="Center" TextTrimming="CharacterEllipsis"
+                       Margin="150,0" />
+
+            <DockPanel>
+                <StackPanel DockPanel.Dock="Right" Orientation="Horizontal">
+                    <Button x:Name="MinimizeButton" Classes="caption" Click="Minimize_Click"
+                            WindowDecorationProperties.ElementRole="User">
+                        <Path Data="M0.5 5.5H10.5" Width="11" Height="11" />
+                    </Button>
+                    <Button x:Name="MaximizeButton" Classes="caption" Click="Maximize_Click"
+                            WindowDecorationProperties.ElementRole="User">
+                        <Path x:Name="MaximizeIcon" Data="M0.5 0.5H10.5V10.5H0.5Z" Width="11" Height="11" />
+                    </Button>
+                    <Button Classes="caption close" Click="Close_Click" WindowDecorationProperties.ElementRole="User">
+                        <Path Data="M0.5 0.5L10.5 10.5M10.5 0.5L0.5 10.5" Width="11" Height="11" />
+                    </Button>
+                </StackPanel>
+
+                <!-- The main window's own buttons -->
+                <ContentControl x:Name="ExtrasHost" DockPanel.Dock="Right" VerticalAlignment="Center" Margin="0,0,6,0" />
+
+                <StackPanel Orientation="Horizontal" Spacing="9" Margin="12,0,0,0" IsHitTestVisible="False">
+                    <!-- The app icon from Assets\app.png when present; otherwise the fallback glyph -->
+                    <Image x:Name="Logo" Width="20" Height="20" IsVisible="False" VerticalAlignment="Center"
+                           RenderOptions.BitmapInterpolationMode="HighQuality" />
+                    <Border x:Name="LogoFallback" Width="18" Height="18" CornerRadius="5" VerticalAlignment="Center"
+                            Background="{DynamicResource AccentBrush}">
+                        <v:Glyph Data="{StaticResource IconStack}" Tint="{StaticResource IconStackTint}"
+                                 Width="12" Height="12" Foreground="White" Accent="White"
+                                 HorizontalAlignment="Center" VerticalAlignment="Center" />
+                    </Border>
+                    <!-- The main window: the product name, with XAMPP in the accent color -->
+                    <StackPanel x:Name="Wordmark" Orientation="Horizontal" Spacing="4" VerticalAlignment="Center"
+                                IsVisible="False">
+                        <TextBlock x:Name="WordBefore" FontSize="13.5" FontWeight="Bold" />
+                        <TextBlock x:Name="WordAccent" FontSize="13.5" FontWeight="Bold"
+                                   Foreground="{DynamicResource AccentBrush}" />
+                        <TextBlock x:Name="WordAfter" FontSize="13.5" FontWeight="Bold" />
+                    </StackPanel>
+                </StackPanel>
+            </DockPanel>
+        </Panel>
+    </Border>
+</UserControl>

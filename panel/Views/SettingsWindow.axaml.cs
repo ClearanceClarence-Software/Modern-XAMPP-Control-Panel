@@ -35,6 +35,7 @@ public partial class SettingsWindow : Window
     {
         InitializeComponent();
         AppIcon.Apply(this);
+        WindowBar.Attach(this);
         _settings = settings;
 
         FillPaths(settings, currentRoot);

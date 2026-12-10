@@ -79,6 +79,11 @@ public sealed class Site
 
     /// <summary>True also serves the site over HTTPS with the panel's local certificate.</summary>
     public bool UseHttps { get; set; } = true;
+
+    /// <summary>
+    /// The PHP version the site runs on, such as "7.4.33"; empty runs it on the PHP Apache loads, as before.
+    /// </summary>
+    public string Php { get; set; } = "";
 }
 
 /// <summary>User settings, stored as JSON in %AppData%\XamppControl\settings.json.</summary>

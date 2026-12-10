@@ -2,6 +2,7 @@ using XamppControl.Cms;
 using XamppControl.Core;
 using XamppControl.Databases;
 using XamppControl.Doctor;
+using XamppControl.Modules;
 using XamppControl.Updates;
 using XamppControl.ViewModels;
 
@@ -423,6 +424,25 @@ public sealed class CmsFilesTests : IDisposable
         Assert.Equal("2.8.12", ExtraTools.InstalledVersion(root, ExtraKind.Composer));
         Assert.Equal(new[] { composer }, ExtraTools.PathFolders(root));
         Assert.Contains(@"..\..\php\php.exe", ExtraTools.LauncherFor("composer.phar"), StringComparison.Ordinal);
+    }
+
+    [Fact]
+    public void MySql_ExplainShutdownFailure_PointsAtThePasswordOnlyWhenTheLoginWasRefused()
+    {
+        const string denied = "mysqladmin.exe: connect to server at '127.0.0.1' failed\r\n"
+            + "error: 'Access denied for user 'root'@'localhost' (using password: NO)'\r\n";
+        const string silent = "mysqladmin.exe: connect to server at '127.0.0.1' failed\r\n"
+            + "error: 'Can't connect to MySQL server on '127.0.0.1' (10061)'\r\n";
+
+        (string deniedReason, string deniedAdvice) = MySqlDriver.ExplainShutdownFailure(denied);
+        (string silentReason, string silentAdvice) = MySqlDriver.ExplainShutdownFailure(silent);
+
+        Assert.Contains("Access denied", deniedReason, StringComparison.Ordinal);
+        Assert.Contains("Service and Ports", deniedAdvice, StringComparison.Ordinal);
+        Assert.Contains("10061", silentReason, StringComparison.Ordinal);
+        Assert.DoesNotContain("password", silentAdvice, StringComparison.OrdinalIgnoreCase);
+        Assert.Contains("Force stop", silentAdvice, StringComparison.Ordinal);
+        Assert.Equal("unknown error", MySqlDriver.ExplainShutdownFailure("").Reason);
     }
 
     private Site ShopSite() => new() { Host = "shop.test", Folder = _folder };

@@ -34,6 +34,9 @@ public abstract class ModuleDriver(string root, AppSettings settings)
     /// <summary>Text under the module name, e.g. "2.4.58" or "MariaDB 12.3.3"; null when unknown.</summary>
     public virtual string? VersionLabel => null;
 
+    /// <summary>What else runs while the module does, for the line under its name; empty for nothing.</summary>
+    public virtual string RunningExtras => "";
+
     /// <summary>Windows service name, or null if the module can't run as a service.</summary>
     public virtual string? ServiceName => null;
 

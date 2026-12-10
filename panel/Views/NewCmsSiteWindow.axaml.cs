@@ -18,6 +18,7 @@ public partial class NewCmsSiteWindow : Window
     {
         InitializeComponent();
         AppIcon.Apply(this);
+        WindowBar.Attach(this);
 
         Opened += async (_, _) =>
         {

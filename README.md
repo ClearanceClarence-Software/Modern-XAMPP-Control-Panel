@@ -182,7 +182,7 @@ control panel keeps working; the two can be used side by side.
 - **Two layouts.** Classic is the familiar module table (Service, PIDs, Ports, Start/Stop, Admin,
   Config, Logs) with the tools as windows. Modern (Config › Layout) has a sidebar, the tools as pages
   of one window, and a switch on every module. Both have every feature.
-- **Your language.** English, Norwegian Bokmål and Turkish are built in; Config › Language switches at once. Adding a
+- **Your language.** English, German, Norwegian Bokmål and Turkish are built in; Config › Language switches at once. Adding a
   language is one JSON file, see [docs/translating.md](docs/translating.md).
 - **Light and dark themes.** Follows Windows by default; the sun/moon button switches.
 - **Tray icon.** Shows what runs, starts and stops modules from its menu, keeps the panel out of

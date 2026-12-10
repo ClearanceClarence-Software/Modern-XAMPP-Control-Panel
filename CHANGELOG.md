@@ -5,13 +5,40 @@ its GitHub release.
 
 ## [Unreleased]
 
+## [1.1.0] - 2026-12-10
+
+### Added
+
+- **PHP version per site.** Sites has a PHP column: a site stays on Default (the PHP XAMPP runs) or takes any
+  other version installed under Versions. Apache starts a helper for each version in use and stops it again,
+  and its row shows which ones run. A site's terminal gets its own PHP first on the PATH, and Doctor judges a
+  WordPress site by the version it runs on. A site on its own version can be slower than on Default.
+- **Old PHP for old sites.** Versions also offers the last builds of PHP 5.6 and 7.0 to 8.0, marked as old. They
+  are installed beside the others for single sites and never become the default, with a warning that they get
+  no security fixes anymore.
+- **A layout button.** One click on the new button beside the theme button switches between the Classic and
+  the Modern layout. The setting under Config stays.
+- **German.** The whole panel is available in German (Config › Language), translated by Zeynep GÜLER. Thank you!
+- A language file can name its translator (`"$translator"`), and the About window lists them from the files.
+
 ### Changed
 
+- **The panel's own title bars.** Every window now has a title bar in the theme's colors in place of Windows'
+  own. The main window's carries the name, the version and the About, layout and theme buttons, so the large
+  header under it is gone and the window is a little shorter; tool windows and dialogs show their title in the
+  middle.
 - **The update notice.** A newer version of the panel is now announced by a proper notice instead of a small
   pill beside the version number: an orange mark, "Update available" and the version, in the header of the
   Classic layout and at the bottom of the Modern sidebar. It opens What's new as before.
 - The panel is built on .NET 11 instead of .NET 10. The runtime is inside the exe as before, so there is
   nothing to install.
+
+### Fixed
+
+- **A failed clean shutdown of MySQL now says why.** The log showed only "connect to server failed" and told
+  you to set the root password "under Config", whatever the cause. It now includes MySQL's own reason, and the
+  advice fits it: when the login was refused it names where the password goes (Config › Service and Ports ›
+  Root password); when MySQL doesn't answer at all it says so and points to Force stop and Doctor.
 
 ## [1.0.1] - 2026-12-06
 

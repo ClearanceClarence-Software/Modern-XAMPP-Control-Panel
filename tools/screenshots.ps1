@@ -36,7 +36,8 @@ Write-Host "Building $Configuration..."
 dotnet build $project -c $Configuration --nologo -v quiet | Out-Host
 if ($LASTEXITCODE -ne 0) { throw "Build failed." }
 $exe = Get-ChildItem (Join-Path $root "panel\bin\$Configuration") -Recurse -Filter "XamppControl.exe" |
-    Where-Object { $_.FullName -notmatch "\\publish\\" } | Select-Object -First 1
+    Where-Object { $_.FullName -notmatch "\\publish\\" } |
+    Sort-Object LastWriteTime -Descending | Select-Object -First 1   # the build just made, not an older framework's
 if (-not $exe) { throw "XamppControl.exe not found under panel\bin\$Configuration." }
 
 # Every scene, in the order of panel/Views/MainWindow.Showcase.cs. Wildcards pick from it: versions*, *-conflict.

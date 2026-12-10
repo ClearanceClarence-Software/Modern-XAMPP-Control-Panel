@@ -292,7 +292,8 @@ public sealed class UpdatesViewModel : ObservableObject
 
     /// <summary>The newest build of the active PHP's own branch, from the loaded feed; null when not listed.</summary>
     private PhpBranch? ActivePhpBranch =>
-        PhpBranches.FirstOrDefault(branch => branch.Branch == VersionUtil.MajorMinor(_phpVersion ?? ""));
+        PhpBranches.FirstOrDefault(
+            branch => !branch.IsOld && branch.Branch == VersionUtil.MajorMinor(_phpVersion ?? ""));
 
     /// <summary>
     /// Puts "Update to x.y.z" on the active PHP and MariaDB rows when their own branch or series has a newer
@@ -540,6 +541,12 @@ public sealed class UpdatesViewModel : ObservableObject
     {
         if (SelectedPhp is not { } branch)
         {
+            return;
+        }
+
+        if (branch.IsOld)
+        {
+            PhpAvailable = Loc.T("Updates.PhpOldNote", branch.Branch);
             return;
         }
 
@@ -848,13 +855,17 @@ public sealed class UpdatesViewModel : ObservableObject
         }
 
         string fileName = Path.GetFileName(new Uri(branch.ZipUrl).LocalPath);
-        string? expectedSha256 = branch.Sha256 ?? await ReleaseFeeds.GetPhpSha256Async(fileName);
+        // The archive of old branches publishes no checksums.
+        string? expectedSha256 = branch.Sha256
+            ?? (branch.IsOld ? null : await ReleaseFeeds.GetPhpSha256Async(fileName));
         string? zip = await DownloadAsync(ctx, $"PHP {branch.Version}", branch.ZipUrl, fileName, expectedSha256);
         if (zip is null)
         {
             return UpdateResult.Fail(Loc.T("Updates.DownloadFailedChecksum"));
         }
-        return await PhpUpdater.InstallAsync(ctx, zip);
+        return branch.IsOld
+            ? await PhpUpdater.InstallBesideAsync(ctx, zip)
+            : await PhpUpdater.InstallAsync(ctx, zip);
     });
 
     /// <summary>Installs PHP from a zip the user picked.</summary>

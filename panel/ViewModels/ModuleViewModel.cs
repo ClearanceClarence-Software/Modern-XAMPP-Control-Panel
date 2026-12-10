@@ -17,6 +17,7 @@ public sealed class ModuleViewModel : ObservableObject
     private string _pids = "";
     private string _ports = "";
     private string _busyLabel = "";
+    private readonly string _version;
 
     /// <summary>Builds the row for a driver, with the Config and Logs menus limited to files that exist.</summary>
     /// <param name="driver">The module's driver, built for the current XAMPP folder and settings.</param>
@@ -26,7 +27,7 @@ public sealed class ModuleViewModel : ObservableObject
         Driver = driver;
         _main = main;
 
-        Subtitle = !driver.IsInstalled ? Loc.T("Module.NotInstalled") : driver.VersionLabel ?? "";
+        _version = !driver.IsInstalled ? Loc.T("Module.NotInstalled") : driver.VersionLabel ?? "";
 
         IEnumerable<(string Label, string Relative)> userFiles = main.Settings.UserFiles
             .Where(userFile => userFile.Path.Length > 0 &&
@@ -49,7 +50,14 @@ public sealed class ModuleViewModel : ObservableObject
     public string Name => Driver.DisplayName;
 
     /// <summary>The version under the name, empty when unknown, or "Not installed".</summary>
-    public string Subtitle { get; }
+    public string Subtitle
+    {
+        get
+        {
+            string extras = IsRunning ? Driver.RunningExtras : "";
+            return extras.Length == 0 ? _version : $"{_version}  ·  + PHP {extras}";
+        }
+    }
 
     /// <summary>
     /// The newer build next to the version: "↑ 12.3.4", or "↑ PHP 8.5.13" on Apache's row, whose own version is
@@ -133,6 +141,7 @@ public sealed class ModuleViewModel : ObservableObject
             if (SetField(ref _isRunning, value))
             {
                 RaiseState();
+                OnPropertyChanged(nameof(Subtitle));
             }
         }
     }
@@ -360,6 +369,7 @@ public sealed class ModuleViewModel : ObservableObject
         }
 
         await StartAfterMaintenanceAsync();
+        OnPropertyChanged(nameof(Subtitle));
         return true;
     }
 

@@ -9,7 +9,11 @@ namespace XamppControl.Core;
 /// <summary>A language the panel can show.</summary>
 /// <param name="Code">The language file's name without ".json", e.g. "en" or "nb".</param>
 /// <param name="Name">The language's own name from the file's "$name" entry, e.g. "Norsk bokmål".</param>
-public sealed record Language(string Code, string Name);
+/// <param name="Translator">
+/// Who translated it, from the file's optional "$translator" entry; empty when the file names nobody. The About
+/// window credits them.
+/// </param>
+public sealed record Language(string Code, string Name, string Translator = "");
 
 /// <summary>
 /// The panel's text in the chosen language. Every string lives in a flat JSON file (Lang\en.json is the source of
@@ -26,6 +30,7 @@ public static class Loc
     public const string FollowWindows = "";
 
     private const string NameKey = "$name";
+    private const string TranslatorKey = "$translator";
     private static readonly Uri _embeddedFolder = new("avares://XamppControl/Lang");
 
     private static Dictionary<string, string> _english = [];
@@ -77,9 +82,15 @@ public static class Loc
         var languages = new Dictionary<string, Language>(StringComparer.OrdinalIgnoreCase);
         foreach ((string code, Func<Stream> open) in Sources())
         {
-            if (!languages.ContainsKey(code) && Read(open).TryGetValue(NameKey, out string? name))
+            if (languages.ContainsKey(code))
             {
-                languages[code] = new Language(code, name);
+                continue;
+            }
+
+            Dictionary<string, string> texts = Read(open);
+            if (texts.TryGetValue(NameKey, out string? name))
+            {
+                languages[code] = new Language(code, name, texts.GetValueOrDefault(TranslatorKey, ""));
             }
         }
         return languages.Values

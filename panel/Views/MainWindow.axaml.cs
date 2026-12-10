@@ -36,12 +36,6 @@ public partial class MainWindow : Window
 
         Title = BuildInfo.WindowTitle;
         AppIcon.Apply(this);
-        if (AppIcon.LoadLogo() is { } logo)
-        {
-            HeaderLogo.Source = logo;
-            HeaderLogo.IsVisible = true;
-            HeaderFallback.IsVisible = false;
-        }
 
         DataContextChanged += (_, _) => Subscribe();
         ActualThemeVariantChanged += (_, _) => UpdateThemeToggle();
@@ -285,6 +279,7 @@ public partial class MainWindow : Window
 
         ClassicRoot.IsVisible = !isModern;
         ModernHost.IsVisible = isModern;
+        UpdateLayoutToggle(isModern);
 
         // The pages are the tool windows' content, which needs more room than the module table.
         MinWidth = isModern ? ModernMinWidth : ClassicMinWidth;
@@ -547,6 +542,17 @@ public partial class MainWindow : Window
     /// <param name="e">Carries nothing the switch needs.</param>
     private void ThemeToggle_Click(object? sender, RoutedEventArgs e) => ToggleTheme();
 
+    private void LayoutToggle_Click(object? sender, RoutedEventArgs e) => ToggleLayout();
+
+    /// <summary>Switches between the Classic and the Modern layout and saves the choice.</summary>
+    internal void ToggleLayout()
+    {
+        if (ViewModel is { } viewModel)
+        {
+            viewModel.SetLayout(viewModel.IsModernLayout ? AppLayout.Classic : AppLayout.Modern);
+        }
+    }
+
     /// <summary>Switches between the light and the dark theme and saves the choice.</summary>
     internal void ToggleTheme()
     {
@@ -554,6 +560,22 @@ public partial class MainWindow : Window
         {
             viewModel.SetTheme(IsDark ? AppTheme.Light : AppTheme.Dark);
         }
+    }
+
+    /// <summary>Shows the layout the button switches to, with a tooltip that says so.</summary>
+    /// <param name="isModern">True when the Modern layout is showing.</param>
+    private void UpdateLayoutToggle(bool isModern)
+    {
+        string iconKey = isModern ? "IconLayoutClassic" : "IconLayoutModern";
+        if (this.TryFindResource(iconKey, ActualThemeVariant, out object? icon) && icon is Geometry geometry)
+        {
+            LayoutIcon.Data = geometry;
+        }
+        if (this.TryFindResource(iconKey + "Tint", ActualThemeVariant, out object? tint) && tint is Geometry area)
+        {
+            LayoutIcon.Tint = area;
+        }
+        ToolTip.SetTip(LayoutToggle, Loc.T(isModern ? "Modern.SwitchToClassicTip" : "Main.SwitchToModernTip"));
     }
 
     private bool IsDark => ActualThemeVariant == ThemeVariant.Dark;

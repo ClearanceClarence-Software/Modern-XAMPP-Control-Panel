@@ -148,11 +148,9 @@ public sealed class MySqlDriver(string root, AppSettings settings) : ModuleDrive
         Shell.RunResult result = await RunAdminShutdownAsync(host, adminExe);
         if (result.ExitCode != 0)
         {
-            string reason = FirstLine(result.Error) ?? FirstLine(result.Output) ?? "unknown error";
+            (string reason, string advice) = ExplainShutdownFailure(result.Error + "\n" + result.Output);
             host.Write(Tag, "Clean shutdown failed: " + reason, LogLevel.Error);
-            host.Write(Tag,
-                "Set the root password under Config, or use Force stop (InnoDB will recover on next start).",
-                LogLevel.Warn);
+            host.Write(Tag, advice, LogLevel.Warn);
             return false;
         }
 
@@ -193,6 +191,34 @@ public sealed class MySqlDriver(string root, AppSettings settings) : ModuleDrive
     /// <summary>The first non-blank line of a tool's output, trimmed.</summary>
     /// <param name="text">Captured standard output or error; may be empty.</param>
     /// <returns>The line, or null when the text has no non-blank line.</returns>
-    private static string? FirstLine(string text) =>
-        text.Split('\n', StringSplitOptions.RemoveEmptyEntries | StringSplitOptions.TrimEntries).FirstOrDefault();
+    /// <summary>Turns what mysqladmin printed when a shutdown failed into a reason and what to do about it.</summary>
+    /// <param name="output">
+    /// The tool's output. Its first line only says that connecting failed; the line that starts with "error:"
+    /// says why.
+    /// </param>
+    /// <returns>
+    /// The reason, with the "error:" line when there is one, and the advice: where to enter root's password
+    /// when the server refused the login, or Force stop when the server doesn't answer at all.
+    /// </returns>
+    internal static (string Reason, string Advice) ExplainShutdownFailure(string output)
+    {
+        string[] lines = output.Split('\n', StringSplitOptions.RemoveEmptyEntries | StringSplitOptions.TrimEntries);
+        string? cause = lines.FirstOrDefault(line => line.StartsWith("error:", StringComparison.OrdinalIgnoreCase));
+        string reason = cause is not null && lines[0] != cause
+            ? $"{lines[0]} ({cause})"
+            : lines.FirstOrDefault() ?? "unknown error";
+
+        if (output.Contains("Access denied", StringComparison.OrdinalIgnoreCase))
+        {
+            return (
+                reason,
+                "MySQL's root has a password the panel doesn't know. Enter it under Config > Service and Ports " +
+                "(Root password), then stop again. Force stop also works; InnoDB then recovers on the next start.");
+        }
+        return (
+            reason,
+            "MySQL doesn't answer, so it can't be asked to shut down; it may be hung or still starting. Wait a " +
+            "moment and stop again, or use Force stop (InnoDB will recover on the next start). If it then won't " +
+            "start, open Doctor.");
+    }
 }

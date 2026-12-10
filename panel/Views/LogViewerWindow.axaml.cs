@@ -11,6 +11,7 @@ public partial class LogViewerWindow : Window
     {
         InitializeComponent();
         AppIcon.Apply(this);
+        WindowBar.Attach(this);
         ToolView.Host(this, View);
     }
 }

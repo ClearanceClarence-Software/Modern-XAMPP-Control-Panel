@@ -1,5 +1,6 @@
 <Window xmlns="https://github.com/avaloniaui"
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:core="using:XamppControl.Core"
         x:Class="XamppControl.Views.AboutWindow"
         Title="{DynamicResource About.Title}"
         Width="520" SizeToContent="Height" CanResize="False"
@@ -56,14 +57,22 @@
             </Grid>
         </Border>
 
-        <!-- Translators: one row per language someone contributed, the language in its own name -->
-        <Border Classes="card" Padding="14,10">
-            <Grid ColumnDefinitions="110,*" RowDefinitions="Auto,Auto">
-                <TextBlock Grid.Row="0" Grid.ColumnSpan="2" Text="{DynamicResource About.Translators}" FontSize="12"
-                           FontWeight="SemiBold" />
-                <TextBlock Grid.Row="1" Grid.Column="0" Classes="k" Text="Türkçe" Margin="0,6,0,0" />
-                <TextBlock Grid.Row="1" Grid.Column="1" Classes="v" Text="NovaYear" Margin="0,6,0,0" />
-            </Grid>
+        <!-- Translators: one row per language file that names its translator ("$translator"), the language in
+             its own name. The rows come from the files, so a new translation credits itself. -->
+        <Border x:Name="TranslatorsCard" Classes="card" Padding="14,10">
+            <StackPanel>
+                <TextBlock Text="{DynamicResource About.Translators}" FontSize="12" FontWeight="SemiBold" />
+                <ItemsControl x:Name="TranslatorList">
+                    <ItemsControl.ItemTemplate>
+                        <DataTemplate x:DataType="core:Language">
+                            <Grid ColumnDefinitions="110,*" Margin="0,6,0,0">
+                                <TextBlock Grid.Column="0" Classes="k" Text="{Binding Name}" />
+                                <TextBlock Grid.Column="1" Classes="v" Text="{Binding Translator}" />
+                            </Grid>
+                        </DataTemplate>
+                    </ItemsControl.ItemTemplate>
+                </ItemsControl>
+            </StackPanel>
         </Border>
 
         <!-- Update check -->

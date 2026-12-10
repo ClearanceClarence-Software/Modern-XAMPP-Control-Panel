@@ -28,6 +28,7 @@ public partial class UserFilesWindow : Window
     {
         InitializeComponent();
         AppIcon.Apply(this);
+        WindowBar.Attach(this);
         _settings = settings;
         _files = new ObservableCollection<UserFile>(
             settings.UserFiles.Select(userFile => new UserFile { Module = userFile.Module, Path = userFile.Path }));
