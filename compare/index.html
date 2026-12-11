@@ -1,0 +1,199 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Compared with the XAMPP Control Panel · Modern XAMPP Control Panel</title>
+<meta name="description" content="Modern XAMPP Control Panel next to the control panel XAMPP ships with: how each is made, the language and toolkit, what both do, what only one does, and where the stock panel is the better choice.">
+<link rel="canonical" href="https://clearanceclarence-software.github.io/Modern-XAMPP-Control-Panel/compare/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Compared with the XAMPP Control Panel · Modern XAMPP Control Panel">
+<meta property="og:description" content="Modern XAMPP Control Panel next to the control panel XAMPP ships with: how each is made, the language and toolkit, what both do, what only one does, and where the stock panel is the better choice.">
+<meta property="og:url" content="https://clearanceclarence-software.github.io/Modern-XAMPP-Control-Panel/compare/">
+<meta property="og:image" content="https://clearanceclarence-software.github.io/Modern-XAMPP-Control-Panel/assets/img/social-preview.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#0B0C0E">
+<link rel="icon" href="../assets/img/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="../assets/fonts/bricolage-grotesque.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../assets/css/site.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to the content</a>
+<header class="bar">
+  <div class="wrap">
+    <a class="brand" href="../"><img src="../assets/img/app.svg" alt="" width="30" height="30">Modern XAMPP Control Panel</a>
+    <button class="menu" type="button" aria-expanded="false" aria-controls="nav">Menu</button>
+    <nav class="nav" id="nav" aria-label="Main">
+      <a href="../features/">Features</a>
+      <a href="../compare/" aria-current="page">Compare</a>
+      <a href="../guides/">Guides</a>
+      <a href="../docs/">Docs</a>
+      <a href="../changelog/">Changelog</a>
+    </nav>
+    <a class="btn go small" href="../download/">Download</a>
+  </div>
+</header>
+<main id="main">
+<!-- title: Compared with the XAMPP Control Panel -->
+<!-- description: Modern XAMPP Control Panel next to the control panel XAMPP ships with: how each is made, the language and toolkit, what both do, what only one does, and where the stock panel is the better choice. -->
+<!-- nav: compare -->
+<div class="top"><div class="wrap">
+  <p class="logline"><span class="s">[compare]</span><span>xampp-control.exe · XamppControl.exe</span></p>
+  <h1>Next to the panel XAMPP ships with.</h1>
+  <p class="lede">Both run the same Apache, MariaDB and PHP from the same folder. This page sets them side by side: how each is made, what both do, what only one does, and where the stock panel is the better choice.</p>
+</div></div>
+
+<section>
+  <div class="wrap">
+    <div class="head rise">
+      <p class="logline"><span class="s">[build]</span><span>how each one is made</span></p>
+      <h2>Two programs, fifteen years apart.</h2>
+      <p class="lede">The stock panel is a small Delphi program from Apache Friends. This one is a C# program from a community project. Neither changes how your servers work.</p>
+    </div>
+    <div class="diff plain rise">
+      <div class="row"><p class="what"></p><p class="old">XAMPP Control Panel</p><p class="new">Modern XAMPP Control Panel</p></div>
+      <div class="row"><p class="what">Made by</p><p class="old">Apache Friends; originally written by Steffen Strueber</p><p class="new">CC Software, a community project. Not affiliated with Apache Friends</p></div>
+      <div class="row"><p class="what">Language</p><p class="old">Delphi (Object Pascal)</p><p class="new">C#</p></div>
+      <div class="row"><p class="what">Interface toolkit</p><p class="old">Delphi's VCL, with the JEDI Code Library</p><p class="new">Avalonia 12</p></div>
+      <div class="row"><p class="what">Runtime</p><p class="old">A native Windows program; nothing else needed</p><p class="new">.NET 11, packed inside the exe; nothing to install</p></div>
+      <div class="row"><p class="what">Built with</p><p class="old">Delphi 10 Seattle, opened and compiled in its IDE</p><p class="new">The free .NET 11 SDK: <code>dotnet build</code> from a terminal or any editor</p></div>
+      <div class="row"><p class="what">License</p><p class="old">Apache 2.0</p><p class="new">MIT</p></div>
+      <div class="row"><p class="what">Source</p><p class="old"><a href="https://github.com/ApacheFriends/xampp-control-windows">ApacheFriends/xampp-control-windows</a></p><p class="new"><a href="https://github.com/ClearanceClarence-Software/Modern-XAMPP-Control-Panel">On GitHub</a>, with tests that run on every change</p></div>
+      <div class="row"><p class="what">Current version</p><p class="old">3.3.0, from 2021</p><p class="new"><span data-latest="version">1.1.0</span>; updates are announced inside the panel</p></div>
+      <div class="row"><p class="what">How you get it</p><p class="old">It comes with XAMPP</p><p class="new">A separate download: one signed exe in a zip</p></div>
+      <div class="row"><p class="what">Runs on</p><p class="old">Any Windows that XAMPP runs on</p><p class="new">Windows 10 and 11, 64-bit</p></div>
+      <div class="row"><p class="what">Interface languages</p><p class="old">English and German</p><p class="new">English, German, Norwegian Bokmål and Turkish; a language is one JSON file</p></div>
+      <div class="row"><p class="what">Look</p><p class="old">One layout, one theme</p><p class="new">Classic and Modern layouts, light and dark</p></div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <div class="head rise">
+      <p class="logline"><span class="s">[main]</span><span>the common ground</span></p>
+      <h2>What both do.</h2>
+      <p class="lede">The Classic layout keeps the stock panel's rows and buttons on purpose, so everything you already use is where you expect it.</p>
+    </div>
+    <div class="pair rise">
+      <div class="box">
+        <h3>Servers</h3>
+        <ul class="list">
+          <li>Start and stop Apache, MySQL, FileZilla, Mercury and Tomcat</li>
+          <li>Install and remove each one as a Windows service</li>
+          <li>Start chosen modules when the panel opens</li>
+          <li>Show process IDs and ports per module</li>
+        </ul>
+      </div>
+      <div class="box">
+        <h3>Around them</h3>
+        <ul class="list">
+          <li>Open each module's config files and logs</li>
+          <li>Admin buttons for the dashboard and phpMyAdmin</li>
+          <li>Netstat, Shell, Explorer and Services</li>
+          <li>A tray icon, and your own editor and browser</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <div class="head rise">
+      <p class="logline"><span class="s">[diff]</span><span>what only this panel does</span></p>
+      <h2>Where they part.</h2>
+      <p class="lede">The stock panel starts and stops what XAMPP installed. This one also keeps it current, sets up sites, and says what went wrong.</p>
+    </div>
+    <div class="diff rise">
+      <div class="row"><p class="what"></p><p class="old">XAMPP Control Panel</p><p class="new">Modern XAMPP Control Panel</p></div>
+      <div class="row"><p class="what">Stopping MySQL</p><p class="old">ends the process</p><p class="new">asks MariaDB to shut down and waits, so InnoDB finishes writing</p></div>
+      <div class="row"><p class="what">A server that won't start</p><p class="old">"shutdown unexpectedly" and a list of possible causes</p><p class="new">tests Apache's config first and names the broken line; otherwise shows the end of the error log</p></div>
+      <div class="row"><p class="what">Damaged MySQL data</p><p class="old">a manual repair from a forum post</p><p class="new">Doctor finds it and repairs it in two guarded steps, keeping your databases</p></div>
+      <div class="row"><p class="what">A port that is taken</p><p class="old">a warning in the log</p><p class="new">names the program and PID, then offers to end it, stop IIS, or move the module</p></div>
+      <div class="row"><p class="what">PHP and MariaDB versions</p><p class="old">the ones XAMPP came with</p><p class="new">install, update, switch and roll back from the official builds</p></div>
+      <div class="row"><p class="what">PHP per site</p><p class="old">one PHP for everything</p><p class="new">each site on its own version, including PHP 5.6 and 7 for old projects</p></div>
+      <div class="row"><p class="what">Local sites</p><p class="old">edit the virtual hosts and hosts files by hand</p><p class="new"><code>https://myproject.test</code> from one Apply, with a certificate Windows trusts</p></div>
+      <div class="row"><p class="what">WordPress, Joomla, Drupal</p><p class="old">download, unzip, phpMyAdmin, config, installer</p><p class="new">a name and one button</p></div>
+      <div class="row"><p class="what">PHP settings and Xdebug</p><p class="old">php.ini in a text editor</p><p class="new">common settings, extensions as checkboxes, Xdebug with one button</p></div>
+      <div class="row"><p class="what">Databases</p><p class="old">phpMyAdmin</p><p class="new">sizes, export, import and drop in the panel, with phpMyAdmin one click away</p></div>
+      <div class="row"><p class="what">Logs</p><p class="old">one file at a time, in a text editor</p><p class="new">every log in one window, split into time, level and message, errors counted</p></div>
+      <div class="row"><p class="what">Mail from PHP</p><p class="old">not set up</p><p class="new">Mailpit catches every message at localhost:8025</p></div>
+      <div class="row"><p class="what">Composer, WP-CLI, Node.js</p><p class="old">install each yourself</p><p class="new">one click each, on the path of the panel's terminals</p></div>
+      <div class="row"><p class="what">Admin prompts</p><p class="old">run the whole panel as administrator, or one per action</p><p class="new">one prompt per session</p></div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <div class="head rise">
+      <p class="logline"><span class="s">[fair]</span><span>the other side</span></p>
+      <h2>Where the stock panel wins.</h2>
+      <p class="lede">A comparison that only goes one way is an advertisement. These are real reasons to stay with what XAMPP ships.</p>
+    </div>
+    <div class="pair rise">
+      <div class="box">
+        <h3>The stock panel</h3>
+        <ul class="list">
+          <li><b>It is already there.</b> Nothing to download, nothing to trust beyond XAMPP itself.</li>
+          <li><b>It is official.</b> Made and shipped by Apache Friends.</li>
+          <li><b>It is small and starts at once.</b> A few megabytes of native code.</li>
+          <li><b>It runs on older Windows too.</b> Wherever XAMPP runs, it runs.</li>
+          <li><b>It has a long record.</b> The same panel has been in daily use for over a decade.</li>
+        </ul>
+      </div>
+      <div class="box">
+        <h3>This panel</h3>
+        <ul class="list">
+          <li><b>It is unofficial.</b> A community project, not endorsed by Apache Friends.</li>
+          <li><b>It is a bigger file</b> and takes longer to open, because the .NET runtime is inside it.</li>
+          <li><b>It is young.</b> The first release was in 2026.</li>
+          <li><b>It needs Windows 10 or 11, 64-bit.</b></li>
+          <li><b>It does more, so more can go wrong.</b> Jobs that change files keep a backup, but the stock panel never touches them at all.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="close on-night">
+  <div class="wrap">
+    <p class="logline"><span class="s">[main]</span><span class="ok">Both panels found in C:\xampp</span></p>
+    <h2>You don't have to choose.</h2>
+    <p>Put <code>XamppControl.exe</code> next to <code>xampp-control.exe</code> and use whichever you like. Delete either one and the other keeps working.</p>
+    <div class="cta"><a class="btn go" href="../download/">Download for Windows <small data-latest="label"></small></a><a class="btn line" href="../features/">See every feature</a></div>
+  </div>
+</section>
+
+</main>
+<footer class="foot">
+  <div class="wrap">
+    <div>
+      <a class="brand" href="../"><img src="../assets/img/app.svg" alt="" width="30" height="30">Modern XAMPP Control Panel</a>
+      <p>An unofficial, community project by CC Software. Not affiliated with or endorsed by Apache Friends. XAMPP is a trademark of Apache Friends.</p>
+    </div>
+    <div>
+      <h4>The panel</h4>
+      <a href="../features/">Features</a>
+      <a href="../compare/">Compare</a>
+      <a href="../download/">Download</a>
+      <a href="../changelog/">Changelog</a>
+    </div>
+    <div>
+      <h4>Help</h4>
+      <a href="../guides/">Guides</a>
+      <a href="../docs/">Reference</a>
+      <a href="https://github.com/ClearanceClarence-Software/Modern-XAMPP-Control-Panel/issues">Report a problem</a>
+    </div>
+    <div>
+      <h4>Source</h4>
+      <a href="https://github.com/ClearanceClarence-Software/Modern-XAMPP-Control-Panel">GitHub</a>
+      <a href="https://github.com/ClearanceClarence-Software/Modern-XAMPP-Control-Panel/blob/main/LICENSE">MIT license</a>
+      <a href="../docs/translating/">Translate it</a>
+    </div>
+  </div>
+</footer>
+<script src="../assets/js/site.js" defer></script>
+</body>
+</html>

@@ -132,6 +132,16 @@ section + section { border-top: 1px solid var(--line); }
 .diff .new::before { content: "+\00a0\00a0"; color: var(--green); font-family: var(--mono); font-weight: 500; }
 .diff .row:first-child .old::before, .diff .row:first-child .new::before { content: none; }
 .diff .row:first-child .new { background: none; color: var(--ember); border-left-color: var(--line); }
+/* The same table without the minus and plus: facts side by side, neither column the better one. */
+.diff.plain .old::before, .diff.plain .new::before { content: none; }
+.diff.plain .old { color: var(--soft); }
+.diff.plain .new { background: none; border-left-color: var(--line); }
+.diff a { color: var(--ember); }
+.more { margin: 28px 0 0; font-size: 15.5px; }
+.more a { color: var(--ember); text-decoration: none; }
+.more a:hover { text-decoration: underline; }
+.pair { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+.pair .box h3 { margin: 0 0 14px; }
 
 /* ── the tour ────────────────────────────────────────── */
 .tour { display: grid; gap: 132px; }
@@ -290,6 +300,9 @@ ol.steps { padding: 0; margin: 0; }
   .hero h1 { font-size: clamp(40px, 11vw, 76px); }
   .stage { margin-top: 56px; padding-bottom: 56px; } .boot { position: relative; left: auto; bottom: auto; width: auto; margin: 16px 0 0; }
   .facts { grid-template-columns: repeat(2, 1fr); } .facts div:nth-child(3) { border-left: 0; } .facts div:nth-child(n+3) { border-top: 1px solid var(--line); }
+  .pair { grid-template-columns: 1fr; }
+  .diff.plain .old::before, .diff.plain .new::before { display: block; font: 500 10.5px/1 var(--mono); letter-spacing: .1em; text-transform: uppercase; color: var(--faint); margin-bottom: 6px; }
+  .diff.plain .old::before { content: "Stock panel"; } .diff.plain .new::before { content: "This panel"; color: var(--ember); }
   .diff .row { grid-template-columns: 1fr; } .diff .row:first-child { display: none; } .diff .row > * { padding: 10px 20px; } .diff .what { padding-top: 18px; } .diff .new { border-left: 0; padding-bottom: 18px; }
   .stop, .stop:nth-child(even) { grid-template-columns: 1fr; gap: 30px; } .stop:nth-child(even) .words { order: 0; }
   .tour { gap: 80px; }
