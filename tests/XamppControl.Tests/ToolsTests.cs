@@ -397,14 +397,15 @@ public sealed class ToolsTests : IDisposable
     [Fact]
     public void AppSettings_KeepTheLayoutThroughCloneAndCopy()
     {
+        // A new installation opens in the Modern layout.
         var settings = new AppSettings();
-        Assert.Equal(AppLayout.Classic, settings.Layout);
+        Assert.Equal(AppLayout.Modern, settings.Layout);
 
         AppSettings edited = settings.Clone();
-        edited.Layout = AppLayout.Modern;
+        edited.Layout = AppLayout.Classic;
         settings.CopyFrom(edited);
 
-        Assert.Equal(AppLayout.Modern, settings.Layout);
-        Assert.Equal(AppLayout.Modern, settings.Clone().Layout);
+        Assert.Equal(AppLayout.Classic, settings.Layout);
+        Assert.Equal(AppLayout.Classic, settings.Clone().Layout);
     }
 }
