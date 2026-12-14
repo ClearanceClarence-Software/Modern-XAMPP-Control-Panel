@@ -101,6 +101,46 @@ public static class Shell
     }
 
     /// <summary>
+    /// True opens terminals in PowerShell, false in the command prompt. Follows Config > Terminal; the panel
+    /// sets it when the settings are read and when they are saved.
+    /// </summary>
+    public static bool UsePowerShell { get; set; }
+
+    /// <summary>PowerShell 7 (pwsh.exe) when it is on the PATH; otherwise the Windows PowerShell every PC has.</summary>
+    /// <returns>The program to start.</returns>
+    internal static string PowerShellExe()
+    {
+        string[] folders = (Environment.GetEnvironmentVariable("PATH") ?? "")
+            .Split(';', StringSplitOptions.RemoveEmptyEntries | StringSplitOptions.TrimEntries);
+        return folders.Any(folder => SafeExists(Path.Combine(folder, "pwsh.exe"))) ? "pwsh.exe" : "powershell.exe";
+    }
+
+    /// <summary>The arguments that open PowerShell in a folder with some folders first on the PATH.</summary>
+    /// <param name="folder">The folder to start in.</param>
+    /// <param name="pathFolders">The folders to put first on the PATH, in order.</param>
+    /// <returns>The argument line; the window stays open.</returns>
+    internal static string PowerShellArguments(string folder, IEnumerable<string> pathFolders)
+    {
+        // Inside single quotes PowerShell takes everything literally; a quote in a path is doubled.
+        static string Quote(string text) => "'" + text.Replace("'", "''") + "'";
+        string path = Quote(string.Join(';', pathFolders) + ";");
+        return $"-NoExit -Command \"$env:PATH = {path} + $env:PATH; Set-Location -LiteralPath {Quote(folder)}\"";
+    }
+
+    private static bool SafeExists(string path)
+    {
+        try
+        {
+            return File.Exists(path);
+        }
+        catch (ArgumentException)
+        {
+            // A PATH entry with characters no file name can have.
+            return false;
+        }
+    }
+
+    /// <summary>
     /// Opens a command prompt in a folder with XAMPP's php and mysql folders on PATH, so "php artisan" and
     /// "composer" work there.
     /// </summary>
@@ -116,9 +156,10 @@ public static class Shell
             Path.Combine(root, "mysql", "bin"),
             .. Updates.ExtraTools.PathFolders(root),
         ];
-        string path = string.Join(';', folders) + ";%PATH%";
-        string arguments = $"/k \"cd /d \"{folder}\" && set \"PATH={path}\"\"";
-        var startInfo = new ProcessStartInfo("cmd.exe", arguments)
+        (string exe, string arguments) = UsePowerShell
+            ? (PowerShellExe(), PowerShellArguments(folder, folders))
+            : ("cmd.exe", $"/k \"cd /d \"{folder}\" && set \"PATH={string.Join(';', folders)};%PATH%\"\"");
+        var startInfo = new ProcessStartInfo(exe, arguments)
         {
             UseShellExecute = true,
             WorkingDirectory = Directory.Exists(folder) ? folder : Environment.CurrentDirectory,

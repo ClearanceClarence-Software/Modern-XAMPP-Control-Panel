@@ -33,9 +33,13 @@ public static class PhpHelpers
         public int QuickExits { get; } = quickExits;
     }
 
-    /// <summary>Starts a helper for every PHP branch the sites use; does nothing when none does.</summary>
+    /// <summary>Starts a helper for every PHP branch the sites use; does nothing when none is needed.</summary>
     /// <param name="host">Supplies the XAMPP folder and the sites, and receives the log lines.</param>
-    public static void Start(IModuleHost host)
+    /// <param name="includeDefault">
+    /// True also starts one for the default PHP (root\php). Apache loads that PHP itself and passes false; nginx
+    /// runs all PHP through helpers and passes true.
+    /// </param>
+    public static void Start(IModuleHost host, bool includeDefault = false)
     {
         if (MockMachine.IsActive)
         {
@@ -43,6 +47,15 @@ public static class PhpHelpers
         }
 
         Stop(host.Root);
+        var started = new HashSet<int>();
+        if (includeDefault)
+        {
+            string version = SitePhp.DefaultVersion(host.Root);
+            int port = SitePhp.Port(version);
+            started.Add(port);
+            Launch(host, Path.Combine(host.Root, "php"), version, port, quickExits: 0);
+        }
+
         List<string> wanted = SitePhp.InUse(host.Settings.Sites);
         if (wanted.Count == 0)
         {
@@ -62,7 +75,12 @@ public static class PhpHelpers
                 continue;
             }
 
-            Launch(host, build.Path, build.Version, SitePhp.Port(build.Version), quickExits: 0);
+            // A site that names the default PHP's branch shares the default's helper.
+            int port = SitePhp.Port(build.Version);
+            if (started.Add(port))
+            {
+                Launch(host, build.Path, build.Version, port, quickExits: 0);
+            }
         }
     }
 

@@ -6,28 +6,29 @@
 <link rel="stylesheet" href="brand.css">
 <style>
   body { width: 1600px; height: 560px; }
-  .field { width: 860px; clip-path: polygon(150px 0, 100% 0, 100% 100%, 0 100%); }
-  .shot { left: 930px; top: 62px; width: 800px; }
-  .copy { position: absolute; left: 80px; top: 54px; width: 720px; }
-  h1 { margin-top: 38px; font-size: 58px; }
-  .lede { margin-top: 20px; font-size: 19px; max-width: 600px; }
-  .facts { margin-top: 32px; }
-  .foot { left: 80px; bottom: 26px; }
+  .copy { left: 64px; top: 104px; width: 700px; }
+  h1 { font-size: 54px; }
+  .lede { margin-top: 16px; font-size: 19px; }
+  .mods { margin-top: 26px; width: 560px; }
+  .glow { left: 760px; top: 40px; width: 900px; height: 700px; }
+  .shot { left: 840px; top: 96px; width: 860px; }
+  .foot { left: 64px; bottom: 22px; }
 </style>
 </head>
 <body>
-  <div class="field"></div>
+  <div class="glow"></div>
   <div class="shot"><img src="../assets/screenshots/main-light.png" alt=""></div>
+  <div class="bar"><img src="../../panel/Assets/app.svg" alt=""><span>Modern <i>XAMPP</i> Control Panel</span>
+    <div class="right"><span class="chip">open source</span><span class="chip">code-signed</span><span class="chip">Windows 10 and 11</span></div></div>
   <div class="copy">
-    <div class="mark"><img src="../../panel/Assets/app.svg" alt="">Modern XAMPP Control Panel</div>
-    <h1>The control panel<br>XAMPP should have<br><em>shipped with.</em></h1>
-    <p class="lede">Runs your servers safely, says what is wrong, and repairs it. One signed .exe, no installer.</p>
-    <ul class="facts">
-      <li><b>Doctor</b><span>finds it and repairs it</span></li>
-      <li><b>PHP &amp; MariaDB</b><span>versions side by side</span></li>
-      <li><b>WordPress + HTTPS</b><span>a site from a name</span></li>
+    <h1>The control panel <i>XAMPP</i><br>should have shipped with.</h1>
+    <p class="lede">Runs your servers safely, says what is wrong, and repairs it. One .exe, no installer.</p>
+    <ul class="mods">
+      <li><i class="sw"></i><b>Doctor</b><span>finds what is wrong and repairs it</span></li>
+      <li><i class="sw"></i><b>Versions</b><span>PHP, MariaDB and nginx, side by side</span></li>
+      <li><i class="sw"></i><b>Sites</b><span>HTTPS and a PHP version per site</span></li>
     </ul>
   </div>
-  <div class="foot">CC Software · open source · unofficial, not affiliated with Apache Friends</div>
+  <div class="foot">CC Software · unofficial, not affiliated with Apache Friends</div>
 </body>
 </html>

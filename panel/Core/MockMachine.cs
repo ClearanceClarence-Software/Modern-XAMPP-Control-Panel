@@ -190,6 +190,9 @@ public static class MockMachine
         XamppRoot = IsXamppMissing ? MissingRoot : Root,
         Language = Options?.Language ?? Loc.English,
         Theme = Options?.Theme ?? AppTheme.Light,
+
+        // The pictures show the Modern layout, as a new installation does; one scene shows Classic.
+        Layout = Options?.Scene == "classic" ? AppLayout.Classic : AppLayout.Modern,
         MinimizeToTray = false,
         CheckPortsOnStartup = false,
         AutoStart = ["Apache", "MySQL"],

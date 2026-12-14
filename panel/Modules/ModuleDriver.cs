@@ -34,6 +34,12 @@ public abstract class ModuleDriver(string root, AppSettings settings)
     /// <summary>Text under the module name, e.g. "2.4.58" or "MariaDB 12.3.3"; null when unknown.</summary>
     public virtual string? VersionLabel => null;
 
+    /// <summary>
+    /// True for a module that is not part of XAMPP and that the Versions tool can install; its row then offers
+    /// Install while it is missing.
+    /// </summary>
+    public virtual bool CanBeInstalled => false;
+
     /// <summary>What else runs while the module does, for the line under its name; empty for nothing.</summary>
     public virtual string RunningExtras => "";
 

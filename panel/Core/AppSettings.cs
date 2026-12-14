@@ -95,6 +95,11 @@ public sealed class AppSettings
     /// <summary>Editor for config and log files, as a full path or a name on PATH; null uses Notepad.</summary>
     public string? Editor { get; set; }
 
+    /// <summary>
+    /// True opens the panel's terminals (Shell, and Terminal on a site) in PowerShell; false in the command prompt.
+    /// </summary>
+    public bool UsePowerShell { get; set; }
+
     /// <summary>Browser for Admin links; empty uses the system default.</summary>
     public string? Browser { get; set; }
 
@@ -107,16 +112,30 @@ public sealed class AppSettings
     /// <summary>Module names to start with the panel, e.g. "Apache", "MySQL".</summary>
     public List<string> AutoStart { get; set; } = [];
 
+    /// <summary>Module names left out of the module list, e.g. "Mercury", "Tomcat"; set under Config.</summary>
+    public List<string> HiddenModules { get; set; } = [];
+
+    /// <summary>Sections of the Versions tool the user folded, e.g. "mariadb", "nginx".</summary>
+    public List<string> FoldedVersions { get; set; } = [];
+
     /// <summary>True opens the main window minimized.</summary>
     public bool StartMinimized { get; set; }
+
+    /// <summary>
+    /// What quitting does while modules run: <see cref="QuitChoice.Ask"/>, <see cref="QuitChoice.Stop"/> or
+    /// <see cref="QuitChoice.Leave"/>. Set by "Remember my choice" in the question, and under Config.
+    /// </summary>
+    public string OnQuit { get; set; } = QuitChoice.Ask;
 
     /// <summary>
     /// The color theme: <see cref="AppTheme.System"/>, <see cref="AppTheme.Light"/> or <see cref="AppTheme.Dark"/>.
     /// </summary>
     public string Theme { get; set; } = AppTheme.System;
 
-    /// <summary>The main window's layout: <see cref="AppLayout.Classic"/> or <see cref="AppLayout.Modern"/>.</summary>
-    public string Layout { get; set; } = AppLayout.Classic;
+    /// <summary>
+    /// The main window's layout: <see cref="AppLayout.Modern"/>, the default, or <see cref="AppLayout.Classic"/>.
+    /// </summary>
+    public string Layout { get; set; } = AppLayout.Modern;
 
     /// <summary>
     /// The display language: a code such as "en" or "nb" (a file in Lang), or <see cref="Loc.FollowWindows"/> to
@@ -190,6 +209,12 @@ public sealed class AppSettings
     /// <summary>The log file written when <see cref="LogToFile"/> is on.</summary>
     public static string LogFilePath => System.IO.Path.Combine(Folder, "xampp-control.log");
 
+    /// <summary>True when the module is in <see cref="HiddenModules"/>.</summary>
+    /// <param name="module">The module's display name; compared ignoring case.</param>
+    /// <returns>True when the module list leaves it out.</returns>
+    public bool IsHidden(string module) =>
+        HiddenModules.Any(hidden => string.Equals(hidden, module, StringComparison.OrdinalIgnoreCase));
+
     /// <summary>True when the module is in <see cref="AutoStart"/>.</summary>
     /// <param name="module">The module's display name, matched case-insensitively.</param>
     /// <returns>True when listed.</returns>
@@ -211,9 +236,12 @@ public sealed class AppSettings
         settings.Services ??= new ServiceSettings();
         settings.UserFiles ??= [];
         settings.AutoStart ??= [];
+        settings.HiddenModules ??= [];
+        settings.FoldedVersions ??= [];
         settings.Sites ??= [];
         settings.Theme = AppTheme.Normalize(settings.Theme);
         settings.Layout = AppLayout.Normalize(settings.Layout);
+        settings.OnQuit = QuitChoice.Normalize(settings.OnQuit);
         settings.Language ??= Loc.FollowWindows;
         settings.LogFontSize = Math.Clamp(settings.LogFontSize, 10, 18);
         settings.MaxLogLines = Math.Clamp(settings.MaxLogLines, 100, 100_000);
@@ -287,13 +315,17 @@ public sealed class AppSettings
     {
         XamppRoot = other.XamppRoot;
         Editor = other.Editor;
+        UsePowerShell = other.UsePowerShell;
         Browser = other.Browser;
         MySqlRootPassword = other.MySqlRootPassword;
         AutoStart = [.. other.AutoStart];
+        HiddenModules = [.. other.HiddenModules];
+        FoldedVersions = [.. other.FoldedVersions];
         Theme = other.Theme;
         Layout = other.Layout;
         Language = other.Language;
         StartMinimized = other.StartMinimized;
+        OnQuit = other.OnQuit;
         MinimizeToTray = other.MinimizeToTray;
         DuotoneIcons = other.DuotoneIcons;
         CheckForAppUpdates = other.CheckForAppUpdates;

@@ -128,15 +128,30 @@ public partial class MainWindow : Window
                 Tray?.ShowWindow();
             }
 
-            string names = string.Join(Loc.T("Common.AndSeparator"), running.Select(module => module.Name));
-            ConfirmChoice choice = await ConfirmWindow.AskAsync(this,
-                Loc.Plural("Main.StillRunning", running.Count, names),
-                Loc.Plural("Main.StopBeforeQuitting", running.Count),
-                Loc.T("Main.StopAndQuit"),
-                Loc.T("Main.LeaveRunning"));
+            // A remembered answer (the question's tick box, or Config) is given without asking.
+            ConfirmChoice choice = viewModel.Settings.OnQuit switch
+            {
+                QuitChoice.Stop => ConfirmChoice.Primary,
+                QuitChoice.Leave => ConfirmChoice.Secondary,
+                _ => ConfirmChoice.Cancel,
+            };
             if (choice == ConfirmChoice.Cancel)
             {
-                return;
+                string names = string.Join(Loc.T("Common.AndSeparator"), running.Select(module => module.Name));
+                (choice, bool isRemembered) = await ConfirmWindow.AskAndRememberAsync(this,
+                    Loc.Plural("Main.StillRunning", running.Count, names),
+                    Loc.Plural("Main.StopBeforeQuitting", running.Count),
+                    Loc.T("Main.StopAndQuit"),
+                    Loc.T("Main.LeaveRunning"));
+                if (choice == ConfirmChoice.Cancel)
+                {
+                    return;
+                }
+                if (isRemembered)
+                {
+                    viewModel.Settings.OnQuit = choice == ConfirmChoice.Primary ? QuitChoice.Stop : QuitChoice.Leave;
+                    viewModel.Settings.Save();
+                }
             }
 
             if (choice == ConfirmChoice.Primary)
@@ -246,6 +261,8 @@ public partial class MainWindow : Window
             _subscribedViewModel.Log.CollectionChanged += OnLogChanged;
             _subscribedViewModel.PropertyChanged += OnViewModelChanged;
             _subscribedViewModel.ResolvePortConflict = AskPortConflictAsync;
+            _subscribedViewModel.ConfirmWebServerSwap = AskWebServerSwapAsync;
+            _subscribedViewModel.InstallModuleRequested = OpenVersionsAtAsync;
         }
         ApplyLayout();
     }
@@ -320,6 +337,20 @@ public partial class MainWindow : Window
             ConfirmChoice.Secondary => PortConflictChoice.MovePorts,
             _ => PortConflictChoice.Cancel,
         };
+    }
+
+    /// <summary>Asks whether to stop the running web server so the other one can start.</summary>
+    /// <param name="running">The web server that holds the ports now.</param>
+    /// <param name="starting">The one the user wants to start.</param>
+    /// <returns>True to stop the first and start the second.</returns>
+    private async Task<bool> AskWebServerSwapAsync(string running, string starting)
+    {
+        ConfirmChoice choice = await ConfirmWindow.AskAsync(
+            this,
+            Loc.T("Main.WebServerSwapTitle", running),
+            Loc.T("Main.WebServerSwapMessage", running, starting),
+            Loc.T("Main.WebServerSwapAction", running, starting));
+        return choice == ConfirmChoice.Primary;
     }
 
     /// <summary>Keeps the newest log line in view when lines are added.</summary>
@@ -445,6 +476,15 @@ public partial class MainWindow : Window
             _isUpdateWindowOpen = false;
         }
         viewModel.RefreshComponentUpdates();
+    }
+
+    /// <summary>Opens Versions scrolled to the card of a module that is not installed yet.</summary>
+    /// <param name="module">The module's name, such as "nginx" or "Mailpit".</param>
+    /// <returns>A task that completes as <see cref="OpenVersionsAsync"/> does.</returns>
+    private async Task OpenVersionsAtAsync(string module)
+    {
+        UpdatesView.PendingSection = module.ToLowerInvariant();
+        await OpenVersionsAsync();
     }
 
     /// <summary>Opens the Versions window and brings the update notices in step when it closes.</summary>

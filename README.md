@@ -55,19 +55,20 @@ installer, no runtime, nothing moved in your XAMPP folder that you didn't ask fo
 
 <table>
 <tr>
-<td width="50%" align="center"><img src="docs/assets/screenshots/main-light.png" alt="The Classic layout: the module table with Apache, MySQL and Mailpit running" width="100%"><br><sub><b>Classic</b>: the layout you already know</sub></td>
-<td width="50%" align="center"><img src="docs/assets/screenshots/modern-light.png" alt="The Modern layout: a sidebar, and the modules as rows with a switch" width="100%"><br><sub><b>Modern</b>: everything in one window</sub></td>
+<td width="50%" align="center"><img src="docs/assets/screenshots/main-light.png" alt="The Modern layout: a sidebar, and the modules as rows with a switch" width="100%"><br><sub><b>Modern</b>: everything in one window, the default</sub></td>
+<td width="50%" align="center"><img src="docs/assets/screenshots/classic-light.png" alt="The Classic layout: the module table with Apache, MySQL and Mailpit running" width="100%"><br><sub><b>Classic</b>: the layout you already know</sub></td>
 </tr>
 </table>
 
-## New in 1.0
+## New in 1.2
 
-- **Modern layout.** A sidebar with every tool as a page, and a switch on every module. Classic stays the default.
-- **Doctor.** One check of ports, configs, data, hosts, certificate and sites, with the fix beside each finding.
-- **MySQL repair.** "MySQL shutdown unexpectedly" fixed in two guarded steps that keep your databases.
-- **CMS sites.** WordPress installed from a name; Joomla and Drupal prepared for their installer; delete with a backup.
-- **Extras.** Composer, WP-CLI and Node.js, on the path of every terminal the panel opens.
-- **Security suggestions.** A password for MySQL's root and MySQL kept to this PC, each one click.
+- **nginx beside Apache.** A second web server, installed from its row. It serves the same sites, and the panel swaps the two with one question.
+- **More Extras.** Imagick, APCu and Redis as one-click PHP extensions, switched on in php.ini, and Cloudflare Tunnel for a temporary public address. Each row says whether you have the newest version.
+- **PowerShell terminals.** Shell and a site's Terminal button can open PowerShell instead of the command prompt.
+- **Hide modules you never use.** Mercury, Tomcat, FileZilla and nginx can be left out of the module list.
+- **Clearer switches in the Modern layout.** The switch leads each row, with "Start" or "Running" beside it.
+
+1.1 brought PHP versions per site, old PHP for old sites, the panel's own title bars and German. 1.0 brought the Modern layout, Doctor, MySQL repair, CMS sites, Extras and the security suggestions.
 
 The full list is in the [changelog](CHANGELOG.md).
 
@@ -77,8 +78,8 @@ Every picture here is the app itself, taken by `tools\screenshots.ps1` on a pret
 
 <table>
 <tr>
-<td width="38%" valign="top"><h3>Two layouts, one panel</h3>Classic is the module table you know, with the tools as windows. Modern puts the same tools in a sidebar as pages of one window, with a switch on every module. Change between them under Config › Layout.</td>
-<td><img src="docs/assets/screenshots/modern-light.png" alt="The Modern layout" width="100%"></td>
+<td width="38%" valign="top"><h3>Two layouts, one panel</h3>Modern, the default, has the tools in a sidebar as pages of one window, with a switch on every module. Classic is the module table you know, with the tools as windows. One button in the title bar switches.</td>
+<td><img src="docs/assets/screenshots/classic-light.png" alt="The Classic layout" width="100%"></td>
 </tr>
 <tr>
 <td width="38%" valign="top"><h3>Doctor finds it, and fixes it</h3>One check of everything that usually goes wrong: ports, Apache's config, MySQL's data, the hosts file, the certificate and your sites. Each finding has its fix beside it, including the repair for "MySQL shutdown unexpectedly".</td>
@@ -89,7 +90,7 @@ Every picture here is the app itself, taken by `tools\screenshots.ps1` on a pret
 <td><img src="docs/assets/screenshots/wordpress-light.png" alt="The New site window" width="100%"></td>
 </tr>
 <tr>
-<td width="38%" valign="top"><h3>Several PHP versions, side by side</h3>Install another PHP from the official builds (checksum verified), switch between installed versions in seconds, and update the active one with one button. The version you leave stays installed until you remove it.</td>
+<td width="38%" valign="top"><h3>Several PHP versions, side by side</h3>Install another PHP from the official builds (checksum verified), switch between installed versions in seconds, and update the active one with one button. Each site can run on its own version, and old sites can have PHP 5.6 or 7.</td>
 <td><img src="docs/assets/screenshots/versions-light.png" alt="Several PHP versions, side by side" width="100%"></td>
 </tr>
 <tr>
@@ -132,6 +133,10 @@ Every picture here is the app itself, taken by `tools\screenshots.ps1` on a pret
 <td width="38%" valign="top"><h3>Composer, WP-CLI and Node.js</h3>Extras installs them into the XAMPP folder with one click. Every terminal the panel opens has them on its path, beside PHP and MySQL; Windows itself is not changed.</td>
 <td><img src="docs/assets/screenshots/extras-light.png" alt="The Extras window" width="100%"></td>
 </tr>
+<tr>
+<td width="38%" valign="top"><h3>nginx beside Apache</h3>Versions installs nginx as a second web server. It serves the same sites on the same ports, and the panel swaps the two with one question.</td>
+<td><img src="docs/assets/screenshots/versions-nginx-light.png" alt="The Versions window at nginx" width="100%"></td>
+</tr>
 </table>
 
 ## Why switch
@@ -162,15 +167,15 @@ Every picture here is the app itself, taken by `tools\screenshots.ps1` on a pret
 3. Run it. It finds XAMPP in its own folder, the folder above it, or `C:\xampp`. If none of those has
    an install it says which folders it checked and lets you pick the right one or download XAMPP.
 
-To find it from Windows search afterwards, tick **Config › Show in the Start menu**. To try the
-sidebar layout, choose **Config › Layout › Modern**.
+To find it from Windows search afterwards, tick **Config › Show in the Start menu**. The panel opens in
+the Modern layout; the layout button in the title bar switches to Classic, the module table you know.
 
 **Requirements:** Windows 10 or 11 (x64) and XAMPP for Windows, any recent version. The original
 control panel keeps working; the two can be used side by side.
 
 > [!TIP]
 > Windows SmartScreen may warn about an unrecognized app the first time. Choose
-> **More info › Run anyway**. Releases are signed with a Certum code-signing certificate;
+> **More info › Run anyway**. Official releases are code-signed;
 > [docs/code-signing.md](docs/code-signing.md) shows how to check the signature.
 
 ## Features
@@ -179,9 +184,12 @@ control panel keeps working; the two can be used side by side.
 <summary><b>The panel</b></summary>
 <br>
 
-- **Two layouts.** Classic is the familiar module table (Service, PIDs, Ports, Start/Stop, Admin,
-  Config, Logs) with the tools as windows. Modern (Config › Layout) has a sidebar, the tools as pages
-  of one window, and a switch on every module. Both have every feature.
+- **Two layouts.** Modern, the default, has a sidebar, the tools as pages of one window, and a switch
+  on every module. Classic is the familiar module table (Service, PIDs, Ports, Start/Stop, Admin,
+  Config, Logs) with the tools as windows. Both have every feature, and the layout button in the
+  title bar switches between them with one click.
+- **Its own title bars.** Every window has a title bar in the theme's colors in place of Windows' own.
+  The main window's holds the name, the version and the About, layout and theme buttons.
 - **Your language.** English, German, Norwegian Bokmål and Turkish are built in; Config › Language switches at once. Adding a
   language is one JSON file, see [docs/translating.md](docs/translating.md).
 - **Light and dark themes.** Follows Windows by default; the sun/moon button switches.
@@ -245,6 +253,13 @@ control panel keeps working; the two can be used side by side.
   writes the virtual hosts to a marked block in `httpd-vhosts.conf`, tests the config, adds the
   names to the hosts file, issues a certificate from a local authority Windows trusts, and restarts
   Apache. `localhost` keeps serving `htdocs`. Each site has Editor and Terminal buttons.
+- **PHP version per site.** The PHP column in Sites keeps a site on Default (the PHP XAMPP runs) or
+  gives it any other installed version. Apache starts a helper for each version in use and stops it
+  again; the site's Terminal button puts that PHP first on the path. A site on its own version can be
+  slower than on Default, and uses that version's own `php.ini`.
+- **nginx beside Apache.** Versions installs nginx as a second web server. It serves the same sites, with
+  HTTPS and each site's PHP version, and the panel swaps the two with one question, since they share their
+  ports. PHP runs through helper processes there, and nginx does not read `.htaccess` files.
 - **CMS sites in one go.** CMS › New site takes a name and does the rest. For WordPress that is
   everything: it downloads the version you pick (latest, release candidate, beta, nightly or an older
   branch) in your language, creates the database and a user for that site only, writes
@@ -274,6 +289,9 @@ control panel keeps working; the two can be used side by side.
 - **PHP and MariaDB.** Install a new version straight from windows.php.net or
   downloads.mariadb.org (SHA-256 verified) or from a zip, switch between installed versions in
   seconds, switch back after any install or switch, remove what you no longer need.
+- **Old PHP for old sites.** Versions also offers the last builds of PHP 5.6 and 7.0 to 8.0. They
+  install beside the others for single sites (Sites › PHP) and never become the default. They get no
+  security fixes anymore, so they are for local work on old sites only.
 - **Updates are announced.** At startup and once a day the panel looks for newer builds of the PHP,
   MariaDB, Mailpit and Xdebug you have installed. A count on Versions and an arrow on the
   module's row say so; "Update to 8.5.13" on the active row installs it, and the panel then asks
@@ -292,8 +310,10 @@ The active build always lives where XAMPP expects it (`C:\xampp\php` and `C:\xam
 Apache's config and `my.ini` keep working. Other builds are kept in `C:\xampp\versions\php\<version>`
 and `C:\xampp\versions\mariadb\<version>`, and switching swaps the folders.
 
-**PHP.** Only PHP 8 Thread Safe x64 builds are supported, because XAMPP runs PHP as an Apache
-module. A new version carries over your `php.ini`, PEAR and XAMPP's extras. Extensions the new build
+**PHP.** Only PHP 8 Thread Safe x64 builds can be the default, because XAMPP runs PHP as an Apache
+module. A site with a PHP version of its own (Sites › PHP) is answered by that version's
+`php-cgi.exe` instead, which the panel runs on a local port while Apache runs; that is how PHP 5.6 and
+7 can serve single sites. A new version carries over your `php.ini`, PEAR and XAMPP's extras. Extensions the new build
 doesn't include are commented out in `php.ini` and listed in the log. On every install or switch,
 the DLLs PHP shares with Apache (OpenSSL, libssh2, nghttp2, …) are synced, using the newer copy of
 each, so `php_curl` and `mod_ssl` both load.
@@ -395,9 +415,10 @@ dotnet publish panel -p:PublishProfile=win-x64
 # panel\bin\publish\win-x64\XamppControl.exe
 ```
 
-Releases are built, signed with a Certum code-signing certificate and uploaded as a draft on the
-maintainer's PC with `tools/release.ps1`; GitHub Actions checks that each push formats, builds and
-passes the tests. See [docs/code-signing.md](docs/code-signing.md) and [docs/testing.md](docs/testing.md).
+Official releases are built and signed by the maintainer only; a build of your own is unsigned, and that
+is expected. GitHub Actions checks that each push formats, builds and passes the tests. See
+[docs/code-signing.md](docs/code-signing.md) for checking a release's signature and
+[docs/testing.md](docs/testing.md).
 
 ## Repository layout
 

@@ -189,17 +189,24 @@
                 </Grid>
             </Border>
 
-            <ScrollViewer Grid.Row="2" VerticalScrollBarVisibility="Auto">
-                <ItemsControl ItemsSource="{Binding Modules}">
+            <!-- The scroll bar gets a strip of its own in the margin beside the cards, not on top of them -->
+            <ScrollViewer Grid.Row="2" VerticalScrollBarVisibility="Auto" Margin="0,0,-14,0">
+                <ItemsControl ItemsSource="{Binding Modules}" Margin="0,0,14,0">
                     <ItemsControl.ItemTemplate>
                         <DataTemplate x:DataType="vm:ModuleViewModel">
                             <Border Classes="card" CornerRadius="12" Padding="16,11" Margin="0,0,0,8"
                                     Opacity="{Binding RowOpacity}">
-                                <Grid ColumnDefinitions="Auto,12,210,*,Auto,16,Auto">
-                                    <Ellipse Grid.Column="0" Classes="dot" Width="10" Height="10"
-                                             Classes.running="{Binding IsRunning}" Classes.busy="{Binding IsBusy}" />
+                                <Grid ColumnDefinitions="Auto,10,84,8,210,*,Auto">
+                                    <!-- The switch starts and stops the module, and the word beside it says so:
+                                         "Start" while it is stopped, "Running" while it runs -->
+                                    <Button Grid.Column="0" Classes="switch" VerticalAlignment="Center"
+                                            Classes.on="{Binding IsRunning}" Classes.busy="{Binding IsBusy}"
+                                            Command="{Binding ActionCommand}" ToolTip.Tip="{Binding ActionLabel}" />
+                                    <TextBlock Grid.Column="2" Classes="switchlabel" Classes.on="{Binding IsRunning}"
+                                               Text="{Binding SwitchLabel}" VerticalAlignment="Center"
+                                               TextTrimming="CharacterEllipsis" />
 
-                                    <StackPanel Grid.Column="2" VerticalAlignment="Center" Spacing="1">
+                                    <StackPanel Grid.Column="4" VerticalAlignment="Center" Spacing="1">
                                         <TextBlock Text="{Binding Name}" FontSize="14.5" FontWeight="SemiBold" />
                                         <StackPanel Orientation="Horizontal" Spacing="6">
                                             <TextBlock Text="{Binding Subtitle}" FontSize="11.5"
@@ -213,7 +220,7 @@
 
                                     <!-- Ports and process ids as chips, and the tick that runs the module as a
                                          Windows service -->
-                                    <StackPanel Grid.Column="3" Orientation="Horizontal" Spacing="6" VerticalAlignment="Center">
+                                    <StackPanel Grid.Column="5" Orientation="Horizontal" Spacing="6" VerticalAlignment="Center">
                                         <Border Classes="tag" Padding="8,3"
                                                 IsVisible="{Binding Ports, Converter={x:Static StringConverters.IsNotNullOrEmpty}}">
                                             <StackPanel Orientation="Horizontal" Spacing="5">
@@ -235,7 +242,7 @@
                                                   ToolTip.Tip="{Binding ServiceTip}" ToolTip.ShowOnDisabled="True" />
                                     </StackPanel>
 
-                                    <StackPanel Grid.Column="4" Orientation="Horizontal" Spacing="6" VerticalAlignment="Center">
+                                    <StackPanel Grid.Column="6" Orientation="Horizontal" Spacing="6" VerticalAlignment="Center">
                                         <Button Classes="tool" Content="{DynamicResource Main.Admin}" Command="{Binding AdminCommand}" />
                                         <Button Classes="tool" Content="{DynamicResource Main.Config}" IsEnabled="{Binding HasConfig}">
                                             <Button.Flyout>
@@ -248,11 +255,6 @@
                                             </Button.Flyout>
                                         </Button>
                                     </StackPanel>
-
-                                    <!-- The switch starts and stops the module; its tooltip says which -->
-                                    <Button Grid.Column="6" Classes="switch" VerticalAlignment="Center"
-                                            Classes.on="{Binding IsRunning}" Classes.busy="{Binding IsBusy}"
-                                            Command="{Binding ActionCommand}" ToolTip.Tip="{Binding ActionLabel}" />
                                 </Grid>
                             </Border>
                         </DataTemplate>

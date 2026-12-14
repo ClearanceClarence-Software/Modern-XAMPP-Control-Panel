@@ -12,7 +12,7 @@ nothing on your computer.
 It builds Release, then starts `XamppControl.exe --scene <name> --shot <file.png> --theme <light|dark>` once per
 scene and theme. Each run poses the window, captures it off the screen with its title bar, and exits.
 
-Without arguments it takes the **showcase set**: the fifteen scenes the README's tour is built from, one per
+Without arguments it takes the **showcase set**: the sixteen scenes the README's tour is built from, one per
 feature worth showing (`main`, `modern`, `doctor`, `wordpress`, `versions`, `versions-mariadb`, `new-versions`,
 `port-conflict`, `config-error`, `sites`, `php`, `databases`, `logs`, `netstat`, `extras`), in the light theme.
 They go to
@@ -20,7 +20,7 @@ They go to
 in them.
 
 ```powershell
-.\tools\screenshots.ps1 -Set all          # all 55 scenes, into artifacts\screenshots (not committed)
+.\tools\screenshots.ps1 -Set all          # all 54 scenes, into artifacts\screenshots (not committed)
 .\tools\screenshots.ps1 main,netstat      # just those scenes
 .\tools\screenshots.ps1 -Themes dark      # the dark theme (light,dark for both)
 .\tools\screenshots.ps1 -Lang nb          # another language from panel\Lang\
@@ -48,7 +48,8 @@ GitHub's social preview is uploaded by hand under the repository's Settings.
 
 | Scene | Shows |
 |---|---|
-| `main` | Apache, MySQL and Mailpit running. |
+| `main` | Apache, MySQL and Mailpit running, in the Modern layout like every scene. |
+| `classic` | The same in the Classic layout: the module table, the tool buttons and the log. |
 | `stopped` | Everything stopped. |
 | `starting` | Apache in the middle of starting. |
 | `services` | Apache and MySQL installed as Windows services. |
@@ -56,15 +57,12 @@ GitHub's social preview is uploaded by hand under the repository's Settings.
 | `update` | The "new version" link in the header. |
 | `config-error` | A syntax error in Apache's config, named in the log instead of a failed start. |
 | `menu` | The Config menu of Apache's row, open. |
-| `quit` | The "still running" question when closing, on the main window. |
+| `quit` | The "still running" question when closing, with its "Remember my choice" box, on the main window. |
 | `no-xampp` | The "No XAMPP installation found" banner. |
 | `xampp-missing` | The "XAMPP wasn't found" window on the main window. |
 | `port-conflict` | The dialog when Windows (IIS) holds ports 80 and 443, on the main window. |
-| `modern` | The Modern layout: the sidebar, the modules as rows with a switch, the panel log. |
-| `modern-sites` | The Modern layout with Sites open as a page. |
-| `modern-logs` | The Modern layout with Logs open as a page. |
 | `doctor` | The Doctor's report, with a damaged MySQL and an untrusted certificate to fix. |
-| `extras` | The Extras window: Composer installed, WP-CLI and Node.js to install. |
+| `extras` | The Extras window: tools and PHP extensions, with one to update, some current and some to install. |
 
 **Netstat**
 
@@ -82,6 +80,7 @@ GitHub's social preview is uploaded by hand under the repository's Settings.
 | `versions` | PHP: the active version and four more installed side by side. |
 | `versions-mariadb` | MariaDB: the active version and three more installed. |
 | `versions-tools` | FileZilla Server and Mailpit. |
+| `versions-nginx` | nginx, the second web server, ready to install. |
 | `versions-installing` | A PHP download in progress. |
 | `versions-switched` | Right after switching PHP, with the button that switches back. |
 

@@ -2,7 +2,6 @@ using System.Collections.Specialized;
 using Avalonia;
 using Avalonia.Controls;
 using Avalonia.Interactivity;
-using Avalonia.Layout;
 using Avalonia.Threading;
 using XamppControl.Core;
 using XamppControl.ViewModels;
@@ -23,8 +22,6 @@ public partial class ModernShell : UserControl
     // change, so asking them on a timer is simpler than following every row.
     private static readonly TimeSpan _summaryInterval = TimeSpan.FromSeconds(1);
 
-    private const double VersionsPageWidth = 760;
-
     private readonly DispatcherTimer _summaryTimer;
     private MainViewModel? _subscribed;
     private ToolView? _page;
@@ -43,6 +40,9 @@ public partial class ModernShell : UserControl
 
     /// <summary>True while the open page is in the middle of something; the main window then stays open.</summary>
     public bool IsPageBusy => _page is { IsBusy: true };
+
+    /// <summary>The open page; null on the modules. For the screenshot scenes, which pose a page's content.</summary>
+    internal ToolView? Page => _page;
 
     private MainViewModel? ViewModel => DataContext as MainViewModel;
 
@@ -127,22 +127,10 @@ public partial class ModernShell : UserControl
         "databases" => new DatabasesView { DataContext = new DatabasesViewModel(viewModel) },
         "logs" => new LogViewerView { DataContext = new LogViewerViewModel(viewModel) },
         "ports" => new NetstatView { DataContext = new NetstatViewModel(viewModel) },
-        "extras" => new ExtrasView
-        {
-            DataContext = new ExtrasViewModel(viewModel),
-            MaxWidth = VersionsPageWidth,
-            HorizontalAlignment = HorizontalAlignment.Left,
-        },
+        "extras" => new ExtrasView { DataContext = new ExtrasViewModel(viewModel) },
         "doctor" => new DoctorView { DataContext = new DoctorViewModel(viewModel) },
         "php" => new PhpSettingsView { DataContext = new PhpSettingsViewModel(viewModel) },
-
-        // Versions is a narrow column of cards; stretched over the whole page they would be mostly empty.
-        "versions" => new UpdatesView
-        {
-            DataContext = new UpdatesViewModel(viewModel),
-            MaxWidth = VersionsPageWidth,
-            HorizontalAlignment = HorizontalAlignment.Left,
-        },
+        "versions" => new UpdatesView { DataContext = new UpdatesViewModel(viewModel) },
         _ => null,
     };
 

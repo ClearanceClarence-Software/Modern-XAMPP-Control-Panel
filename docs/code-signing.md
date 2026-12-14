@@ -1,46 +1,41 @@
-# Releasing and code signing
+# Checking the code signature
 
-Releases are built, signed and uploaded on the maintainer's PC, not by GitHub Actions. GitHub Actions only checks
-that every push builds (`.github/workflows/ci.yml`). This keeps the signing key off GitHub: the certificate is a
-Certum Open Source Code Signing certificate whose key lives in Certum's cloud, reached through SimplySign Desktop.
+Every official release of Modern XAMPP Control Panel is code-signed, so you can check that the file you have is
+the one that was released and that nobody changed it on the way.
 
-## Making a release
-
-1. Set `<Version>` in `panel\XamppControl.csproj` and add the version's section to `CHANGELOG.md` (and, for a release that deserves more than the list, a post in `docs\releases\v<version>.md`, which then becomes the release notes):
-
-   ```markdown
-   ## [0.2.2] - 2026-11-02
-   ```
-
-2. Commit and push.
-3. Start **SimplySign Desktop** and log in, so the certificate shows up in your certificate store.
-4. From the repository folder, in PowerShell 7:
-
-   ```powershell
-   $env:GITHUB_TOKEN = gh auth token
-   .\tools\release.ps1 -Sign -Upload
-   ```
-
-   The script checks formatting, publishes the single-file exe, signs it with SHA-256 and a Certum timestamp,
-   verifies the signature, zips it into `artifacts\` with a `.sha256` file, and creates a **draft** release for the
-   tag with the changelog section as its notes. Running it again replaces the files in the same draft.
-5. Open the draft on GitHub, check it, and click **Publish release**. Publishing creates the tag.
-
-Without `-Sign` the build is unsigned and its notes say so; without `-Upload` the zip stays in `artifacts\` for a
-manual upload. `-CertificateThumbprint` picks a certificate when the store has more than one.
+Official releases come from one place only: the
+[releases page](https://github.com/ClearanceClarence-Software/Modern-XAMPP-Control-Panel/releases) of this
+project, and the update inside the panel, which downloads from the same page. Only the project's maintainer
+signs them. A copy from anywhere else, or one signed by anyone else, is not an official release; do not run it.
 
 ## Checking a signature
+
+Right-click `XamppControl.exe`, choose **Properties**, and open the **Digital Signatures** tab. Or in PowerShell:
 
 ```powershell
 Get-AuthenticodeSignature .\XamppControl.exe | Format-List Status, SignerCertificate
 ```
 
-The publisher shows as "Open Source Developer" followed by the maintainer's name: Certum's fixed naming for its
-open source certificate. Windows SmartScreen still builds reputation for a new signature as people download and
-run it, so the first releases may show a warning that names the publisher instead of "Unknown publisher".
+`Status` must say `Valid`. The publisher starts with "Open Source Developer", which is the fixed naming of
+Certum's open source code-signing certificate.
 
-## Requirements on the release PC
+## Checking the download
 
-- PowerShell 7, the .NET 11 SDK and the GitHub CLI (`winget install GitHub.cli`)
-- `signtool.exe` from the Windows SDK (the "Signing Tools for Desktop Apps" feature is enough)
-- SimplySign Desktop with the Certum certificate
+Each release also has a `.sha256` file next to the zip. To compare:
+
+```powershell
+Get-FileHash .\ModernXamppControlPanel-<version>-win-x64.zip -Algorithm SHA256
+```
+
+The result must match the content of the `.sha256` file.
+
+## SmartScreen
+
+Windows SmartScreen builds reputation for a new signature as people download and run it, so a new release may
+show a warning that names the publisher instead of "Unknown publisher". Choose **More info › Run anyway** after
+checking the signature as above.
+
+## Builds of your own
+
+The source is open, and you are welcome to build it (see "Building from source" in the README). Such a build is
+unsigned. That is expected: the signature belongs to the official releases, and the signing key is not shared.

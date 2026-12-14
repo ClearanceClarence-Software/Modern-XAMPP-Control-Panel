@@ -21,6 +21,9 @@ public sealed class MailpitDriver(string root, AppSettings settings) : ModuleDri
     public override string Folder => FolderName;
     protected override string[] ProcessNames => ["mailpit"];
     public override bool IsInstalled => File.Exists(ExePath);
+
+    /// <inheritdoc />
+    public override bool CanBeInstalled => true;
     public override string? VersionLabel => Updates.MailpitUpdater.InstalledVersion(Root) switch
     {
         null => null,

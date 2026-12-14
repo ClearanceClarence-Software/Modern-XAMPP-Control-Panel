@@ -1,9 +1,10 @@
 # Renders the screenshots with the app itself: every scene is the real window, posed on the pretend PC
-# (Core/MockMachine.cs), captured off the screen with its title bar.
+# (Core/MockMachine.cs), captured off the screen with its title bar. The scenes show the Modern layout, with
+# the tools as pages of the main window; "classic" is the one picture of the Classic layout.
 #
-#   .\tools\screenshots.ps1                    the 15 showcase scenes the README shows (light theme),
+#   .\tools\screenshots.ps1                    the 16 showcase scenes the README shows (light theme),
 #                                              into docs\assets\screenshots
-#   .\tools\screenshots.ps1 -Set all           all 55 scenes, into artifacts\screenshots (not committed)
+#   .\tools\screenshots.ps1 -Set all           all 54 scenes, into artifacts\screenshots (not committed)
 #   .\tools\screenshots.ps1 main,netstat       just those scenes
 #   .\tools\screenshots.ps1 versions*          every scene whose name matches (wildcards)
 #   .\tools\screenshots.ps1 -Themes dark       the dark theme (or light,dark for both)
@@ -42,9 +43,9 @@ if (-not $exe) { throw "XamppControl.exe not found under panel\bin\$Configuratio
 
 # Every scene, in the order of panel/Views/MainWindow.Showcase.cs. Wildcards pick from it: versions*, *-conflict.
 $known = @(
-    "main", "stopped", "starting", "services", "new-versions", "update", "config-error", "menu", "quit", "no-xampp",
-    "xampp-missing", "port-conflict", "modern", "modern-sites", "modern-logs", "doctor", "extras", "netstat", "netstat-xampp", "netstat-filter", "netstat-conflict",
-    "versions", "versions-mariadb", "versions-tools", "versions-installing", "versions-switched",
+    "main", "classic", "stopped", "starting", "services", "new-versions", "update", "config-error", "menu", "quit", "no-xampp",
+    "xampp-missing", "port-conflict", "doctor", "extras", "netstat", "netstat-xampp", "netstat-filter", "netstat-conflict",
+    "versions", "versions-mariadb", "versions-tools", "versions-nginx", "versions-installing", "versions-switched",
     "sites", "sites-untrusted", "sites-empty", "cms", "cms-empty", "wordpress", "wordpress-versions", "wordpress-installing",
     "wordpress-done", "joomla", "joomla-done", "php", "php-no-xdebug", "php-xdebug-update",
     "databases", "databases-drop", "databases-stopped", "logs", "logs-filter", "logs-php",
@@ -53,8 +54,8 @@ $known = @(
 
 # The scenes the README's tour is built from: one per feature worth showing, in the README's order.
 $showcase = @(
-    "main", "modern", "doctor", "wordpress", "versions", "versions-mariadb", "new-versions", "port-conflict",
-    "config-error", "sites", "php", "databases", "logs", "netstat", "extras")
+    "main", "classic", "doctor", "wordpress", "versions", "versions-mariadb", "new-versions", "port-conflict",
+    "config-error", "sites", "php", "databases", "logs", "netstat", "extras", "versions-nginx")
 if (-not $Scenes) { $Scenes = if ($Set -eq "all") { $known } else { $showcase } }
 $Scenes = @($Scenes | ForEach-Object {
         $pattern = $_

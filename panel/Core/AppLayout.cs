@@ -10,8 +10,8 @@ public static class AppLayout
     public const string Modern = "Modern";
 
     /// <summary>A stored layout name made safe to use.</summary>
-    /// <param name="layout">The value from settings.json; null, empty or unknown values mean Classic.</param>
+    /// <param name="layout">The value from settings.json; null, empty or unknown values mean Modern, the default.</param>
     /// <returns><see cref="Classic"/> or <see cref="Modern"/>.</returns>
     public static string Normalize(string? layout) =>
-        string.Equals(layout, Modern, StringComparison.OrdinalIgnoreCase) ? Modern : Classic;
+        string.Equals(layout, Classic, StringComparison.OrdinalIgnoreCase) ? Classic : Modern;
 }

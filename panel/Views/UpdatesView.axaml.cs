@@ -21,10 +21,24 @@ public partial class UpdatesView : ToolView
     /// <inheritdoc />
     public override bool IsBusy => ViewModel is { IsBusy: true };
 
+    /// <summary>
+    /// The section the next opening scrolls to ("nginx", "mailpit"); set by the main window when a module row's
+    /// Install button opens Versions, and cleared when it has been used.
+    /// </summary>
+    internal static string? PendingSection { get; set; }
+
     /// <summary>Asks the feeds for newer versions.</summary>
     /// <returns>A task that completes when the versions are listed.</returns>
     public override async Task OnShownAsync()
     {
+        if (PendingSection is { } section)
+        {
+            // Opened from a row's Install button: bring that card into view once the layout is done.
+            PendingSection = null;
+            Avalonia.Threading.Dispatcher.UIThread.Post(
+                () => ScrollToSection(section), Avalonia.Threading.DispatcherPriority.Loaded);
+        }
+
         if (ViewModel is { } viewModel)
         {
             await viewModel.CheckAsync();
@@ -90,15 +104,97 @@ public partial class UpdatesView : ToolView
         {
             "mariadb" => MariaCard,
             "tools" => FileZillaCard,
+            "nginx" => NginxCard,
+            "mailpit" => MailpitCard,
             _ => null,
         };
-        if (card is not null && Sections is not null)
+        if (card is null || Sections is null)
         {
-            Sections.Offset = new Avalonia.Vector(0, card.Bounds.Top);
+            return;
+        }
+
+        // The section someone is sent to is shown open, whatever was folded; the choice itself is left alone.
+        ShowFold(section == "tools" ? "filezilla" : section, isFolded: false);
+
+        // Opening it moves the cards, so the scroll waits for the new layout.
+        Avalonia.Threading.Dispatcher.UIThread.Post(
+            () => Sections.Offset = new Avalonia.Vector(0, card.Bounds.Top),
+            Avalonia.Threading.DispatcherPriority.Loaded);
+    }
+
+    /// <inheritdoc />
+    protected override void OnDataContextChanged(EventArgs e)
+    {
+        base.OnDataContextChanged(e);
+        if (ViewModel is { } viewModel)
+        {
+            // The sections the user left folded stay folded the next time.
+            foreach (string section in _sections)
+            {
+                ShowFold(section, viewModel.IsFolded(section));
+            }
         }
     }
 
+    private static readonly string[] _sections = ["php", "mariadb", "filezilla", "nginx", "mailpit"];
+
+    private void Fold_Click(object? sender, RoutedEventArgs e)
+    {
+        if (sender is Button { Tag: string section } && BodyOf(section) is { } body)
+        {
+            bool isFolded = body.IsVisible;
+            ShowFold(section, isFolded);
+            ViewModel?.SetFolded(section, isFolded);
+        }
+    }
+
+    /// <summary>Folds or opens a section: its body goes or comes, and the arrow in its heading turns.</summary>
+    /// <param name="section">"php", "mariadb", "filezilla", "nginx" or "mailpit".</param>
+    /// <param name="isFolded">True leaves only the heading.</param>
+    private void ShowFold(string section, bool isFolded)
+    {
+        if (BodyOf(section) is not { } body)
+        {
+            return;
+        }
+
+        body.IsVisible = !isFolded;
+        Avalonia.Controls.Shapes.Path? chevron = section switch
+        {
+            "php" => PhpChevron,
+            "mariadb" => MariaChevron,
+            "filezilla" => FileZillaChevron,
+            "nginx" => NginxChevron,
+            "mailpit" => MailpitChevron,
+            _ => null,
+        };
+        if (chevron is not null)
+        {
+            chevron.RenderTransform = new Avalonia.Media.RotateTransform(isFolded ? -90 : 0);
+        }
+    }
+
+    private StackPanel? BodyOf(string section) => section switch
+    {
+        "php" => PhpBody,
+        "mariadb" => MariaBody,
+        "filezilla" => FileZillaBody,
+        "nginx" => NginxBody,
+        "mailpit" => MailpitBody,
+        _ => null,
+    };
+
     private void MailpitPage_Click(object? sender, RoutedEventArgs e) => ViewModel?.OpenMailpitPage();
+
+    private void NginxPage_Click(object? sender, RoutedEventArgs e) => ViewModel?.OpenNginxPage();
+
+    private async void NginxInstall_Click(object? sender, RoutedEventArgs e)
+    {
+        if (ViewModel is { } viewModel)
+        {
+            await viewModel.InstallNginxAsync();
+        }
+    }
 
     private async void MailpitInstall_Click(object? sender, RoutedEventArgs e)
     {

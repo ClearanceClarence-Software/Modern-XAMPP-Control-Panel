@@ -44,6 +44,11 @@ public sealed class UpdatesViewModel : ObservableObject
     private string _mailpitAction = Loc.T("Updates.Install");
     private MailpitRelease? _mailpitLatest;
     private bool _isMailpitInstalled;
+    private string _nginxInstalled = "";
+    private string _nginxAvailable = Loc.T("Updates.Checking");
+    private string _nginxAction = Loc.T("Updates.Install");
+    private NginxRelease? _nginxLatest;
+    private string? _nginxVersion;
 
     // The installed versions as numbers only; the *Installed properties are display text and may be translated.
     private string? _phpVersion;
@@ -68,6 +73,23 @@ public sealed class UpdatesViewModel : ObservableObject
 
     /// <summary>Every recognizable MariaDB build, the active one first, then parked builds newest first.</summary>
     public ObservableCollection<InstalledVersion> MariaVersions { get; } = [];
+
+    private string _phpSummary = "";
+    private string _mariaSummary = "";
+
+    /// <summary>PHP in one line, for the section's heading.</summary>
+    public string PhpSummary
+    {
+        get => _phpSummary;
+        private set => SetField(ref _phpSummary, value);
+    }
+
+    /// <summary>MariaDB in one line, for the section's heading.</summary>
+    public string MariaSummary
+    {
+        get => _mariaSummary;
+        private set => SetField(ref _mariaSummary, value);
+    }
 
     /// <summary>PHP branches from windows.php.net, newest branch first; empty until the feed has loaded.</summary>
     public ObservableCollection<PhpBranch> PhpBranches { get; } = [];
@@ -126,6 +148,30 @@ public sealed class UpdatesViewModel : ObservableObject
 
     /// <summary>True once GitHub has answered, so the Mailpit button can install.</summary>
     public bool CanInstallMailpit => IsIdle && _mailpitLatest is not null;
+
+    /// <summary>The installed nginx, such as "nginx 1.28.0" or "Not installed".</summary>
+    public string NginxInstalled
+    {
+        get => _nginxInstalled;
+        private set => SetField(ref _nginxInstalled, value);
+    }
+
+    /// <summary>One line comparing the newest stable nginx with the installed one, or why it can't.</summary>
+    public string NginxAvailable
+    {
+        get => _nginxAvailable;
+        private set => SetField(ref _nginxAvailable, value);
+    }
+
+    /// <summary>The nginx button's text: "Install", "Update" or "Reinstall".</summary>
+    public string NginxAction
+    {
+        get => _nginxAction;
+        private set => SetField(ref _nginxAction, value);
+    }
+
+    /// <summary>True once nginx.org has answered, so the nginx button can install.</summary>
+    public bool CanInstallNginx => IsIdle && _nginxLatest is not null;
 
     /// <summary>
     /// One line comparing the selected branch's newest build with the active PHP, or the feed's error.
@@ -190,6 +236,7 @@ public sealed class UpdatesViewModel : ObservableObject
             {
                 OnPropertyChanged(nameof(IsIdle));
                 OnPropertyChanged(nameof(CanInstallMailpit));
+                OnPropertyChanged(nameof(CanInstallNginx));
             }
         }
     }
@@ -259,6 +306,8 @@ public sealed class UpdatesViewModel : ObservableObject
 
         Fill(PhpVersions, VersionStore.List(root, Component.Php));
         Fill(MariaVersions, VersionStore.List(root, Component.MariaDb));
+        PhpSummary = Summarize(PhpVersions);
+        MariaSummary = Summarize(MariaVersions);
         string? phpVersion = XamppPaths.FileVersion(Path.Combine(root, "php", "php.exe"));
         _phpVersion = phpVersion;
         PhpInstalled = phpVersion is null ? Loc.T("Updates.NotFound") : $"PHP {phpVersion}";
@@ -279,10 +328,20 @@ public sealed class UpdatesViewModel : ObservableObject
             _ => $"Mailpit {mailpitVersion}",
         };
 
+        string? nginxVersion = NginxUpdater.InstalledVersion(root);
+        _nginxVersion = nginxVersion;
+        NginxInstalled = nginxVersion switch
+        {
+            null => Loc.T("Updates.NotInstalled"),
+            "?" => Loc.T("Updates.NginxVersionUnknown"),
+            _ => $"nginx {nginxVersion}",
+        };
+
         UpdatePhpAvailable();
         UpdateMariaAvailable();
         UpdateFileZillaAvailable();
         UpdateMailpitAvailable();
+        UpdateNginxAvailable();
         MarkActiveUpdates();
 
         // After a switch to another series the row needs that series' newest release; a no-op when it is known.
@@ -303,6 +362,8 @@ public sealed class UpdatesViewModel : ObservableObject
     {
         Mark(PhpVersions, _phpVersion, ActivePhpBranch?.Version);
         Mark(MariaVersions, _mariaVersion, _mariaActiveLatest?.Version);
+        PhpSummary = Summarize(PhpVersions);
+        MariaSummary = Summarize(MariaVersions);
 
         void Mark(ObservableCollection<InstalledVersion> rows, string? installed, string? latest)
         {
@@ -475,6 +536,33 @@ public sealed class UpdatesViewModel : ObservableObject
         RemoveNow(version);
     }
 
+    /// <summary>Sets <see cref="NginxAvailable"/> and the button text from the release nginx.org reported.</summary>
+    private void UpdateNginxAvailable()
+    {
+        if (_nginxLatest is not { } latest)
+        {
+            return;
+        }
+
+        // An install without a version note counts as not current, so the button offers the update.
+        bool isInstalled = _nginxVersion is not null;
+        bool isCurrent = isInstalled
+            && _nginxVersion != "?"
+            && VersionUtil.Parse(_nginxVersion) >= VersionUtil.Parse(latest.Version);
+        NginxAvailable = isCurrent
+            ? Loc.T("Updates.NginxNewestYouHaveIt", latest.Version)
+            : Loc.T("Updates.NginxIsAvailable", latest.Version);
+        if (!isInstalled)
+        {
+            NginxAction = Loc.T("Updates.Install");
+        }
+        else
+        {
+            NginxAction = isCurrent ? Loc.T("Updates.Reinstall") : Loc.T("Updates.UpdateTo", latest.Version);
+        }
+        OnPropertyChanged(nameof(CanInstallNginx));
+    }
+
     /// <summary>Sets <see cref="MailpitAvailable"/> and the button text from the release GitHub reported.</summary>
     private void UpdateMailpitAvailable()
     {
@@ -592,6 +680,52 @@ public sealed class UpdatesViewModel : ObservableObject
         }
     }
 
+    /// <summary>One line for a section's heading: the active version, how many more, and a waiting update.</summary>
+    /// <param name="rows">The section's installed versions.</param>
+    /// <returns>Such as "8.5.13 active · 2 more installed · update available"; "Not found" without any.</returns>
+    internal static string Summarize(IReadOnlyCollection<InstalledVersion> rows)
+    {
+        if (rows.Count == 0)
+        {
+            return Loc.T("Updates.NotFound");
+        }
+
+        var parts = new List<string>();
+        if (rows.FirstOrDefault(row => row.IsActive) is { } active)
+        {
+            parts.Add(Loc.T("Updates.SummaryActive", active.Version));
+        }
+        int parked = rows.Count(row => !row.IsActive);
+        if (parked > 0)
+        {
+            parts.Add(Loc.T(parts.Count > 0 ? "Updates.SummaryMore" : "Updates.SummaryInstalled", parked));
+        }
+        if (rows.Any(row => row.HasUpdate))
+        {
+            parts.Add(Loc.T("Updates.SummaryUpdate"));
+        }
+        return string.Join("  ·  ", parts);
+    }
+
+    /// <summary>Whether the user left a section of the Versions tool folded.</summary>
+    /// <param name="section">"php", "mariadb", "filezilla", "nginx" or "mailpit".</param>
+    /// <returns>True when it is folded.</returns>
+    public bool IsFolded(string section) => _main.Settings.FoldedVersions.Contains(section);
+
+    /// <summary>Remembers a section as folded or open.</summary>
+    /// <param name="section">The section's name.</param>
+    /// <param name="isFolded">True when only its heading shows.</param>
+    public void SetFolded(string section, bool isFolded)
+    {
+        List<string> folded = _main.Settings.FoldedVersions;
+        folded.Remove(section);
+        if (isFolded)
+        {
+            folded.Add(section);
+        }
+        _main.Settings.Save();
+    }
+
     private static void Fill(ObservableCollection<InstalledVersion> target, List<InstalledVersion> versions)
     {
         target.Clear();
@@ -704,7 +838,29 @@ public sealed class UpdatesViewModel : ObservableObject
         MariaAvailable = Loc.T("Updates.Checking");
         FileZillaAvailable = Loc.T("Updates.Checking");
         MailpitAvailable = Loc.T("Updates.Checking");
-        await Task.WhenAll(LoadPhpAsync(), LoadMariaMajorsAsync(), LoadFileZillaLatestAsync(), LoadMailpitLatestAsync());
+        NginxAvailable = Loc.T("Updates.Checking");
+        await Task.WhenAll(
+            LoadPhpAsync(),
+            LoadMariaMajorsAsync(),
+            LoadFileZillaLatestAsync(),
+            LoadMailpitLatestAsync(),
+            LoadNginxLatestAsync());
+    }
+
+    /// <summary>Reads the newest stable nginx from nginx.org.</summary>
+    private async Task LoadNginxLatestAsync()
+    {
+        try
+        {
+            _nginxLatest = await NginxUpdater.GetLatestAsync();
+            UpdateNginxAvailable();
+        }
+        catch (Exception ex)
+        {
+            // An update check: whatever goes wrong with the network or the page is shown in the line and the
+            // dialog stays usable.
+            NginxAvailable = Loc.T("Updates.CouldntReachNginx", ex.Message);
+        }
     }
 
     /// <summary>Reads the newest Mailpit release from GitHub.</summary>
@@ -924,6 +1080,14 @@ public sealed class UpdatesViewModel : ObservableObject
     /// <returns>A task that completes when the install has finished or failed; the outcome is in <see cref="Status"/>.</returns>
     public Task InstallMailpitAsync() =>
         _mailpitLatest is { } release ? RunAsync(ctx => MailpitUpdater.InstallAsync(ctx, release)) : Task.CompletedTask;
+
+    /// <summary>Downloads the newest stable nginx into root\nginx; its row appears in the module list.</summary>
+    /// <returns>A task that completes when the install has finished or failed.</returns>
+    public Task InstallNginxAsync() =>
+        _nginxLatest is { } release ? RunAsync(ctx => NginxUpdater.InstallAsync(ctx, release)) : Task.CompletedTask;
+
+    /// <summary>Opens nginx.org in the configured browser.</summary>
+    public void OpenNginxPage() => Shell.OpenUrl(NginxUpdater.ProjectUrl, _main.Settings.Browser);
 
     /// <summary>Opens Mailpit's project page in the configured browser.</summary>
     public void OpenMailpitPage() => Shell.OpenUrl(MailpitUpdater.ProjectUrl, _main.Settings.Browser);

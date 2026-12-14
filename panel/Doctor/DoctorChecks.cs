@@ -83,7 +83,7 @@ public static partial class DoctorChecks
     private const int LogTailLines = 40;
     private const int SystemPid = 4;
 
-    private static readonly string[] _portModules = ["Apache", "MySQL"];
+    private static readonly string[] _portModules = ["Apache", NginxDriver.Name, "MySQL"];
 
     /// <summary>Runs every check.</summary>
     /// <param name="main">The panel: its XAMPP folder, modules, settings and sites.</param>
@@ -179,6 +179,21 @@ public static partial class DoctorChecks
             if (module.IsRunning)
             {
                 findings.Add(new DoctorFinding(title, DoctorState.Ok, Loc.T("Doctor.PortsInUseByModule", name, ports)));
+                continue;
+            }
+
+            // Apache and nginx share their ports and take turns: the one that is stopped has nothing to fix
+            // while the other one holds them.
+            string? otherServer = name switch
+            {
+                "Apache" => NginxDriver.Name,
+                NginxDriver.Name => "Apache",
+                _ => null,
+            };
+            if (otherServer is not null && main.FindModule(otherServer) is { IsRunning: true })
+            {
+                findings.Add(new DoctorFinding(
+                    title, DoctorState.Ok, Loc.T("Doctor.PortsWithOtherServer", otherServer, ports, name)));
                 continue;
             }
 
@@ -388,6 +403,14 @@ public static partial class DoctorChecks
             findings.Add(IsOpenToNetwork(listeners, apache.Driver.ConfiguredPorts)
                 ? new DoctorFinding(Loc.T("Doctor.NetworkOf", "Apache"), DoctorState.Advice, Loc.T("Doctor.ApacheOpen"))
                 : new DoctorFinding(Loc.T("Doctor.NetworkOf", "Apache"), DoctorState.Ok, Loc.T("Doctor.LocalOnly")));
+        }
+        if (main.FindModule(NginxDriver.Name) is { IsRunning: true } nginx)
+        {
+            findings.Add(IsOpenToNetwork(listeners, nginx.Driver.ConfiguredPorts)
+                ? new DoctorFinding(
+                    Loc.T("Doctor.NetworkOf", NginxDriver.Name), DoctorState.Advice, Loc.T("Doctor.NginxOpen"))
+                : new DoctorFinding(
+                    Loc.T("Doctor.NetworkOf", NginxDriver.Name), DoctorState.Ok, Loc.T("Doctor.LocalOnly")));
         }
         return findings;
     }

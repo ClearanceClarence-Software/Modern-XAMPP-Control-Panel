@@ -76,6 +76,12 @@ public static class SitePhp
     public static InstalledVersion? Resolve(string root, string wanted) =>
         wanted.Trim().Length == 0 ? null : Pick(VersionStore.List(root, Component.Php), wanted);
 
+    /// <summary>The version of the PHP in root\php, which every site without a version of its own runs on.</summary>
+    /// <param name="root">The XAMPP folder.</param>
+    /// <returns>The version; "8.0" when php.exe cannot be read, which only decides the helper's port.</returns>
+    public static string DefaultVersion(string root) =>
+        XamppPaths.FileVersion(Path.Combine(root, "php", "php.exe")) ?? "8.0";
+
     /// <summary>The text for Apache's row: the branches the sites use besides the default.</summary>
     /// <param name="sites">The sites.</param>
     /// <returns>"8.3, 7.4"; empty when every site runs on the default.</returns>

@@ -127,13 +127,22 @@ public sealed partial class PhpIni
             return;
         }
 
+        // A new line goes after the last line of its own kind, so extension=imagick lands in the list of
+        // extension= lines and not under a zend_extension= line in a section at the end of the file.
         int lastCommented = -1;
         int lastExtensionLine = -1;
+        int lastOfSameKind = -1;
         for (int i = 0; i < _lines.Count; i++)
         {
-            if (ExtensionLine().IsMatch(_lines[i]))
+            Match line = ExtensionLine().Match(_lines[i]);
+            if (line.Success)
             {
                 lastExtensionLine = i;
+                bool isZendLine = line.Groups["kind"].Value.StartsWith("zend", StringComparison.OrdinalIgnoreCase);
+                if (isZendLine == extension.IsZend)
+                {
+                    lastOfSameKind = i;
+                }
             }
             if (ExtensionLineFor(i, extension.Name) is { IsActive: false })
             {
@@ -150,8 +159,24 @@ public sealed partial class PhpIni
         string directive = extension.IsZend ? "zend_extension" : "extension";
         // A bare name works for simple names; others (php_xdebug-3.3.2-8.3-vs16-x86_64.dll) need the file name.
         string fileReference = SimpleName().IsMatch(extension.Name) ? extension.Name : $"php_{extension.Name}.dll";
-        int insertAt = lastExtensionLine >= 0 ? lastExtensionLine + 1 : _lines.Count;
+        int after = lastOfSameKind >= 0 ? lastOfSameKind : lastExtensionLine;
+        int insertAt = after >= 0 ? after + 1 : _lines.Count;
         _lines.Insert(insertAt, $"{directive}={fileReference}");
+    }
+
+    /// <summary>Where php.ini loads an extension.</summary>
+    /// <param name="name">The extension's name, such as "imagick".</param>
+    /// <returns>The number of the first active line that loads it, counted from 1; 0 when none does.</returns>
+    public int LineNumberOf(string name)
+    {
+        for (int i = 0; i < _lines.Count; i++)
+        {
+            if (ExtensionLineFor(i, name.ToLowerInvariant()) is { IsActive: true })
+            {
+                return i + 1;
+            }
+        }
+        return 0;
     }
 
     /// <summary>

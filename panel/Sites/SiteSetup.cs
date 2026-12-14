@@ -134,6 +134,13 @@ public static partial class SiteSetup
             await apache.RestartForConfigChangeAsync();
         }
 
+        // nginx writes its configuration from the saved sites whenever it starts.
+        if (main.FindModule(NginxDriver.Name) is { IsRunning: true } nginx)
+        {
+            status(Loc.T("Sites.RestartingNginx"));
+            await nginx.RestartForConfigChangeAsync();
+        }
+
         string summary = sites.Count == 0
             ? Loc.T("Sites.TheSitesWereRemoved")
             : Loc.Plural("Sites.SetUp", sites.Count);

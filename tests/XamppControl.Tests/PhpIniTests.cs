@@ -105,6 +105,29 @@ public sealed class PhpIniTests : IDisposable
     }
 
     [Fact]
+    public void SetExtensionEnabled_AddsAPlainExtensionAmongThePlainOnes()
+    {
+        PhpIni ini = Write("""
+            extension=gd
+            ;extension=curl
+            [opcache]
+            zend_extension=opcache
+            [xdebug]
+            xdebug.mode=debug
+            """);
+        File.WriteAllText(Path.Combine(_folder, "ext", "php_imagick.dll"), "");
+        List<PhpExtension> extensions = ini.ListExtensions(Path.Combine(_folder, "ext"));
+
+        ini.SetExtensionEnabled(Named(extensions, "imagick"), true);
+        ini.Save();
+
+        string[] lines = File.ReadAllLines(ini.FilePath);
+        Assert.Equal("extension=imagick", lines[2]);
+        Assert.Equal(3, ini.LineNumberOf("imagick"));
+        Assert.Equal(0, ini.LineNumberOf("curl"));
+    }
+
+    [Fact]
     public void Save_KeepsLatin1BytesAndLineEndings()
     {
         string path = Path.Combine(_folder, "php.ini");

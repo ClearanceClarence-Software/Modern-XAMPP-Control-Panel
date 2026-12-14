@@ -63,6 +63,29 @@ public partial class ConfirmWindow : Window
         return choice ?? ConfirmChoice.Cancel;
     }
 
+    /// <summary>
+    /// Asks like <see cref="AskAsync"/>, with a "Remember my choice" box under the message for questions whose
+    /// answer can become a setting under Config.
+    /// </summary>
+    /// <param name="owner">The window to block.</param>
+    /// <param name="title">One line saying what is being decided.</param>
+    /// <param name="message">What each choice does.</param>
+    /// <param name="primary">The main button's text.</param>
+    /// <param name="secondary">The second button's text.</param>
+    /// <returns>The choice, and whether the box was ticked; never ticked together with Cancel.</returns>
+    public static async Task<(ConfirmChoice Choice, bool IsRemembered)> AskAndRememberAsync(
+        Window owner,
+        string title,
+        string message,
+        string primary,
+        string secondary)
+    {
+        var dialog = new ConfirmWindow(title, message, primary, secondary);
+        dialog.RememberPanel.IsVisible = true;
+        ConfirmChoice choice = await dialog.ShowDialog<ConfirmChoice?>(owner) ?? ConfirmChoice.Cancel;
+        return (choice, choice != ConfirmChoice.Cancel && dialog.RememberBox.IsChecked == true);
+    }
+
     /// <summary>Asks whether to start Apache so phpMyAdmin, which Apache serves, can be opened.</summary>
     /// <param name="owner">The window to block.</param>
     /// <returns>True when the user chose to start Apache.</returns>

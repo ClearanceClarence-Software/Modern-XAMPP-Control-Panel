@@ -33,6 +33,7 @@ public sealed class MainViewModel : ObservableObject, IModuleHost, IDisposable
     public MainViewModel(AppSettings settings)
     {
         Settings = settings;
+        Shell.UsePowerShell = settings.UsePowerShell;
         _logFontSize = settings.LogFontSize;
 
         ShellCommand = new RelayCommand(OpenShell);
@@ -794,6 +795,7 @@ public sealed class MainViewModel : ObservableObject, IModuleHost, IDisposable
     {
         bool isLanguageChanged = !string.Equals(Settings.Language, edited.Language, StringComparison.OrdinalIgnoreCase);
         Settings.CopyFrom(edited);
+        Shell.UsePowerShell = Settings.UsePowerShell;
         Settings.Save();
         AppTheme.Apply(Settings.Theme);
         AppTheme.ApplyIcons(Settings.DuotoneIcons);
@@ -885,6 +887,53 @@ public sealed class MainViewModel : ObservableObject, IModuleHost, IDisposable
     /// means the start is simply refused as before.
     /// </summary>
     public Func<PortConflictPrompt, Task<PortConflictChoice>>? ResolvePortConflict { get; set; }
+
+    /// <summary>
+    /// Opens the Versions tool at a module that is not installed yet; set by the main window. Receives the
+    /// module's name.
+    /// </summary>
+    public Func<string, Task>? InstallModuleRequested { get; set; }
+
+    /// <summary>
+    /// Asks whether to stop the running web server so the other one can start; set by the main window. Receives
+    /// the running server's name and the one being started, and returns true to swap them.
+    /// </summary>
+    public Func<string, string, Task<bool>>? ConfirmWebServerSwap { get; set; }
+
+    /// <summary>
+    /// Apache and nginx listen on the same ports, so one runs at a time: before one starts, the other is stopped
+    /// when the user agrees.
+    /// </summary>
+    /// <param name="module">The module about to start.</param>
+    /// <returns>True when the module may start; false when the other web server keeps running.</returns>
+    public async Task<bool> MakeWayForWebServerAsync(ModuleViewModel module)
+    {
+        string? otherName = module.Name switch
+        {
+            "Apache" => NginxDriver.Name,
+            NginxDriver.Name => "Apache",
+            _ => null,
+        };
+        if (otherName is null || Find(otherName) is not { IsRunning: true } other)
+        {
+            return true;
+        }
+
+        if (ConfirmWebServerSwap is null || !await ConfirmWebServerSwap(other.Name, module.Name))
+        {
+            Write(module.Driver.Tag,
+                $"{module.Name} was not started: {other.Name} is running and uses the same ports.",
+                LogLevel.Warn);
+            return false;
+        }
+
+        if (!await other.StopForMaintenanceAsync())
+        {
+            Write(module.Driver.Tag, $"{other.Name} didn't stop, so {module.Name} was not started.", LogLevel.Error);
+            return false;
+        }
+        return true;
+    }
 
     /// <summary>
     /// Before starting a module: false (with a log explanation) if another program holds its ports. When the main
@@ -1304,6 +1353,13 @@ public sealed class MainViewModel : ObservableObject, IModuleHost, IDisposable
     /// <summary>Opens a console in the XAMPP folder, set up by xampp_shell.bat when the installation has one.</summary>
     private void OpenShell()
     {
+        if (Shell.UsePowerShell)
+        {
+            // xampp_shell.bat only sets up a command prompt; PowerShell gets the same folders on its PATH.
+            Shell.OpenTerminal(Root, Root);
+            return;
+        }
+
         string shellBatch = Path.Combine(Root, "xampp_shell.bat");
         string arguments = File.Exists(shellBatch) ? $"/k \"{shellBatch}\"" : $"/k cd /d \"{Root}\"";
         var startInfo = new System.Diagnostics.ProcessStartInfo("cmd.exe", arguments)

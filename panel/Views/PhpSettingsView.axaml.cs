@@ -28,6 +28,14 @@ public partial class PhpSettingsView : ToolView
 
     private void OpenIni_Click(object? sender, RoutedEventArgs e) => ViewModel?.OpenIni();
 
+    private async void PhpInfo_Click(object? sender, RoutedEventArgs e)
+    {
+        if (ViewModel is { } viewModel)
+        {
+            await viewModel.OpenPhpInfoAsync(ActualThemeVariant == Avalonia.Styling.ThemeVariant.Dark);
+        }
+    }
+
     private async void Xdebug_Click(object? sender, RoutedEventArgs e)
     {
         if (ViewModel is { } viewModel)

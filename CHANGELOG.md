@@ -5,6 +5,63 @@ its GitHub release.
 
 ## [Unreleased]
 
+## [1.2.0] - 2026-12-14
+
+### Added
+
+- **Hide modules you never use.** Config has "Modules to hide": tick Mercury, Tomcat, FileZilla or nginx and the
+  module list leaves them out. They stay installed and can be shown again.
+
+- **Remember the choice when quitting.** The "still running" question has a "Remember my choice" box: tick
+  it, and Stop and quit or Leave running becomes what Quit does from then on. Config has the setting, with
+  "Ask every time" to get the question back.
+- **nginx as a second web server.** A new row under Apache offers Install: Versions downloads nginx.org's
+  stable Windows build into the XAMPP folder and keeps it current. A Mailpit that is not installed yet gets
+  the same Install button. It serves localhost, phpMyAdmin and every site from
+  the Sites tool, with HTTPS and each site's PHP version, and its configuration is written from the sites on
+  every start. Apache and nginx share their ports, so one runs at a time and the panel offers to swap them.
+  PHP runs through helper processes, which can be slower than Apache's built-in PHP, and nginx does not read
+  .htaccess files. Doctor knows the two take turns, so the stopped one is not reported as blocked.
+
+- **Extras knows what is newest.** Each tool's row says whether you have the newest version or which one is
+  available, and the button reads "Update to …" or "Reinstall" to match.
+- **More Extras, in two groups.** Extras now lists tools and PHP extensions separately. New: Cloudflare Tunnel
+  (a temporary public address for a local site), and the APCu and Redis extensions, installed and switched on
+  in php.ini the same way as Imagick. Redis is the extension only; the server is not included.
+- **Remove in Extras.** Every installed tool and extension has a Remove button. A tool's folder is deleted; an
+  extension is switched off in php.ini, the web server is restarted, and its file is deleted.
+- **PHP info, in the panel's style.** PHP settings has a "PHP info" button: everything PHP reports about itself
+  (phpinfo) opens in the browser in the panel's colors, light or dark, with a list of sections and a search.
+  On top are the values looked up most (memory limit, uploads, OPcache, Xdebug, errors) and every loaded
+  extension. Sections fold, values that differ from the master value are marked, and PHP's original page is
+  one click away. It works while Apache and nginx are stopped.
+- **Imagick in Extras.** One button installs the Imagick extension for the default PHP, with the ImageMagick
+  libraries it needs, switches it on in php.ini and restarts Apache. After a switch to another PHP version,
+  install it again for that one.
+- **PowerShell terminals.** Config has a Terminal choice: the Shell button and a site's Terminal button open
+  the command prompt as before, or PowerShell (version 7 when installed), with the same folders on the PATH.
+
+### Changed
+
+- **Config in tabs.** The configuration window has four tabs (General, Appearance, Modules, Advanced) with
+  one setting per row, the name on the left and its control on the right. Nothing scrolls any more.
+- **Versions sections fold.** Click a section's heading (PHP, MariaDB, FileZilla Server, nginx, Mailpit) to
+  fold it. A folded section still says what is installed, and the panel remembers what you folded.
+- **Modern is the default layout.** A new installation opens in the Modern layout. A panel that was used
+  before keeps the layout it had; the button in the title bar switches.
+- **PHP settings offer the usual values.** Each field is now a list you can also type in: common sizes, times
+  and time zones are one click, and any other value still works.
+- **Versions and Extras use the whole page** in the Modern layout, where they were a narrow column with empty
+  space beside it.
+- **The Modern layout's switches say what they do.** The switch is now the first thing in a module's row,
+  with a word beside it: "Start" while the module is stopped, "Running" while it runs.
+
+### Fixed
+
+- **A new extension line lands where you look for it.** Switching on an extension that php.ini had no line for
+  put the line after the last extension line of any kind, which could be under a zend_extension line in a
+  section at the end of the file. It now goes into the list of extension= lines, and Extras says which line.
+
 ## [1.1.0] - 2026-12-10
 
 ### Added

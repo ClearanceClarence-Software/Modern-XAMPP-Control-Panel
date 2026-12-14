@@ -15,6 +15,22 @@ public sealed class PhpSettingRow(string key, string label, string hint, string 
 {
     private string _value = currentValue;
 
+    /// <summary>
+    /// The usual values for the directive, offered in the field's list; any other value can still be typed.
+    /// The current value is added when it is not one of them, so the list always shows what is set.
+    /// </summary>
+    public IReadOnlyList<string> Choices { get; } = WithCurrent(PhpSettingChoices.For(key), currentValue);
+
+    private static List<string> WithCurrent(IReadOnlyList<string> usual, string current)
+    {
+        List<string> choices = [.. usual];
+        if (current.Trim().Length > 0 && !choices.Contains(current.Trim(), StringComparer.OrdinalIgnoreCase))
+        {
+            choices.Insert(0, current.Trim());
+        }
+        return choices;
+    }
+
     /// <summary>The directive, such as memory_limit.</summary>
     public string Key { get; } = key;
 
@@ -31,11 +47,39 @@ public sealed class PhpSettingRow(string key, string label, string hint, string 
     public string Value
     {
         get => _value;
-        set => SetField(ref _value, value);
+
+        // An emptied list field hands over null where a text box gave an empty text.
+        set => SetField(ref _value, value ?? "");
     }
 
     /// <summary>True when the box holds a value other than the one read from php.ini.</summary>
     public bool IsChanged => Value.Trim() != OriginalValue && Value.Trim().Length > 0;
+}
+
+/// <summary>The values the PHP settings fields offer in their lists.</summary>
+public static class PhpSettingChoices
+{
+    private static readonly string[] _sizes = ["64M", "128M", "256M", "512M", "1024M", "2048M"];
+
+    /// <summary>The usual values for a directive.</summary>
+    /// <param name="key">The directive, such as memory_limit.</param>
+    /// <returns>The values in the order they are listed; empty for a directive without usual values.</returns>
+    public static IReadOnlyList<string> For(string key) => key switch
+    {
+        "memory_limit" => ["128M", "256M", "512M", "1024M", "2048M", "-1"],
+        "upload_max_filesize" or "post_max_size" => _sizes,
+        "max_execution_time" => ["30", "60", "120", "300", "600", "0"],
+        "max_input_time" => ["60", "120", "300", "600", "-1"],
+        "max_input_vars" => ["1000", "3000", "5000", "10000"],
+        "display_errors" => ["On", "Off"],
+        "date.timezone" =>
+        [
+            "UTC", "Europe/Oslo", "Europe/Berlin", "Europe/London", "Europe/Paris", "Europe/Istanbul",
+            "America/New_York", "America/Chicago", "America/Los_Angeles", "America/Sao_Paulo",
+            "Asia/Kolkata", "Asia/Shanghai", "Asia/Tokyo", "Australia/Sydney",
+        ],
+        _ => [],
+    };
 }
 
 /// <summary>One extension's check box in the PHP settings window.</summary>
@@ -365,6 +409,11 @@ public sealed class PhpSettingsViewModel : ObservableObject
             Status = Loc.T("Common.RestartingApache");
             await apache.RestartForConfigChangeAsync();
         }
+        // With nginx, PHP runs in helper processes, which read php.ini when they start.
+        if (_main.FindModule(NginxDriver.Name) is { IsRunning: true } nginx1)
+        {
+            await nginx1.RestartForConfigChangeAsync();
+        }
     }
 
     private string PhpDir => Path.Combine(_main.Root, "php");
@@ -391,6 +440,11 @@ public sealed class PhpSettingsViewModel : ObservableObject
             {
                 Status = Loc.T("Common.RestartingApache");
                 await apache.RestartForConfigChangeAsync();
+            }
+            // With nginx, PHP runs in helper processes, which read php.ini when they start.
+            if (_main.FindModule(NginxDriver.Name) is { IsRunning: true } nginx2)
+            {
+                await nginx2.RestartForConfigChangeAsync();
             }
 
             Status = Loc.T("PhpSettings.SavedPreviousKeptAsBak");
@@ -433,6 +487,44 @@ public sealed class PhpSettingsViewModel : ObservableObject
 
     /// <summary>Opens php.ini in the configured editor.</summary>
     public void OpenIni() => Shell.OpenInEditor(IniPath, _main.Settings.Editor);
+
+    /// <summary>
+    /// Opens PHP info in the browser: PHP's own phpinfo() page for the default PHP, in the panel's style.
+    /// </summary>
+    /// <param name="isDark">True when the panel shows its dark theme; the page starts in the same one.</param>
+    /// <returns>A task that completes when the browser was asked to open the page, or the reason it wasn't is shown.</returns>
+    public async Task OpenPhpInfoAsync(bool isDark)
+    {
+        if (IsBusy)
+        {
+            return;
+        }
+
+        if (MockMachine.IsActive)
+        {
+            // The pretend PC has no PHP to ask.
+            Status = Loc.T("PhpInfo.Opened");
+            return;
+        }
+
+        IsBusy = true;
+        try
+        {
+            Status = Loc.T("PhpInfo.Reading");
+            string page = await PhpInfoPage.CreateAsync(_main.Root, isDark);
+            Shell.OpenUrl(new Uri(page).AbsoluteUri, _main.Settings.Browser);
+            Status = Loc.T("PhpInfo.Opened");
+        }
+        catch (Exception ex) when (ex is InvalidOperationException or IOException or UnauthorizedAccessException)
+        {
+            _main.Write(LogTag, "PHP info couldn't be made: " + ex.Message, LogLevel.Error);
+            Status = ex.Message;
+        }
+        finally
+        {
+            IsBusy = false;
+        }
+    }
 
     private static string DisplayValue(string value) => value.Length == 0 ? "not set" : value;
 }

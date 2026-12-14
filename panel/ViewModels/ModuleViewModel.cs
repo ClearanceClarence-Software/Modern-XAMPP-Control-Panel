@@ -38,7 +38,8 @@ public sealed class ModuleViewModel : ObservableObject
         ConfigFiles = Links(driver.ConfigFiles.Concat(userFiles));
         LogFiles = Links(driver.LogFiles);
 
-        ActionCommand = new RelayCommand(RunActionAsync, () => Driver.IsInstalled && !IsBusy);
+        ActionCommand = new RelayCommand(
+            RunActionAsync, () => (Driver.IsInstalled || Driver.CanBeInstalled) && !IsBusy);
         AdminCommand = new RelayCommand(() => Driver.OpenAdmin(_main), () => Driver.HasAdmin && IsRunning);
         ToggleServiceCommand = new RelayCommand(ToggleServiceAsync, () => CanUseService && !IsBusy);
     }
@@ -88,7 +89,7 @@ public sealed class ModuleViewModel : ObservableObject
     public bool IsInstalled => Driver.IsInstalled;
 
     /// <summary>1 for an installed module; uninstalled rows are dimmed to 0.55.</summary>
-    public double RowOpacity => IsInstalled ? 1.0 : 0.55;
+    public double RowOpacity => IsInstalled || Driver.CanBeInstalled ? 1.0 : 0.55;
 
     /// <summary>The Config menu: the driver's config files plus the user-defined ones, only those that exist.</summary>
     public IReadOnlyList<FileLink> ConfigFiles { get; }
@@ -209,7 +210,27 @@ public sealed class ModuleViewModel : ObservableObject
             {
                 return Loc.T("Module.ForceStop");
             }
+            if (!IsInstalled && Driver.CanBeInstalled)
+            {
+                return Loc.T("Module.Install");
+            }
             return IsRunning ? Loc.T("Module.Stop") : Loc.T("Module.Start");
+        }
+    }
+
+    /// <summary>
+    /// The word beside the Modern layout's switch: what a click does while the module is stopped ("Start",
+    /// "Install…"), and "Running" while it runs, since the switch then shows its state.
+    /// </summary>
+    public string SwitchLabel
+    {
+        get
+        {
+            if (IsBusy || ForceStopPending || !IsInstalled)
+            {
+                return IsInstalled || Driver.CanBeInstalled ? ActionLabel : "";
+            }
+            return IsRunning ? Loc.T("Module.Running") : Loc.T("Module.Start");
         }
     }
 
@@ -223,6 +244,7 @@ public sealed class ModuleViewModel : ObservableObject
     private void RaiseState()
     {
         OnPropertyChanged(nameof(ActionLabel));
+        OnPropertyChanged(nameof(SwitchLabel));
         OnPropertyChanged(nameof(ShowStart));
         OnPropertyChanged(nameof(ShowStop));
         ActionCommand.RaiseCanExecuteChanged();
@@ -380,6 +402,16 @@ public sealed class ModuleViewModel : ObservableObject
     /// <returns>A task that completes after the action and the following refresh.</returns>
     private async Task RunActionAsync()
     {
+        if (!Driver.IsInstalled)
+        {
+            // The button says Install: the Versions tool does that, and reloads the rows when it is done.
+            if (_main.InstallModuleRequested is { } install)
+            {
+                await install(Name);
+            }
+            return;
+        }
+
         bool wasRunning = IsRunning;
 
         // Set before IsBusy, whose change raises ActionLabel.
@@ -403,7 +435,7 @@ public sealed class ModuleViewModel : ObservableObject
             {
                 await StopModuleAsync();
             }
-            else if (await _main.PortsAreFreeAsync(this))
+            else if (await _main.MakeWayForWebServerAsync(this) && await _main.PortsAreFreeAsync(this))
             {
                 await Driver.StartAsync(_main);
             }

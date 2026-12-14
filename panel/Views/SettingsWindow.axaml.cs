@@ -58,6 +58,16 @@ public partial class SettingsWindow : Window
         (AutoMailpit, "Mailpit"),
     ];
 
+    /// <summary>Pairs each hide check box with the module it leaves out of the module list.</summary>
+    /// <returns>One pair per module that can be hidden, named as <see cref="AppSettings.HiddenModules"/> stores it.</returns>
+    private (CheckBox Box, string Module)[] HideBoxes() =>
+    [
+        (HideMercury, "Mercury"),
+        (HideTomcat, "Tomcat"),
+        (HideFileZilla, "FileZilla"),
+        (HideNginx, Modules.NginxDriver.Name),
+    ];
+
     /// <summary>Shows the editor, browser and XAMPP folder.</summary>
     /// <param name="settings">The settings being edited.</param>
     /// <param name="currentRoot">Shown when the settings name no XAMPP folder.</param>
@@ -65,6 +75,7 @@ public partial class SettingsWindow : Window
     {
         EditorBox.Text = settings.Editor;
         BrowserBox.Text = settings.Browser;
+        TerminalBox.SelectedIndex = settings.UsePowerShell ? 1 : 0;
         RootBox.Text = MockMachine.Pretty(settings.XamppRoot ?? currentRoot);
     }
 
@@ -75,6 +86,10 @@ public partial class SettingsWindow : Window
         foreach ((CheckBox box, string module) in AutoStartBoxes())
         {
             box.IsChecked = settings.IsAutoStart(module);
+        }
+        foreach ((CheckBox box, string module) in HideBoxes())
+        {
+            box.IsChecked = settings.IsHidden(module);
         }
     }
 
@@ -94,6 +109,7 @@ public partial class SettingsWindow : Window
             _languageCodes.FindIndex(code => string.Equals(code, settings.Language, StringComparison.OrdinalIgnoreCase)),
             0);
         StartMinimizedBox.IsChecked = settings.StartMinimized;
+        QuitBox.SelectedIndex = Math.Max(0, Array.IndexOf(QuitChoice.All, settings.OnQuit));
         MinimizeToTrayBox.IsChecked = settings.MinimizeToTray;
         DuotoneIconsBox.IsChecked = settings.DuotoneIcons;
         CheckUpdatesBox.IsChecked = settings.CheckForAppUpdates;
@@ -106,7 +122,33 @@ public partial class SettingsWindow : Window
     }
 
     /// <summary>For the screenshot scene: opens the Language list.</summary>
-    internal void OpenLanguageList() => LanguageBox.IsDropDownOpen = true;
+    internal void OpenLanguageList()
+    {
+        ShowTab("appearance");
+        LanguageBox.IsDropDownOpen = true;
+    }
+
+    /// <summary>Shows one tab's settings and marks its entry in the list on the left.</summary>
+    /// <param name="name">"general", "appearance", "modules" or "advanced".</param>
+    internal void ShowTab(string name)
+    {
+        GeneralTab.IsVisible = name == "general";
+        AppearanceTab.IsVisible = name == "appearance";
+        ModulesTab.IsVisible = name == "modules";
+        AdvancedTab.IsVisible = name == "advanced";
+        foreach (Button entry in TabList.Children.OfType<Button>())
+        {
+            entry.Classes.Set("sel", entry.Tag is string tab && tab == name);
+        }
+    }
+
+    private void Tab_Click(object? sender, RoutedEventArgs e)
+    {
+        if (sender is Button { Tag: string name })
+        {
+            ShowTab(name);
+        }
+    }
 
     /// <summary>Says under the folder box whether it holds a XAMPP installation, in red when it does not.</summary>
     private void UpdateRootHint()
@@ -194,6 +236,8 @@ public partial class SettingsWindow : Window
         string root = RootBox.Text?.Trim() ?? "";
         if (root.Length > 0 && !XamppPaths.IsXampp(MockMachine.Real(root)))
         {
+            // The folder is on the first tab; show it, so the reason for not saving is in view.
+            ShowTab("general");
             UpdateRootHint();
             RootBox.Focus();
             return;
@@ -212,6 +256,7 @@ public partial class SettingsWindow : Window
     {
         _settings.Editor = NullIfEmpty(EditorBox.Text);
         _settings.Browser = NullIfEmpty(BrowserBox.Text);
+        _settings.UsePowerShell = TerminalBox.SelectedIndex == 1;
         _settings.XamppRoot = NullIfEmpty(RootBox.Text);
     }
 
@@ -226,6 +271,17 @@ public partial class SettingsWindow : Window
                 _settings.AutoStart.Add(module);
             }
         }
+
+        // A hidden module has no row to start from, so it does not start with the panel either.
+        _settings.HiddenModules = [];
+        foreach ((CheckBox box, string module) in HideBoxes())
+        {
+            if (box.IsChecked == true)
+            {
+                _settings.HiddenModules.Add(module);
+                _settings.AutoStart.RemoveAll(listed => string.Equals(listed, module, StringComparison.OrdinalIgnoreCase));
+            }
+        }
     }
 
     /// <summary>Writes the general on/off options back.</summary>
@@ -235,6 +291,7 @@ public partial class SettingsWindow : Window
         _settings.Layout = _layoutNames[Math.Clamp(LayoutBox.SelectedIndex, 0, _layoutNames.Length - 1)];
         _settings.Language = _languageCodes[Math.Clamp(LanguageBox.SelectedIndex, 0, _languageCodes.Count - 1)];
         _settings.StartMinimized = StartMinimizedBox.IsChecked == true;
+        _settings.OnQuit = QuitChoice.All[Math.Clamp(QuitBox.SelectedIndex, 0, QuitChoice.All.Length - 1)];
         _settings.MinimizeToTray = MinimizeToTrayBox.IsChecked == true;
         _settings.DuotoneIcons = DuotoneIconsBox.IsChecked == true;
         _settings.CheckForAppUpdates = CheckUpdatesBox.IsChecked == true;

@@ -22,12 +22,9 @@ public partial class MainWindow
     /// </summary>
     public static readonly string[] Scenes =
     [
-        // The main window in its states.
-        "main", "stopped", "starting", "services", "new-versions", "update", "config-error", "menu", "quit", "no-xampp",
+        // The main window in its states, in the Modern layout as every scene is; "classic" is the other layout.
+        "main", "classic", "stopped", "starting", "services", "new-versions", "update", "config-error", "menu", "quit", "no-xampp",
         "xampp-missing", "port-conflict",
-
-        // The Modern layout: the modules, and two tools as pages.
-        "modern", "modern-sites", "modern-logs",
 
         // The Doctor's report.
         "doctor", "extras",
@@ -36,7 +33,7 @@ public partial class MainWindow
         "netstat", "netstat-xampp", "netstat-filter", "netstat-conflict",
 
         // Versions: PHP, MariaDB and the tools, with several versions installed side by side.
-        "versions", "versions-mariadb", "versions-tools", "versions-installing", "versions-switched",
+        "versions", "versions-mariadb", "versions-tools", "versions-nginx", "versions-installing", "versions-switched",
 
         // Sites, PHP, databases and logs.
         "sites", "sites-untrusted", "sites-empty", "cms", "cms-empty", "wordpress", "wordpress-versions", "wordpress-installing",
@@ -180,17 +177,6 @@ public partial class MainWindow
                 await Settle(1500);
                 return (null, false);
 
-            case "modern" or "modern-sites" or "modern-logs":
-                // The layout is switched the way Config does it; the pages are the tool windows' own views.
-                viewModel.SetLayout(AppLayout.Modern);
-                await Settle();
-                if (_shell is { } shell && scene != "modern")
-                {
-                    await shell.NavigateAsync(scene == "modern-sites" ? "sites" : "logs");
-                    await Settle(800);
-                }
-                return (null, false);
-
             case "quit":
                 // Closing with modules running brings up the question; the answer is left to whoever looks.
                 Close();
@@ -234,8 +220,8 @@ public partial class MainWindow
 
             case "netstat" or "netstat-conflict" or "netstat-xampp" or "netstat-filter":
                 {
-                    var netstat = new NetstatViewModel(viewModel);
-                    Window window = await ShowAsync(new NetstatWindow { DataContext = netstat });
+                    (NetstatViewModel netstat, Window? window) = await OpenToolAsync(
+                        "ports", () => new NetstatViewModel(viewModel), tool => new NetstatWindow { DataContext = tool });
                     if (scene == "netstat-xampp")
                     {
                         netstat.XamppOnly = true;
@@ -253,18 +239,32 @@ public partial class MainWindow
                     return (window, false);
                 }
 
-            case "versions" or "versions-mariadb" or "versions-tools" or "versions-installing" or "versions-switched":
+            case "versions" or "versions-mariadb" or "versions-tools" or "versions-nginx" or "versions-installing"
+                or "versions-switched":
                 {
-                    var versions = new UpdatesViewModel(viewModel);
-                    var window = new UpdatesWindow { DataContext = versions };
-                    await ShowAsync(window);
+                    (UpdatesViewModel versions, Window? window) = await OpenToolAsync(
+                        "versions", () => new UpdatesViewModel(viewModel), tool => new UpdatesWindow { DataContext = tool });
+                    void Scroll(string section)
+                    {
+                        if (window is UpdatesWindow versionsWindow)
+                        {
+                            versionsWindow.ScrollToSection(section);
+                        }
+                        else
+                        {
+                            (_shell?.Page as UpdatesView)?.ScrollToSection(section);
+                        }
+                    }
                     switch (scene)
                     {
                         case "versions-mariadb":
-                            window.ScrollToSection("mariadb");
+                            Scroll("mariadb");
                             break;
                         case "versions-tools":
-                            window.ScrollToSection("tools");
+                            Scroll("tools");
+                            break;
+                        case "versions-nginx":
+                            Scroll("nginx");
                             break;
                         case "versions-installing":
                             // Played on the mock machine: the bar runs for the newest branch, nothing is installed.
@@ -283,16 +283,20 @@ public partial class MainWindow
                 }
 
             case "extras":
-                return (await ShowAsync(new ExtrasWindow { DataContext = new ExtrasViewModel(viewModel) }), false);
+                return ((await OpenToolAsync(
+                    "extras", () => new ExtrasViewModel(viewModel), tool => new ExtrasWindow { DataContext = tool })).Window, false);
 
             case "doctor":
-                return (await ShowAsync(new DoctorWindow { DataContext = new DoctorViewModel(viewModel) }), false);
+                return ((await OpenToolAsync(
+                    "doctor", () => new DoctorViewModel(viewModel), tool => new DoctorWindow { DataContext = tool })).Window, false);
 
             case "sites" or "sites-untrusted" or "sites-empty":
-                return (await ShowAsync(new SitesWindow { DataContext = new SitesViewModel(viewModel) }), false);
+                return ((await OpenToolAsync(
+                    "sites", () => new SitesViewModel(viewModel), tool => new SitesWindow { DataContext = tool })).Window, false);
 
             case "cms" or "cms-empty":
-                return (await ShowAsync(new CmsWindow { DataContext = new CmsViewModel(viewModel) }), false);
+                return ((await OpenToolAsync(
+                    "cms", () => new CmsViewModel(viewModel), tool => new CmsWindow { DataContext = tool })).Window, false);
 
             case "wordpress" or "wordpress-versions" or "wordpress-installing" or "wordpress-done" or "joomla"
                 or "joomla-done":
@@ -323,12 +327,13 @@ public partial class MainWindow
                 }
 
             case "php" or "php-no-xdebug" or "php-xdebug-update":
-                return (await ShowAsync(new PhpSettingsWindow { DataContext = new PhpSettingsViewModel(viewModel) }), false);
+                return ((await OpenToolAsync(
+                    "php", () => new PhpSettingsViewModel(viewModel), tool => new PhpSettingsWindow { DataContext = tool })).Window, false);
 
             case "databases" or "databases-stopped" or "databases-drop":
                 {
-                    var databases = new DatabasesViewModel(viewModel);
-                    Window window = await ShowAsync(new DatabasesWindow { DataContext = databases });
+                    (DatabasesViewModel databases, Window? window) = await OpenToolAsync(
+                        "databases", () => new DatabasesViewModel(viewModel), tool => new DatabasesWindow { DataContext = tool });
                     // "shop" has a dump from this morning, so the detail pane shows every field.
                     string chosen = scene == "databases-drop" ? "blog_wp" : "shop";
                     if (databases.Databases.FirstOrDefault(database => database.Name == chosen) is { } row)
@@ -346,8 +351,8 @@ public partial class MainWindow
 
             case "logs" or "logs-filter" or "logs-php":
                 {
-                    var logs = new LogViewerViewModel(viewModel);
-                    Window window = await ShowAsync(new LogViewerWindow { DataContext = logs });
+                    (LogViewerViewModel logs, Window? window) = await OpenToolAsync(
+                        "logs", () => new LogViewerViewModel(viewModel), tool => new LogViewerWindow { DataContext = tool });
                     if (scene == "logs-filter")
                     {
                         logs.Filter = "error";
@@ -420,6 +425,34 @@ public partial class MainWindow
         }
     }
 
+    /// <summary>
+    /// Opens a tool the way the layout does: as a page of the main window in Modern, in its own window in Classic.
+    /// </summary>
+    /// <typeparam name="TViewModel">The tool's view-model class.</typeparam>
+    /// <param name="page">The tool's page name in the Modern layout.</param>
+    /// <param name="create">Makes the view-model, for the window.</param>
+    /// <param name="createWindow">Makes the tool's window around a view-model.</param>
+    /// <returns>The tool's view-model, and its window; the window is null when the tool is a page.</returns>
+    private async Task<(TViewModel ViewModel, Window? Window)> OpenToolAsync<TViewModel>(
+        string page,
+        Func<TViewModel> create,
+        Func<TViewModel, Window> createWindow)
+        where TViewModel : class
+    {
+        if (_shell is { } shell)
+        {
+            await shell.NavigateAsync(page);
+            await Settle(1200);
+            if (shell.Page?.DataContext is TViewModel shown)
+            {
+                return (shown, null);
+            }
+        }
+
+        TViewModel viewModel = create();
+        return (viewModel, await ShowAsync(createWindow(viewModel)));
+    }
+
     /// <summary>Opens a window over the main one and waits for it to load.</summary>
     /// <param name="window">The window to show.</param>
     /// <returns>The same window, shown and settled.</returns>
@@ -460,7 +493,7 @@ public partial class MainWindow
 
     // ------------------------------------------------------------------ capture
 
-    /// <summary>Writes the scene to a PNG, captured off the screen with its title bar.</summary>
+    /// <summary>Writes the scene to a PNG, captured off the screen: the window as the panel draws it.</summary>
     /// <param name="shotFile">The PNG to write; missing folders are created.</param>
     /// <param name="dialog">The scene's window or dialog; null captures the main window.</param>
     /// <param name="isOverMain">True captures the main window with the dialog on it; false the dialog alone.</param>
@@ -483,15 +516,15 @@ public partial class MainWindow
         ScreenCapture.RECT area;
         if (dialogHandle == IntPtr.Zero)
         {
-            area = ScreenCapture.FrameOf(mainHandle);
+            area = ScreenCapture.ContentOf(mainHandle);
         }
         else if (isOverMain)
         {
-            area = ScreenCapture.Union(ScreenCapture.FrameOf(mainHandle), ScreenCapture.FrameOf(dialogHandle));
+            area = ScreenCapture.Union(ScreenCapture.ContentOf(mainHandle), ScreenCapture.ContentOf(dialogHandle));
         }
         else
         {
-            area = ScreenCapture.FrameOf(dialogHandle);
+            area = ScreenCapture.ContentOf(dialogHandle);
         }
 
         using WriteableBitmap bitmap = ScreenCapture.Grab(area);
@@ -512,6 +545,17 @@ public partial class MainWindow
     [SupportedOSPlatform("windows")]
     private static class ScreenCapture
     {
+        /// <summary>A point in screen or client pixels, laid out as the Windows API expects.</summary>
+        [StructLayout(LayoutKind.Sequential)]
+        public struct POINT
+        {
+            /// <summary>Pixels from the left.</summary>
+            public int X;
+
+            /// <summary>Pixels from the top.</summary>
+            public int Y;
+        }
+
         /// <summary>A Win32 rectangle: left, top, right and bottom edges in screen pixels, right and bottom exclusive.</summary>
         [StructLayout(LayoutKind.Sequential)]
         public struct RECT
@@ -536,6 +580,12 @@ public partial class MainWindow
 
         [DllImport("user32.dll")]
         private static extern bool GetWindowRect(IntPtr hwnd, out RECT rect);
+
+        [DllImport("user32.dll")]
+        private static extern bool GetClientRect(IntPtr hwnd, out RECT rect);
+
+        [DllImport("user32.dll")]
+        private static extern bool ClientToScreen(IntPtr hwnd, ref POINT point);
 
         [DllImport("user32.dll")]
         private static extern IntPtr GetDC(IntPtr hwnd);
@@ -572,6 +622,31 @@ public partial class MainWindow
                 GetWindowRect(hwnd, out rect);
             }
             return rect;
+        }
+
+        /// <summary>
+        /// The area the panel draws in, in screen pixels. The panel draws its own title bar, so this is the whole
+        /// window as it looks; the frame Windows reports is a few pixels wider (the resize border), which would
+        /// put a rim of whatever is behind the window into the picture.
+        /// </summary>
+        /// <param name="hwnd">The native window handle.</param>
+        /// <returns>The client area on the screen; the frame when Windows does not give it.</returns>
+        public static RECT ContentOf(IntPtr hwnd)
+        {
+            var corner = new POINT();
+            if (!GetClientRect(hwnd, out RECT client) || !ClientToScreen(hwnd, ref corner)
+                || client.Right <= 0 || client.Bottom <= 0)
+            {
+                return FrameOf(hwnd);
+            }
+
+            return new RECT
+            {
+                Left = corner.X,
+                Top = corner.Y,
+                Right = corner.X + client.Right,
+                Bottom = corner.Y + client.Bottom,
+            };
         }
 
         /// <summary>The smallest rectangle holding both.</summary>

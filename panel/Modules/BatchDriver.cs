@@ -154,38 +154,49 @@ public sealed class TomcatDriver(string root, AppSettings settings) : BatchDrive
 public static class ModuleCatalog
 {
     /// <summary>Display names in panel order; the auto-start settings and user files are keyed by them.</summary>
-    public static readonly string[] Names = ["Apache", "MySQL", "FileZilla", "Mercury", "Tomcat", "Mailpit"];
+    public static readonly string[] Names =
+        ["Apache", NginxDriver.Name, "MySQL", "FileZilla", "Mercury", "Tomcat", "Mailpit"];
 
     /// <summary>Builds one driver per module, in the order of <see cref="Names"/>.</summary>
     /// <param name="root">The XAMPP installation folder.</param>
     /// <param name="settings">The panel's live settings, shared by every driver.</param>
-    /// <returns>A new driver for each module, whether or not it is installed.</returns>
-    public static IReadOnlyList<ModuleDriver> Create(string root, AppSettings settings) =>
-    [
-        new ApacheDriver(root, settings),
-        new MySqlDriver(root, settings),
-        CreateFileZilla(root, settings),
-        new BatchDriver(root, settings, "Mercury", "MercuryMail", ["mercury"],
-            "mercury_start.bat", "mercury_stop.bat", @"MercuryMail\mercury.exe")
-        {
-            Ports = services => services.ParsedMercuryPorts,
-            Configs = [("MERCURY.INI", @"MercuryMail\MERCURY.INI")],
-            Logs = [(Loc.T("Module.BrowseFolder", @"MercuryMail\LOGS"), @"MercuryMail\LOGS")],
-        },
-        new TomcatDriver(root, settings)
-        {
-            AdminTarget = "http://localhost:8080/",
-            Ports = services => [services.TomcatPort, services.TomcatShutdownPort, services.TomcatAjpPort],
-            Configs =
-            [
-                ("server.xml", @"tomcat\conf\server.xml"),
-                ("tomcat-users.xml", @"tomcat\conf\tomcat-users.xml"),
-                ("web.xml", @"tomcat\conf\web.xml"),
-            ],
-            Logs = [(Loc.T("Module.BrowseFolder", @"tomcat\logs"), @"tomcat\logs")],
-        },
-        new MailpitDriver(root, settings),
-    ];
+    /// <returns>A new driver for each module, installed or not, without the ones hidden under Config.</returns>
+    public static IReadOnlyList<ModuleDriver> Create(string root, AppSettings settings)
+    {
+        List<ModuleDriver> drivers =
+        [
+            new ApacheDriver(root, settings),
+            new MySqlDriver(root, settings),
+            CreateFileZilla(root, settings),
+            new BatchDriver(root, settings, "Mercury", "MercuryMail", ["mercury"],
+                "mercury_start.bat", "mercury_stop.bat", @"MercuryMail\mercury.exe")
+            {
+                Ports = services => services.ParsedMercuryPorts,
+                Configs = [("MERCURY.INI", @"MercuryMail\MERCURY.INI")],
+                Logs = [(Loc.T("Module.BrowseFolder", @"MercuryMail\LOGS"), @"MercuryMail\LOGS")],
+            },
+            new TomcatDriver(root, settings)
+            {
+                AdminTarget = "http://localhost:8080/",
+                Ports = services => [services.TomcatPort, services.TomcatShutdownPort, services.TomcatAjpPort],
+                Configs =
+                [
+                    ("server.xml", @"tomcat\conf\server.xml"),
+                    ("tomcat-users.xml", @"tomcat\conf\tomcat-users.xml"),
+                    ("web.xml", @"tomcat\conf\web.xml"),
+                ],
+                Logs = [(Loc.T("Module.BrowseFolder", @"tomcat\logs"), @"tomcat\logs")],
+            },
+            new MailpitDriver(root, settings),
+        ];
+
+        // nginx is not part of XAMPP; until the Versions tool has installed it, its row offers Install.
+        drivers.Insert(1, new NginxDriver(root, settings));
+
+        // Modules the user never uses can be left out of the list (Config > Modules to hide).
+        drivers.RemoveAll(driver => settings.IsHidden(driver.DisplayName));
+        return drivers;
+    }
 
     /// <summary>
     /// The FileZilla row: FileZilla Server 1.x when it is installed (it replaces XAMPP's copy), otherwise XAMPP's

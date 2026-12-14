@@ -5,7 +5,7 @@
         x:Class="XamppControl.Views.ExtrasWindow"
         x:DataType="vm:ExtrasViewModel"
         Title="{DynamicResource Extras.Title}"
-        Width="720" Height="460" MinWidth="560" MinHeight="400"
+        Width="760" Height="720" MinWidth="560" MinHeight="420"
         WindowStartupLocation="CenterOwner">
 
     <!-- The window only frames the view; the Modern layout shows the same view as a page -->

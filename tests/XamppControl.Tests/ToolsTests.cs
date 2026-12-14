@@ -387,10 +387,11 @@ public sealed class ToolsTests : IDisposable
     [InlineData("Modern", AppLayout.Modern)]
     [InlineData("modern", AppLayout.Modern)]
     [InlineData("Classic", AppLayout.Classic)]
-    [InlineData("Sidebar", AppLayout.Classic)]
-    [InlineData("", AppLayout.Classic)]
-    [InlineData(null, AppLayout.Classic)]
-    public void AppLayout_Normalize_KnowsModernAndFallsBackToClassic(string? stored, string expected) =>
+    [InlineData("classic", AppLayout.Classic)]
+    [InlineData("Sidebar", AppLayout.Modern)]
+    [InlineData("", AppLayout.Modern)]
+    [InlineData(null, AppLayout.Modern)]
+    public void AppLayout_Normalize_KnowsClassicAndFallsBackToModern(string? stored, string expected) =>
         Assert.Equal(expected, AppLayout.Normalize(stored));
 
     [Fact]
