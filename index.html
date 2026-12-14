@@ -4,101 +4,136 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>The control panel XAMPP should have shipped with · Modern XAMPP Control Panel</title>
-<meta name="description" content="A free, open-source replacement for the XAMPP Control Panel on Windows: clean MySQL shutdowns, a Doctor that repairs &quot;MySQL shutdown unexpectedly&quot;, PHP and MariaDB versions side by side, HTTPS local sites and WordPress in one step.">
+<meta name="description" content="A free, open-source replacement for the XAMPP Control Panel on Windows: clean MySQL shutdowns, a Doctor that repairs &quot;MySQL shutdown unexpectedly&quot;, PHP and MariaDB versions side by side, nginx, HTTPS local sites and WordPress in one step.">
 <link rel="canonical" href="https://clearanceclarence-software.github.io/Modern-XAMPP-Control-Panel/">
 <meta property="og:type" content="website">
 <meta property="og:title" content="The control panel XAMPP should have shipped with · Modern XAMPP Control Panel">
-<meta property="og:description" content="A free, open-source replacement for the XAMPP Control Panel on Windows: clean MySQL shutdowns, a Doctor that repairs &quot;MySQL shutdown unexpectedly&quot;, PHP and MariaDB versions side by side, HTTPS local sites and WordPress in one step.">
+<meta property="og:description" content="A free, open-source replacement for the XAMPP Control Panel on Windows: clean MySQL shutdowns, a Doctor that repairs &quot;MySQL shutdown unexpectedly&quot;, PHP and MariaDB versions side by side, nginx, HTTPS local sites and WordPress in one step.">
 <meta property="og:url" content="https://clearanceclarence-software.github.io/Modern-XAMPP-Control-Panel/">
 <meta property="og:image" content="https://clearanceclarence-software.github.io/Modern-XAMPP-Control-Panel/assets/img/social-preview.png">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="theme-color" content="#0B0C0E">
+<meta name="theme-color" content="#FFFFFF" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#1B1D21" media="(prefers-color-scheme: dark)">
 <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
-<link rel="preload" href="assets/fonts/bricolage-grotesque.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="assets/css/site.css">
+<link rel="preload" href="assets/fonts/inter.woff2" as="font" type="font/woff2" crossorigin>
+<script>
+// The theme is set before the page is drawn: the visitor's own choice, or what their system asks for.
+(function () {
+  var theme = null;
+  try { theme = localStorage.getItem("theme"); } catch (error) { }
+  if (theme !== "light" && theme !== "dark") {
+    theme = window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+  }
+  document.documentElement.setAttribute("data-theme", theme);
+})();
+</script>
+<link rel="stylesheet" href="assets/css/site.css?v=d7dbeb1d0a">
 </head>
 <body>
 <a class="skip" href="#main">Skip to the content</a>
 <header class="bar">
-  <div class="wrap">
-    <a class="brand" href=""><img src="assets/img/app.svg" alt="" width="30" height="30">Modern XAMPP Control Panel</a>
-    <button class="menu" type="button" aria-expanded="false" aria-controls="nav">Menu</button>
-    <nav class="nav" id="nav" aria-label="Main">
-      <a href="features/">Features</a>
-      <a href="compare/">Compare</a>
-      <a href="guides/">Guides</a>
-      <a href="docs/">Docs</a>
-      <a href="changelog/">Changelog</a>
-    </nav>
-    <a class="btn go small" href="download/">Download</a>
-  </div>
+  <button class="menu" type="button" aria-expanded="false" aria-controls="nav" aria-label="Menu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+  <a class="brand" href=""><img src="assets/img/app.svg" alt="" width="22" height="22"><span>Modern <i>XAMPP</i> Control Panel</span></a>
+  <a class="ver" href="changelog/" data-latest="version">1.2.0</a>
+  <span class="grow"></span>
+  <a class="tool hide-small" href="https://github.com/ClearanceClarence-Software/Modern-XAMPP-Control-Panel">GitHub</a>
+  <button class="tool theme" type="button" aria-label="Switch between the light and the dark theme"><svg class="moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4 8 8 0 1 0 20 14.5z"/></svg><svg class="sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg><span class="dark-word">Dark</span><span class="light-word">Light</span></button>
+  <a class="btn go small" href="download/">Download</a>
 </header>
-<main id="main">
+<div class="shell">
+  <nav class="nav" id="nav" aria-label="Main">
+    <h6>The panel</h6>
+    <a href="" aria-current="page"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="6" rx="2"/><rect x="3" y="14" width="18" height="6" rx="2"/><path d="M7 7h.01M7 17h.01"/></svg>Overview</a>
+    <a href="features/"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6h11M9 12h11M9 18h11M4 6l1 1 2-2M4 12l1 1 2-2M4 18l1 1 2-2"/></svg>Features</a>
+    <a href="compare/"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="7" height="16" rx="2"/><rect x="14" y="4" width="7" height="16" rx="2"/></svg>Compare</a>
+    <a href="changelog/"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>Changelog<em data-latest="version">1.2.0</em></a>
+    <a href="download/"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11M7 11l5 5 5-5M5 20h14"/></svg>Download</a>
+    <h6>Help</h6>
+    <a href="guides/"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2zM4 21V5M9 8h6"/></svg>Guides</a>
+    <a href="docs/"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h8l5 5v13H6zM14 3v5h5M9 13h7M9 17h7"/></svg>Reference</a>
+    <a href="https://github.com/ClearanceClarence-Software/Modern-XAMPP-Control-Panel/issues"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 8v5M12 16.5h.01"/></svg>Report a problem</a>
+    <a class="only-small" href="https://github.com/ClearanceClarence-Software/Modern-XAMPP-Control-Panel"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 6l-6 6 6 6M16 6l6 6-6 6"/></svg>Source on GitHub</a>
+    <div class="side-get">
+      <b>Version <span data-latest="version">1.2.0</span></b>
+      <small>Windows 10 and 11, 64-bit<br>Free and open source</small>
+      <a class="btn go" href="download/">Download</a>
+    </div>
+  </nav>
+  <div class="page">
+    <main id="main">
 <!-- title: The control panel XAMPP should have shipped with -->
-<!-- description: A free, open-source replacement for the XAMPP Control Panel on Windows: clean MySQL shutdowns, a Doctor that repairs "MySQL shutdown unexpectedly", PHP and MariaDB versions side by side, HTTPS local sites and WordPress in one step. -->
+<!-- description: A free, open-source replacement for the XAMPP Control Panel on Windows: clean MySQL shutdowns, a Doctor that repairs "MySQL shutdown unexpectedly", PHP and MariaDB versions side by side, nginx, HTTPS local sites and WordPress in one step. -->
 <!-- nav: home -->
-<section class="hero">
-  <div class="glow" aria-hidden="true"></div>
-  <div class="wrap">
-    <a class="pill" href="changelog/"><b>1.1</b><span>A PHP version per site, and PHP 5.6 for old ones</span><i>What's new →</i></a>
-    <h1>The control panel XAMPP should have <em>shipped with.</em></h1>
-    <p class="lede">It runs your servers without corrupting a database, says in plain words why something won't start, repairs it when it can, and sets up a WordPress site with HTTPS from nothing but a name.</p>
+<div class="top">
+  <h1>Overview</h1>
+  <p class="lede">An unofficial replacement for the XAMPP Control Panel, for the XAMPP you already have.</p>
+</div>
+
+<section class="card hero">
+  <div class="words">
+    <h2>The control panel <i>XAMPP</i> should have shipped with.</h2>
+    <p>It runs your servers without corrupting a database, says in plain words why something won't start, repairs it when it can, and sets up a WordPress site with HTTPS from nothing but a name.</p>
     <div class="cta">
-      <a class="btn go" href="download/">Download for Windows <small data-latest="label"></small></a>
-      <a class="btn line" href="https://github.com/ClearanceClarence-Software/Modern-XAMPP-Control-Panel">Source on GitHub</a>
+      <a class="btn go" href="download/">Download for Windows</a>
+      <a class="btn line" href="features/">See the features</a>
     </div>
-    <p class="under">Free · open source (MIT) · one signed .exe · no installer</p>
-    <div class="stage">
-      <div class="shot" data-scene="main"><img src="assets/screenshots/main-light.png" alt="The main window: Apache, MySQL and Mailpit running, with the log underneath" width="1564" height="1247"></div>
-      <div class="boot" aria-hidden="true">
-        <div><span class="t">09:17:49</span><span class="s">[Apache]</span>Attempting to start Apache app...</div>
-        <div><span class="t">09:17:50</span><span class="s">[Apache]</span><span class="ok">Status change detected: running (PID: 21704)</span></div>
-        <div><span class="t">09:17:53</span><span class="s">[mysql]</span><span class="ok">Status change detected: running (PID: 30140)</span></div>
-        <div><span class="t">09:18:12</span><span class="s">[update]</span><span class="ok">An update for PHP 8.5 is available: 8.5.13</span></div>
-      </div>
-    </div>
+    <p class="chips"><span>v<span data-latest="version">1.2.0</span></span><span>code-signed</span><span>open source (MIT)</span><span>one .exe, no installer</span></p>
+  </div>
+  <div class="shot" data-scene="modern"><img src="assets/screenshots/modern-light.png" alt="The Modern layout: a sidebar with the tools, and the modules as rows with a switch"></div>
+</section>
+
+<section id="features">
+  <div class="head">
+    <h2>What it does</h2>
+    <p>Listed the way the panel lists its modules. Each row opens its part of the features page.</p>
+  </div>
+  <p class="label">Feature</p>
+  <div class="mods">
+  <a class="mod card" href="features/#safe-servers"><i class="sw on" aria-hidden="true"></i><span class="st">Included</span><span class="nm"><b>Safe servers</b><small>Clean starts and stops</small></span><span class="tx">MySQL is asked to shut down and given time to finish, Apache's config is tested before a start, and a taken port is named with its fix.</span><span class="tool">Read more</span></a>
+  <a class="mod card" href="features/#doctor-and-repair"><i class="sw on" aria-hidden="true"></i><span class="st">Included</span><span class="nm"><b>Doctor</b><small>Checks and one-click repairs</small></span><span class="tx">Finds port conflicts, damaged MySQL data, an untrusted certificate and risky defaults, with the fix beside each finding.</span><span class="tool">Read more</span></a>
+  <a class="mod card" href="features/#development-tools"><i class="sw on" aria-hidden="true"></i><span class="st">Included</span><span class="nm"><b>Sites</b><small>Local domains with HTTPS</small></span><span class="tx"><code>shop.test</code> instead of <code>localhost/shop</code>, with a certificate Windows trusts and a PHP version per site, from 5.6 to the newest.</span><span class="tool">Read more</span></a>
+  <a class="mod card" href="features/#versions"><i class="sw on" aria-hidden="true"></i><span class="st">Included</span><span class="nm"><b>Versions</b><small>PHP, MariaDB, nginx, Mailpit</small></span><span class="tx">Install versions side by side from the official builds, switch in seconds, update with one button, and roll back.</span><span class="tool">Read more</span></a>
+  <a class="mod card" href="features/#development-tools"><i class="sw on" aria-hidden="true"></i><span class="st">Included</span><span class="nm"><b>Extras</b><small>Tools and PHP extensions</small></span><span class="tx">Composer, WP-CLI, Node.js, Cloudflare Tunnel, Imagick, APCu and Redis, installed and removed with one button.</span><span class="tool">Read more</span></a>
+  <a class="mod card" href="features/#development-tools"><i class="sw on" aria-hidden="true"></i><span class="st">Included</span><span class="nm"><b>Databases and logs</b><small>See what is going on</small></span><span class="tx">Sizes, export, import and drop for every database, and every server log in one window with its errors counted.</span><span class="tool">Read more</span></a>
+  <a class="mod card" href="features/#the-panel"><i class="sw on" aria-hidden="true"></i><span class="st">Included</span><span class="nm"><b>Two layouts</b><small>Classic and Modern</small></span><span class="tx">The module table you know, or a sidebar with every tool as a page. Light and dark in both; this website is laid out like Modern.</span><span class="tool">Read more</span></a>
   </div>
 </section>
 
-<div class="facts">
-  <div><b>1 file</b><span>a signed .exe next to your XAMPP</span></div>
-  <div><b>0 hard kills</b><span>MySQL is shut down, not ended</span></div>
-  <div><b>1 Doctor</b><span>finds what is wrong and repairs it</span></div>
-  <div><b>https://*.test</b><span>local sites with a real padlock</span></div>
-</div>
-
-<section id="why">
-  <div class="wrap">
-    <div class="head rise">
-      <p class="logline"><span class="s">[diff]</span><span>xampp-control.exe → XamppControl.exe</span></p>
-      <h2>Same rows. Different answers.</h2>
-      <p class="lede">Nothing to relearn. The buttons are where they were; what changes is what happens when you press them.</p>
+<section class="two">
+  <div class="card logcard">
+    <header><b>New in 1.2</b><a href="changelog/">Full changelog →</a></header>
+    <div class="log">
+      <div><span class="t">1.2.0</span><span class="s">[nginx]</span>A second web server beside Apache, serving the same sites</div>
+      <div><span class="t">1.2.0</span><span class="s">[extras]</span>Imagick, APCu, Redis and Cloudflare Tunnel, with Remove</div>
+      <div><span class="t">1.2.0</span><span class="s">[php]</span>PHP info in the panel's style, with a search</div>
+      <div><span class="t">1.2.0</span><span class="s">[main]</span>Hide modules you never use; PowerShell terminals</div>
+      <div><span class="t">1.2.0</span><span class="s">[main]</span>Remember the choice when quitting</div>
+      <div><span class="t">1.1.0</span><span class="s">[sites]</span>A PHP version per site, and PHP 5.6 and 7 for old ones</div>
+      <div><span class="t">1.1.0</span><span class="s">[main]</span><span class="ok">The panel's own title bars, and German</span></div>
     </div>
-    <div class="diff rise">
-      <div class="row"><p class="what">When you…</p><p class="old">The stock panel</p><p class="new">This panel</p></div>
-      <div class="row"><p class="what">Stop MySQL</p><p class="old">ends the process</p><p class="new">asks MariaDB to shut down and waits, so InnoDB finishes writing</p></div>
-      <div class="row"><p class="what">Get "MySQL shutdown unexpectedly"</p><p class="old">search a forum</p><p class="new">Doctor says why and repairs the data in two guarded steps, keeping your databases</p></div>
-      <div class="row"><p class="what">Start a server that won't</p><p class="old">"shutdown unexpectedly"</p><p class="new">tests Apache's config first and names the broken line; otherwise shows the end of the error log</p></div>
-      <div class="row"><p class="what">Hit a taken port</p><p class="old">a generic warning</p><p class="new">names the program and PID, then offers to end it, stop IIS, or move the module</p></div>
-      <div class="row"><p class="what">Need another PHP</p><p class="old">reinstall XAMPP</p><p class="new">install, update, switch and roll back from the official builds</p></div>
-      <div class="row"><p class="what">Want https://myproject.test</p><p class="old">edit vhosts and hosts by hand</p><p class="new">one Apply: virtual host, hosts entry, and a certificate Windows trusts</p></div>
-      <div class="row"><p class="what">Start a WordPress site</p><p class="old">download, unzip, phpMyAdmin, config, installer</p><p class="new">a name and one button: files, database, user, config, install and address</p></div>
-      <div class="row"><p class="what">Send mail from PHP</p><p class="old">goes nowhere, or everywhere</p><p class="new">Mailpit catches every message at localhost:8025</p></div>
-      <div class="row"><p class="what">Do anything as admin</p><p class="old">a prompt per action</p><p class="new">one prompt per session</p></div>
-    </div>
-    <p class="more rise"><a href="compare/">The full comparison, including where the stock panel wins →</a></p>
+  </div>
+  <div class="card cmp">
+    <header><b>Next to the stock panel</b><a href="compare/">Full comparison →</a></header>
+    <table>
+      <tr><th></th><th>Stock</th><th>Modern</th></tr>
+      <tr><td>Stopping MySQL</td><td class="no">ends the process</td><td class="yes">clean shutdown</td></tr>
+      <tr><td>A PHP version per site</td><td class="no">no</td><td class="yes">yes</td></tr>
+      <tr><td>Local domains with HTTPS</td><td class="no">by hand</td><td class="yes">one Apply</td></tr>
+      <tr><td>Updates PHP and MariaDB</td><td class="no">no</td><td class="yes">yes</td></tr>
+      <tr><td>nginx</td><td class="no">no</td><td class="yes">yes</td></tr>
+      <tr><td>Light and dark</td><td class="no">one theme</td><td class="yes">both</td></tr>
+    </table>
   </div>
 </section>
 
 <section id="tour">
-  <div class="wrap">
-    <div class="head rise">
-      <p class="logline"><span class="s">[tour]</span><span>12 stops, every picture is the app itself</span></p>
-      <h2>What a day with it looks like.</h2>
-    </div>
-    <div class="tour">
+  <div class="head">
+    <h2>A tour</h2>
+    <p>Twelve stops. Every picture is the app itself.</p>
+  </div>
+<div class="tour">
 
-      <div class="stop rise">
+      <div class="stop">
         <div class="words">
           <p class="logline"><span class="t">09:17:55</span><span class="s">[main]</span><span class="ok">Layout: Modern</span></p>
           <h3>Two layouts, one panel</h3>
@@ -108,7 +143,7 @@
         <div class="frame" data-scene="modern"><img loading="lazy" src="assets/screenshots/modern-light.png" alt="The Modern layout: a sidebar with the tools, and the modules as rows with a switch"></div>
       </div>
 
-      <div class="stop rise">
+      <div class="stop">
         <div class="words">
           <p class="logline"><span class="t">09:19:03</span><span class="s">[mysql]</span><span class="er">Aria recovery failed</span></p>
           <h3>Doctor finds it, and fixes it</h3>
@@ -118,7 +153,7 @@
         <div class="frame" data-scene="doctor"><img loading="lazy" src="assets/screenshots/doctor-light.png" alt="The Doctor's report: a list of checks, one problem with a Repair button, one warning with a Trust button"></div>
       </div>
 
-      <div class="stop rise">
+      <div class="stop">
         <div class="words">
           <p class="logline"><span class="t">09:24:30</span><span class="s">[cms]</span><span class="ok">WordPress is installed at https://portfolio.test</span></p>
           <h3>A new WordPress site from a name</h3>
@@ -128,7 +163,7 @@
         <div class="frame tall" data-scene="wordpress"><img loading="lazy" src="assets/screenshots/wordpress-light.png" alt="The New site window with a name, the WordPress version and the database it will create"></div>
       </div>
 
-      <div class="stop rise">
+      <div class="stop">
         <div class="words">
           <p class="logline"><span class="t">09:18:12</span><span class="s">[update]</span><span class="ok">8.5.13 is available</span></p>
           <h3>It tells you when there is an update</h3>
@@ -138,7 +173,7 @@
         <div class="frame" data-scene="new-versions"><img loading="lazy" src="assets/screenshots/new-versions-light.png" alt="The main window with a count on the Versions button and an arrow next to Apache's version"></div>
       </div>
 
-      <div class="stop rise">
+      <div class="stop">
         <div class="words">
           <p class="logline"><span class="t">09:21:40</span><span class="s">[update]</span><span class="ok">PHP 8.5.13 is installed and active</span></p>
           <h3>Several PHP versions, side by side</h3>
@@ -148,7 +183,7 @@
         <div class="frame tall" data-scene="versions"><img loading="lazy" src="assets/screenshots/versions-light.png" alt="The Versions window listing the active PHP and four more installed versions"></div>
       </div>
 
-      <div class="stop rise">
+      <div class="stop">
         <div class="words">
           <p class="logline"><span class="t">09:30:02</span><span class="s">[Apache]</span><span class="er">Port 80 in use by System (PID 4)</span></p>
           <h3>Port conflicts, solved</h3>
@@ -158,7 +193,7 @@
         <div class="frame" data-scene="port-conflict"><img loading="lazy" src="assets/screenshots/port-conflict-light.png" alt="A dialog naming what holds ports 80 and 443 and offering to stop it or move Apache"></div>
       </div>
 
-      <div class="stop rise">
+      <div class="stop">
         <div class="words">
           <p class="logline"><span class="t">09:41:17</span><span class="s">[Apache]</span><span class="er">Syntax error on line 14 of httpd-vhosts.conf</span></p>
           <h3>Errors you can read</h3>
@@ -167,7 +202,7 @@
         <div class="frame" data-scene="config-error"><img loading="lazy" src="assets/screenshots/config-error-light.png" alt="The log naming a syntax error with its file and line number"></div>
       </div>
 
-      <div class="stop rise">
+      <div class="stop">
         <div class="words">
           <p class="logline"><span class="t">10:02:55</span><span class="s">[sites]</span><span class="ok">https://shop.test is ready</span></p>
           <h3>Local sites with HTTPS</h3>
@@ -177,7 +212,7 @@
         <div class="frame" data-scene="sites"><img loading="lazy" src="assets/screenshots/sites-light.png" alt="The Sites window with four local sites and their folders"></div>
       </div>
 
-      <div class="stop rise">
+      <div class="stop">
         <div class="words">
           <p class="logline"><span class="t">10:15:31</span><span class="s">[php]</span><span class="ok">Xdebug 3.5.3 installed, debug mode on</span></p>
           <h3>PHP settings and Xdebug</h3>
@@ -186,7 +221,7 @@
         <div class="frame" data-scene="php"><img loading="lazy" src="assets/screenshots/php-light.png" alt="The PHP window with common settings, extensions and Xdebug"></div>
       </div>
 
-      <div class="stop rise">
+      <div class="stop">
         <div class="words">
           <p class="logline"><span class="t">10:40:08</span><span class="s">[mysql]</span><span class="ok">Exported shop to shop_20261125-104008.sql</span></p>
           <h3>Databases at a glance</h3>
@@ -196,7 +231,7 @@
         <div class="frame" data-scene="databases"><img loading="lazy" src="assets/screenshots/databases-light.png" alt="The Databases window: five databases with size bars, and the chosen one with its details and actions"></div>
       </div>
 
-      <div class="stop rise">
+      <div class="stop">
         <div class="words">
           <p class="logline"><span class="t">10:52:19</span><span class="s">[apache]</span><span class="ok">error.log: 3 errors since yesterday</span></p>
           <h3>Logs in one place</h3>
@@ -206,7 +241,7 @@
         <div class="frame" data-scene="logs"><img loading="lazy" src="assets/screenshots/logs-light.png" alt="The Logs window: the log files with error counts, a timeline, and Apache's error log split into time, level and message"></div>
       </div>
 
-      <div class="stop rise">
+      <div class="stop">
         <div class="words">
           <p class="logline"><span class="t">11:03:44</span><span class="s">[netstat]</span><span>22 listening sockets</span></p>
           <h3>See what listens where</h3>
@@ -215,98 +250,65 @@
         <div class="frame" data-scene="netstat"><img loading="lazy" src="assets/screenshots/netstat-light.png" alt="The Netstat window: a list of programs with their ports, and the selected one's details"></div>
       </div>
 
-    </div>
-    <p style="margin:72px 0 0"><a class="btn line" href="features/">Every feature, in plain words →</a></p>
-  </div>
+</div>
+  <p class="more"><a class="btn line" href="features/">Every feature, in plain words →</a></p>
 </section>
 
 <section id="start">
-  <div class="wrap">
-    <div class="head rise">
-      <p class="logline"><span class="s">[main]</span><span>Initializing Control Panel</span></p>
-      <h2>Running in a minute.</h2>
-      <p class="lede">Needs Windows 10 or 11 (x64) and a XAMPP for Windows of any recent version. The original panel keeps working; use them side by side for as long as you like.</p>
-    </div>
-    <ol class="steps rise">
-      <li><b>Download the zip</b><p>One file, <code>XamppControl.exe</code>, signed and self-contained. No installer and no runtime to install.</p></li>
-      <li><b>Put it anywhere</b><p>Next to <code>xampp-control.exe</code> in <code>C:\xampp</code> is the obvious place, but any folder works.</p></li>
-      <li><b>Run it</b><p>It finds XAMPP in its own folder, the folder above, or <code>C:\xampp</code>, and asks if it is somewhere else.</p></li>
-    </ol>
+  <div class="head">
+    <h2>Running in a minute</h2>
+    <p>Needs Windows 10 or 11 (x64) and a XAMPP for Windows of any recent version. The original panel keeps working; use them side by side for as long as you like.</p>
   </div>
+  <ol class="steps">
+    <li class="card"><b>Download the zip</b><p>One file, <code>XamppControl.exe</code>, signed and self-contained. No installer and no runtime to install.</p></li>
+    <li class="card"><b>Put it anywhere</b><p>Next to <code>xampp-control.exe</code> in <code>C:\xampp</code> is the obvious place, but any folder works.</p></li>
+    <li class="card"><b>Run it</b><p>It finds XAMPP in its own folder, the folder above, or <code>C:\xampp</code>, and asks if it is somewhere else.</p></li>
+  </ol>
 </section>
 
 <section id="guides">
-  <div class="wrap">
-    <div class="head rise">
-      <p class="logline"><span class="s">[guides]</span><span class="er">the errors everyone searches for</span></p>
-      <h2>Stuck on one of these right now?</h2>
-      <p class="lede">These guides give the manual fix for the XAMPP you have today. No download needed.</p>
-    </div>
-    <div class="errors">
-      <a class="error rise" href="guides/mysql-shutdown-unexpectedly/"><code>Error: MySQL shutdown unexpectedly.<br>This may be due to a blocked port, missing dependencies…</code><b>MySQL shutdown unexpectedly</b><span>Read the real error, then repair the data files without losing your databases.</span></a>
-      <a class="error rise" href="guides/port-80-in-use/"><code>Port 80 in use by "Unable to open process" with PID 4!<br>Apache WILL NOT start without the configured ports free!</code><b>Port 80 in use by PID 4</b><span>Find what holds the port, stop it, or move Apache somewhere else.</span></a>
-      <a class="error rise" href="guides/change-php-version/"><code>Your Composer dependencies require a PHP version "&gt;= 8.4.0".<br>You are running 8.2.12.</code><b>Change the PHP version in XAMPP</b><span>Swap the PHP folder by hand without breaking Apache, php.ini or curl.</span></a>
-      <a class="error rise" href="guides/https-on-localhost/"><code>NET::ERR_CERT_AUTHORITY_INVALID<br>Your connection is not private</code><b>HTTPS for local sites</b><span>A real padlock on myproject.test: a local authority, a certificate, a virtual host.</span></a>
-    </div>
+  <div class="head">
+    <h2>Stuck on one of these right now?</h2>
+    <p>These guides give the manual fix for the XAMPP you have today. No download needed.</p>
+  </div>
+  <div class="errors">
+      <a class="error" href="guides/mysql-shutdown-unexpectedly/"><code>Error: MySQL shutdown unexpectedly.<br>This may be due to a blocked port, missing dependencies…</code><b>MySQL shutdown unexpectedly</b><span>Read the real error, then repair the data files without losing your databases.</span></a>
+      <a class="error" href="guides/port-80-in-use/"><code>Port 80 in use by "Unable to open process" with PID 4!<br>Apache WILL NOT start without the configured ports free!</code><b>Port 80 in use by PID 4</b><span>Find what holds the port, stop it, or move Apache somewhere else.</span></a>
+      <a class="error" href="guides/change-php-version/"><code>Your Composer dependencies require a PHP version "&gt;= 8.4.0".<br>You are running 8.2.12.</code><b>Change the PHP version in XAMPP</b><span>Swap the PHP folder by hand without breaking Apache, php.ini or curl.</span></a>
+      <a class="error" href="guides/https-on-localhost/"><code>NET::ERR_CERT_AUTHORITY_INVALID<br>Your connection is not private</code><b>HTTPS for local sites</b><span>A real padlock on myproject.test: a local authority, a certificate, a virtual host.</span></a>
   </div>
 </section>
 
 <section id="questions">
-  <div class="wrap">
-    <div class="head rise">
-      <p class="logline"><span class="s">[help]</span><span>asked before downloading</span></p>
-      <h2>Fair questions.</h2>
-    </div>
-    <div class="faq rise">
+  <div class="head">
+    <h2>Fair questions</h2>
+  </div>
+  <div class="faq card">
       <details><summary>Does it replace XAMPP?</summary><p>No. It replaces only the control panel, the window with the Start and Stop buttons. Apache, MariaDB, PHP and your projects stay exactly where they are, and the original <code>xampp-control.exe</code> keeps working next to it.</p></details>
-      <details><summary>Classic or Modern: which layout should I use?</summary><p>Whichever you like; both have every feature. Classic looks like the panel you know and opens each tool in a window. Modern has a sidebar and keeps everything in one window. Switch under Config › Layout at any time.</p></details>
+      <details><summary>Classic or Modern: which layout should I use?</summary><p>Whichever you like; both have every feature. Classic looks like the panel you know and opens each tool in a window. Modern has a sidebar and keeps everything in one window. One button in the title bar switches at any time.</p></details>
       <details><summary>Can two sites run on different PHP versions?</summary><p>Yes. Each site has a PHP choice in Sites: Default, which is the PHP XAMPP runs, or any other installed version, including PHP 5.6 and 7 for old projects. A site on its own version can be a little slower, because a separate process answers it, and the old versions get no security fixes, so keep them to local work.</p></details>
       <details><summary>Does it change anything in my XAMPP folder?</summary><p>Not until you ask. Starting and stopping changes nothing. Installing a PHP or MariaDB version, adding a site or moving a port edits the files that job needs, keeps a backup where that makes sense, and says in the log what it did.</p></details>
       <details><summary>Is it official?</summary><p>No. It is an unofficial, community project by CC Software, not affiliated with or endorsed by Apache Friends. The source is on GitHub under the MIT license.</p></details>
       <details><summary>Windows says "unrecognized app". Is that normal?</summary><p>For a small project, yes: SmartScreen warns about any program it has not seen many times yet. Releases are code-signed, and the reference shows how to check the signature. Choose <b>More info › Run anyway</b>.</p></details>
       <details><summary>Will my databases be safe during a MariaDB update?</summary><p>The new version starts with a copy of your databases, made after a full clean shutdown. The previous version keeps its own untouched copy, so switching back gives you the exact state from before the update.</p></details>
       <details><summary>Which languages does it speak?</summary><p>English, German, Norwegian Bokmål and Turkish are built in. A language is a single JSON file, so adding yours is a small pull request.</p></details>
-    </div>
   </div>
 </section>
 
-<section class="close on-night">
-  <div class="wrap">
-    <p class="logline"><span class="s">[main]</span><span class="ok">Control Panel Ready</span></p>
-    <h2>Keep XAMPP. Change the panel.</h2>
-    <p>One file next to the XAMPP you already have. If you don't like it, delete the file; nothing else was touched.</p>
-    <div class="cta"><a class="btn go" href="download/">Download for Windows <small data-latest="label"></small></a><a class="btn line" href="features/">See every feature</a></div>
-  </div>
+<section class="card getcard">
+  <img src="assets/img/app.svg" alt="" width="44" height="44">
+  <div><b>Modern XAMPP Control Panel <span data-latest="version">1.2.0</span></b>
+    <p>One file next to the XAMPP you already have. If you don't like it, delete the file; nothing else was touched.</p></div>
+  <div class="cta"><a class="btn line" href="features/">See every feature</a><a class="btn go" href="download/">Download</a></div>
 </section>
 
-</main>
-<footer class="foot">
-  <div class="wrap">
-    <div>
-      <a class="brand" href=""><img src="assets/img/app.svg" alt="" width="30" height="30">Modern XAMPP Control Panel</a>
+    </main>
+    <footer class="foot">
       <p>An unofficial, community project by CC Software. Not affiliated with or endorsed by Apache Friends. XAMPP is a trademark of Apache Friends.</p>
-    </div>
-    <div>
-      <h4>The panel</h4>
-      <a href="features/">Features</a>
-      <a href="compare/">Compare</a>
-      <a href="download/">Download</a>
-      <a href="changelog/">Changelog</a>
-    </div>
-    <div>
-      <h4>Help</h4>
-      <a href="guides/">Guides</a>
-      <a href="docs/">Reference</a>
-      <a href="https://github.com/ClearanceClarence-Software/Modern-XAMPP-Control-Panel/issues">Report a problem</a>
-    </div>
-    <div>
-      <h4>Source</h4>
-      <a href="https://github.com/ClearanceClarence-Software/Modern-XAMPP-Control-Panel">GitHub</a>
-      <a href="https://github.com/ClearanceClarence-Software/Modern-XAMPP-Control-Panel/blob/main/LICENSE">MIT license</a>
-      <a href="docs/translating/">Translate it</a>
-    </div>
+      <p><a href="https://github.com/ClearanceClarence-Software/Modern-XAMPP-Control-Panel">GitHub</a><a href="https://github.com/ClearanceClarence-Software/Modern-XAMPP-Control-Panel/blob/main/LICENSE">MIT license</a><a href="docs/translating/">Translate it</a><a href="docs/code-signing/">Code signing</a><a href="https://github.com/ClearanceClarence-Software/Modern-XAMPP-Control-Panel/issues">Report a problem</a></p>
+    </footer>
   </div>
-</footer>
-<script src="assets/js/site.js" defer></script>
+</div>
+<script src="assets/js/site.js?v=d7dbeb1d0a" defer></script>
 </body>
 </html>

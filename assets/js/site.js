@@ -2,13 +2,33 @@
 
 const REPOSITORY = "ClearanceClarence-Software/Modern-XAMPP-Control-Panel";
 
-// The menu button on narrow screens.
+// The menu button on narrow screens opens the sidebar; choosing a page closes it again.
 const menu = document.querySelector(".menu");
 const nav = document.querySelector(".nav");
 if (menu && nav) {
   menu.addEventListener("click", () => {
     const isOpen = nav.classList.toggle("open");
     menu.setAttribute("aria-expanded", String(isOpen));
+  });
+  nav.addEventListener("click", (event) => {
+    if (event.target.closest("a")) {
+      nav.classList.remove("open");
+      menu.setAttribute("aria-expanded", "false");
+    }
+  });
+}
+
+// The light / dark button, as in the panel's title bar. The choice is kept for the next visit.
+const themeButton = document.querySelector(".theme");
+if (themeButton) {
+  themeButton.addEventListener("click", () => {
+    const theme = document.documentElement.getAttribute("data-theme") === "dark" ? "light" : "dark";
+    document.documentElement.setAttribute("data-theme", theme);
+    try {
+      localStorage.setItem("theme", theme);
+    } catch {
+      // Storage can be refused (private window, blocked site data); the theme still changes for this page.
+    }
   });
 }
 
@@ -22,22 +42,6 @@ for (const image of document.querySelectorAll(".frame img, .shot img")) {
   } else {
     image.addEventListener("error", () => markMissing(image));
   }
-}
-
-// Sections arrive as they scroll into view.
-const rising = document.querySelectorAll(".rise");
-if ("IntersectionObserver" in window && rising.length > 0) {
-  const observer = new IntersectionObserver((entries) => {
-    for (const entry of entries) {
-      if (entry.isIntersecting) {
-        entry.target.classList.add("in");
-        observer.unobserve(entry.target);
-      }
-    }
-  }, { rootMargin: "0px 0px -8% 0px" });
-  rising.forEach((element) => observer.observe(element));
-} else {
-  rising.forEach((element) => element.classList.add("in"));
 }
 
 // Copy buttons: <button data-copy="text">.

@@ -12,28 +12,55 @@
 <meta property="og:url" content="https://clearanceclarence-software.github.io/Modern-XAMPP-Control-Panel/features/">
 <meta property="og:image" content="https://clearanceclarence-software.github.io/Modern-XAMPP-Control-Panel/assets/img/social-preview.png">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="theme-color" content="#0B0C0E">
+<meta name="theme-color" content="#FFFFFF" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#1B1D21" media="(prefers-color-scheme: dark)">
 <link rel="icon" href="../assets/img/favicon.svg" type="image/svg+xml">
-<link rel="preload" href="../assets/fonts/bricolage-grotesque.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="../assets/css/site.css">
+<link rel="preload" href="../assets/fonts/inter.woff2" as="font" type="font/woff2" crossorigin>
+<script>
+// The theme is set before the page is drawn: the visitor's own choice, or what their system asks for.
+(function () {
+  var theme = null;
+  try { theme = localStorage.getItem("theme"); } catch (error) { }
+  if (theme !== "light" && theme !== "dark") {
+    theme = window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+  }
+  document.documentElement.setAttribute("data-theme", theme);
+})();
+</script>
+<link rel="stylesheet" href="../assets/css/site.css?v=d7dbeb1d0a">
 </head>
 <body>
 <a class="skip" href="#main">Skip to the content</a>
 <header class="bar">
-  <div class="wrap">
-    <a class="brand" href="../"><img src="../assets/img/app.svg" alt="" width="30" height="30">Modern XAMPP Control Panel</a>
-    <button class="menu" type="button" aria-expanded="false" aria-controls="nav">Menu</button>
-    <nav class="nav" id="nav" aria-label="Main">
-      <a href="../features/" aria-current="page">Features</a>
-      <a href="../compare/">Compare</a>
-      <a href="../guides/">Guides</a>
-      <a href="../docs/">Docs</a>
-      <a href="../changelog/">Changelog</a>
-    </nav>
-    <a class="btn go small" href="../download/">Download</a>
-  </div>
+  <button class="menu" type="button" aria-expanded="false" aria-controls="nav" aria-label="Menu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+  <a class="brand" href="../"><img src="../assets/img/app.svg" alt="" width="22" height="22"><span>Modern <i>XAMPP</i> Control Panel</span></a>
+  <a class="ver" href="../changelog/" data-latest="version">1.2.0</a>
+  <span class="grow"></span>
+  <a class="tool hide-small" href="https://github.com/ClearanceClarence-Software/Modern-XAMPP-Control-Panel">GitHub</a>
+  <button class="tool theme" type="button" aria-label="Switch between the light and the dark theme"><svg class="moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4 8 8 0 1 0 20 14.5z"/></svg><svg class="sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg><span class="dark-word">Dark</span><span class="light-word">Light</span></button>
+  <a class="btn go small" href="../download/">Download</a>
 </header>
-<main id="main">
+<div class="shell">
+  <nav class="nav" id="nav" aria-label="Main">
+    <h6>The panel</h6>
+    <a href="../"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="6" rx="2"/><rect x="3" y="14" width="18" height="6" rx="2"/><path d="M7 7h.01M7 17h.01"/></svg>Overview</a>
+    <a href="../features/" aria-current="page"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6h11M9 12h11M9 18h11M4 6l1 1 2-2M4 12l1 1 2-2M4 18l1 1 2-2"/></svg>Features</a>
+    <a href="../compare/"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="7" height="16" rx="2"/><rect x="14" y="4" width="7" height="16" rx="2"/></svg>Compare</a>
+    <a href="../changelog/"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>Changelog<em data-latest="version">1.2.0</em></a>
+    <a href="../download/"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11M7 11l5 5 5-5M5 20h14"/></svg>Download</a>
+    <h6>Help</h6>
+    <a href="../guides/"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2zM4 21V5M9 8h6"/></svg>Guides</a>
+    <a href="../docs/"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h8l5 5v13H6zM14 3v5h5M9 13h7M9 17h7"/></svg>Reference</a>
+    <a href="https://github.com/ClearanceClarence-Software/Modern-XAMPP-Control-Panel/issues"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 8v5M12 16.5h.01"/></svg>Report a problem</a>
+    <a class="only-small" href="https://github.com/ClearanceClarence-Software/Modern-XAMPP-Control-Panel"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 6l-6 6 6 6M16 6l6 6-6 6"/></svg>Source on GitHub</a>
+    <div class="side-get">
+      <b>Version <span data-latest="version">1.2.0</span></b>
+      <small>Windows 10 and 11, 64-bit<br>Free and open source</small>
+      <a class="btn go" href="../download/">Download</a>
+    </div>
+  </nav>
+  <div class="page">
+    <main id="main">
 
 <div class="top"><div class="wrap">
   <p class="logline"><span class="s">[features]</span><span>everything the panel does</span></p>
@@ -44,56 +71,35 @@
 <div class="group" id="the-panel">
   <header><p class="logline"><span class="s">[the panel]</span><span>10 features</span></p>
     <h2>The panel</h2><p>The window you already know how to use, with the rough edges taken off, and a Modern layout beside it.</p></header>
-  <div class="cards"><div class="card rise"><b>Two layouts</b><p>Classic is the familiar module table (Service, PIDs, Ports, Start/Stop, Admin, Config, Logs) with the tools as windows. Modern (Config › Layout) has a sidebar, the tools as pages of one window, and a switch on every module. Both have every feature, and the layout button in the title bar switches between them with one click.</p></div><div class="card rise"><b>Its own title bars</b><p>Every window has a title bar in the theme's colors in place of Windows' own. The main window's holds the name, the version and the About, layout and theme buttons.</p></div><div class="card rise"><b>Your language</b><p>English, German, Norwegian Bokmål and Turkish are built in; Config › Language switches at once. Adding a language is one JSON file, see <a href="../docs/translating/">docs/translating.md</a>.</p></div><div class="card rise"><b>Light and dark themes</b><p>Follows Windows by default; the sun/moon button switches.</p></div><div class="card rise"><b>Tray icon</b><p>Shows what runs, starts and stops modules from its menu, keeps the panel out of the taskbar when minimized.</p></div><div class="card rise"><b>One admin prompt per session</b><p>Service actions and the hosts file reuse a single elevation.</p></div><div class="card rise"><b>Start all and Stop all</b><p>In the panel and in the tray menu. Start all starts the modules ticked as Autostart, or Apache and MySQL when none is.</p></div><div class="card rise"><b>Quit asks</b><p>Closing with Apache or MySQL running offers a clean stop or leaving them running.</p></div><div class="card rise"><b>Updates itself</b><p>The panel shows when a newer version exists; What's new lists every release since yours and installs the newest with one click (signed zip, checksum verified, the exe swapped on restart).</p></div><div class="card rise"><b>Crash reports</b><p>An unrecoverable error shows a window with the details and a button to open an issue; the report is also saved to <code>crash.log</code>.</p></div></div>
+  <div class="cards"><div class="card"><b>Two layouts</b><p>Classic is the familiar module table (Service, PIDs, Ports, Start/Stop, Admin, Config, Logs) with the tools as windows. Modern (Config › Layout) has a sidebar, the tools as pages of one window, and a switch on every module. Both have every feature, and the layout button in the title bar switches between them with one click.</p></div><div class="card"><b>Its own title bars</b><p>Every window has a title bar in the theme's colors in place of Windows' own. The main window's holds the name, the version and the About, layout and theme buttons.</p></div><div class="card"><b>Your language</b><p>English, German, Norwegian Bokmål and Turkish are built in; Config › Language switches at once. Adding a language is one JSON file, see <a href="../docs/translating/">docs/translating.md</a>.</p></div><div class="card"><b>Light and dark themes</b><p>Follows Windows by default; the sun/moon button switches.</p></div><div class="card"><b>Tray icon</b><p>Shows what runs, starts and stops modules from its menu, keeps the panel out of the taskbar when minimized.</p></div><div class="card"><b>One admin prompt per session</b><p>Service actions and the hosts file reuse a single elevation.</p></div><div class="card"><b>Start all and Stop all</b><p>In the panel and in the tray menu. Start all starts the modules ticked as Autostart, or Apache and MySQL when none is.</p></div><div class="card"><b>Quit asks</b><p>Closing with Apache or MySQL running offers a clean stop or leaving them running.</p></div><div class="card"><b>Updates itself</b><p>The panel shows when a newer version exists; What's new lists every release since yours and installs the newest with one click (signed zip, checksum verified, the exe swapped on restart).</p></div><div class="card"><b>Crash reports</b><p>An unrecoverable error shows a window with the details and a button to open an issue; the report is also saved to <code>crash.log</code>.</p></div></div>
 </div>
 <div class="group" id="safe-servers">
   <header><p class="logline"><span class="s">[safe servers]</span><span>5 features</span></p>
     <h2>Safe servers</h2><p>Starting and stopping without damage, and a reason whenever something refuses.</p></header>
-  <div class="cards"><div class="card rise"><b>Clean MySQL/MariaDB shutdown</b><p>Stop always tries <code>mariadb-admin shutdown</code> first. A hard kill is only offered as <strong>Force stop</strong> when that fails, and it tells you InnoDB will run crash recovery.</p></div><div class="card rise"><b>Startup failures explained</b><p><code>httpd -t</code> runs before Apache starts and names the broken line. If Apache or MySQL exits right after starting, the last lines of <code>error.log</code> or <code>mysql_error.log</code> appear in the panel.</p></div><div class="card rise"><b>Port conflicts found and fixed</b><p>Before a module starts, the panel names the program and PID holding each port. A dialog offers to end that program, stop IIS when Windows itself holds the port, or move Apache to 8080/4433 (MySQL to 3307) with the config files and settings updated.</p></div><div class="card rise"><b>Netstat</b><p>Every program that listens on a port, one entry each, with what its ports are for (Apache, MySQL, HTTP, Remote Desktop…), who can reach it, and a warning when a foreign program blocks a stopped module. Select one for its details and to open it in the browser, show its folder, copy, or end it. Search, or narrow to XAMPP's programs or the blocking ones.</p></div><div class="card rise"><b>Logs</b><p>Every server log in one side list, each with a count of its recent errors. The chosen log is followed live, like <code>tail -f</code>, with each line split into time, level and message, a filter, a "Problems" switch, and a timeline that shows when things went wrong and jumps there.</p></div></div>
+  <div class="cards"><div class="card"><b>Clean MySQL/MariaDB shutdown</b><p>Stop always tries <code>mariadb-admin shutdown</code> first. A hard kill is only offered as <strong>Force stop</strong> when that fails, and it tells you InnoDB will run crash recovery.</p></div><div class="card"><b>Startup failures explained</b><p><code>httpd -t</code> runs before Apache starts and names the broken line. If Apache or MySQL exits right after starting, the last lines of <code>error.log</code> or <code>mysql_error.log</code> appear in the panel.</p></div><div class="card"><b>Port conflicts found and fixed</b><p>Before a module starts, the panel names the program and PID holding each port. A dialog offers to end that program, stop IIS when Windows itself holds the port, or move Apache to 8080/4433 (MySQL to 3307) with the config files and settings updated.</p></div><div class="card"><b>Netstat</b><p>Every program that listens on a port, one entry each, with what its ports are for (Apache, MySQL, HTTP, Remote Desktop…), who can reach it, and a warning when a foreign program blocks a stopped module. Select one for its details and to open it in the browser, show its folder, copy, or end it. Search, or narrow to XAMPP's programs or the blocking ones.</p></div><div class="card"><b>Logs</b><p>Every server log in one side list, each with a count of its recent errors. The chosen log is followed live, like <code>tail -f</code>, with each line split into time, level and message, a filter, a "Problems" switch, and a timeline that shows when things went wrong and jumps there.</p></div></div>
 </div>
 <div class="group" id="doctor-and-repair">
   <header><p class="logline"><span class="s">[doctor and repair]</span><span>3 features</span></p>
     <h2>Doctor and repair</h2><p>One check of everything that usually goes wrong, with the fix beside each finding.</p></header>
-  <div class="cards"><div class="card rise"><b>Doctor</b><p>One check of everything the panel knows how to detect: the Visual C++ runtime, who holds Apache's and MySQL's ports, Apache's config syntax, MySQL's data, the hosts file, the HTTPS certificate, and each site's folder and PHP version. Each finding has its fix beside it where the panel has one. Nothing is changed until you press a fix.</p></div><div class="card rise"><b>MySQL repair</b><p>When MySQL "shut down unexpectedly" because its data is damaged, Doctor repairs it. The first step sets the Aria log files aside and keeps everything. If MySQL still doesn't start, the second step restores the system tables from XAMPP's <code>mysql\backup</code>, keeps all your databases, and sets root's password and the logins of your CMS sites again. Nothing is deleted: the old data folder is kept whole beside the new one.</p></div><div class="card rise"><b>Security suggestions</b><p>With the servers running, Doctor says when MySQL's root has no password and when MySQL or Apache answer other computers on the network. "Set a password…" makes one up, gives it to root, saves it in the panel and writes it to phpMyAdmin's config. "This PC only" binds MySQL to 127.0.0.1.</p></div></div>
+  <div class="cards"><div class="card"><b>Doctor</b><p>One check of everything the panel knows how to detect: the Visual C++ runtime, who holds Apache's and MySQL's ports, Apache's config syntax, MySQL's data, the hosts file, the HTTPS certificate, and each site's folder and PHP version. Each finding has its fix beside it where the panel has one. Nothing is changed until you press a fix.</p></div><div class="card"><b>MySQL repair</b><p>When MySQL "shut down unexpectedly" because its data is damaged, Doctor repairs it. The first step sets the Aria log files aside and keeps everything. If MySQL still doesn't start, the second step restores the system tables from XAMPP's <code>mysql\backup</code>, keeps all your databases, and sets root's password and the logins of your CMS sites again. Nothing is deleted: the old data folder is kept whole beside the new one.</p></div><div class="card"><b>Security suggestions</b><p>With the servers running, Doctor says when MySQL's root has no password and when MySQL or Apache answer other computers on the network. "Set a password…" makes one up, gives it to root, saves it in the panel and writes it to phpMyAdmin's config. "This PC only" binds MySQL to 127.0.0.1.</p></div></div>
 </div>
 <div class="group" id="development-tools">
-  <header><p class="logline"><span class="s">[development tools]</span><span>8 features</span></p>
+  <header><p class="logline"><span class="s">[development tools]</span><span>9 features</span></p>
     <h2>Development tools</h2><p>The jobs that used to mean editing config files by hand.</p></header>
-  <div class="cards"><div class="card rise"><b>Sites with HTTPS</b><p>Give each project its own address, such as <code>https://myproject.test</code>. Apply writes the virtual hosts to a marked block in <code>httpd-vhosts.conf</code>, tests the config, adds the names to the hosts file, issues a certificate from a local authority Windows trusts, and restarts Apache. <code>localhost</code> keeps serving <code>htdocs</code>. Each site has Editor and Terminal buttons.</p></div><div class="card rise"><b>PHP version per site</b><p>The PHP column in Sites keeps a site on Default (the PHP XAMPP runs) or gives it any other installed version. Apache starts a helper for each version in use and stops it again; the site's Terminal button puts that PHP first on the path. A site on its own version can be slower than on Default, and uses that version's own <code>php.ini</code>.</p></div><div class="card rise"><b>CMS sites in one go</b><p>CMS › New site takes a name and does the rest. For WordPress that is everything: it downloads the version you pick (latest, release candidate, beta, nightly or an older branch) in your language, creates the database and a user for that site only, writes <code>wp-config.php</code>, runs the installer and adds <code>https://name.test</code>. For Joomla and Drupal it does everything up to their own installer and hands you the database details. Every step is shown and a failed one is undone. The CMS list has the sites with their admin pages one click away, and deletes one completely (folder, database, user and address) after saving a copy of its database.</p></div><div class="card rise"><b>Extras</b><p>Composer, WP-CLI and Node.js (the newest LTS) installed into <code>tools\</code> in the XAMPP folder with one click each. The Terminal button on a site has them on its path, beside PHP and MySQL; Composer and WP-CLI run with whichever PHP is active. Windows' own PATH is not changed.</p></div><div class="card rise"><b>PHP settings</b><p>The values everyone changes (memory limit, upload size, time limits, display errors, time zone) and every extension in <code>php\ext</code> with a check box. The previous file is kept as <code>php.ini.bak</code>.</p></div><div class="card rise"><b>Xdebug with one button</b><p>Installs the build that matches your PHP (version, thread safety, compiler) from PECL, turns it on in debug mode on port 9003, and off again when you want speed.</p></div><div class="card rise"><b>Mail catcher</b><p>Installs <a href="https://github.com/axllent/mailpit">Mailpit</a> and points <code>mail()</code> at it. Every message shows at <code>http://localhost:8025</code> instead of leaving your computer.</p></div><div class="card rise"><b>Databases</b><p>A searchable list with sizes, and the chosen database beside it: tables, collation and its last export. Export to a timestamped <code>.sql</code> (routines, events and triggers included), import into a new or existing database, open it in phpMyAdmin, drop.</p></div></div>
+  <div class="cards"><div class="card"><b>Sites with HTTPS</b><p>Give each project its own address, such as <code>https://myproject.test</code>. Apply writes the virtual hosts to a marked block in <code>httpd-vhosts.conf</code>, tests the config, adds the names to the hosts file, issues a certificate from a local authority Windows trusts, and restarts Apache. <code>localhost</code> keeps serving <code>htdocs</code>. Each site has Editor and Terminal buttons.</p></div><div class="card"><b>PHP version per site</b><p>The PHP column in Sites keeps a site on Default (the PHP XAMPP runs) or gives it any other installed version. Apache starts a helper for each version in use and stops it again; the site's Terminal button puts that PHP first on the path. A site on its own version can be slower than on Default, and uses that version's own <code>php.ini</code>.</p></div><div class="card"><b>nginx beside Apache</b><p>Versions installs nginx as a second web server. It serves the same sites, with HTTPS and each site's PHP version, and the panel swaps the two with one question, since they share their ports. PHP runs through helper processes there, and nginx does not read <code>.htaccess</code> files.</p></div><div class="card"><b>CMS sites in one go</b><p>CMS › New site takes a name and does the rest. For WordPress that is everything: it downloads the version you pick (latest, release candidate, beta, nightly or an older branch) in your language, creates the database and a user for that site only, writes <code>wp-config.php</code>, runs the installer and adds <code>https://name.test</code>. For Joomla and Drupal it does everything up to their own installer and hands you the database details. Every step is shown and a failed one is undone. The CMS list has the sites with their admin pages one click away, and deletes one completely (folder, database, user and address) after saving a copy of its database.</p></div><div class="card"><b>Extras</b><p>Composer, WP-CLI and Node.js (the newest LTS) installed into <code>tools\</code> in the XAMPP folder with one click each. The Terminal button on a site has them on its path, beside PHP and MySQL; Composer and WP-CLI run with whichever PHP is active. Windows' own PATH is not changed.</p></div><div class="card"><b>PHP settings</b><p>The values everyone changes (memory limit, upload size, time limits, display errors, time zone) and every extension in <code>php\ext</code> with a check box. The previous file is kept as <code>php.ini.bak</code>.</p></div><div class="card"><b>Xdebug with one button</b><p>Installs the build that matches your PHP (version, thread safety, compiler) from PECL, turns it on in debug mode on port 9003, and off again when you want speed.</p></div><div class="card"><b>Mail catcher</b><p>Installs <a href="https://github.com/axllent/mailpit">Mailpit</a> and points <code>mail()</code> at it. Every message shows at <code>http://localhost:8025</code> instead of leaving your computer.</p></div><div class="card"><b>Databases</b><p>A searchable list with sizes, and the chosen database beside it: tables, collation and its last export. Export to a timestamped <code>.sql</code> (routines, events and triggers included), import into a new or existing database, open it in phpMyAdmin, drop.</p></div></div>
 </div>
 <div class="group" id="versions">
   <header><p class="logline"><span class="s">[versions]</span><span>5 features</span></p>
     <h2>Versions</h2><p>Newer PHP and MariaDB than XAMPP ships, kept side by side, and older PHP for the sites that need it.</p></header>
-  <div class="cards"><div class="card rise"><b>PHP and MariaDB</b><p>Install a new version straight from windows.php.net or downloads.mariadb.org (SHA-256 verified) or from a zip, switch between installed versions in seconds, switch back after any install or switch, remove what you no longer need.</p></div><div class="card rise"><b>Old PHP for old sites</b><p>Versions also offers the last builds of PHP 5.6 and 7.0 to 8.0. They install beside the others for single sites (Sites › PHP) and never become the default. They get no security fixes anymore, so they are for local work on old sites only.</p></div><div class="card rise"><b>Updates are announced</b><p>At startup and once a day the panel looks for newer builds of the PHP, MariaDB, Mailpit and Xdebug you have installed. A count on Versions and an arrow on the module's row say so; "Update to 8.5.13" on the active row installs it, and the panel then asks whether to remove the build it replaced. A whole new PHP branch is mentioned once, not nagged about.</p></div><div class="card rise"><b>FileZilla Server</b><p>XAMPP still ships FileZilla Server 0.9.41 from 2012. Versions runs the official 1.x installer you downloaded and the FileZilla row then controls the new server. (1.x can't read 0.9's settings, so FTP users are set up again in its Admin program.)</p></div><div class="card rise"><b>XAMPP-style configuration</b><p>Editor, browser, XAMPP folder, autostart per module, start minimized, minimize to tray, update check, port check on startup, debug output, two-tone or plain icons, Service and Port Settings, User Defined Files and Log Options.</p></div></div>
+  <div class="cards"><div class="card"><b>PHP and MariaDB</b><p>Install a new version straight from windows.php.net or downloads.mariadb.org (SHA-256 verified) or from a zip, switch between installed versions in seconds, switch back after any install or switch, remove what you no longer need.</p></div><div class="card"><b>Old PHP for old sites</b><p>Versions also offers the last builds of PHP 5.6 and 7.0 to 8.0. They install beside the others for single sites (Sites › PHP) and never become the default. They get no security fixes anymore, so they are for local work on old sites only.</p></div><div class="card"><b>Updates are announced</b><p>At startup and once a day the panel looks for newer builds of the PHP, MariaDB, Mailpit and Xdebug you have installed. A count on Versions and an arrow on the module's row say so; "Update to 8.5.13" on the active row installs it, and the panel then asks whether to remove the build it replaced. A whole new PHP branch is mentioned once, not nagged about.</p></div><div class="card"><b>FileZilla Server</b><p>XAMPP still ships FileZilla Server 0.9.41 from 2012. Versions runs the official 1.x installer you downloaded and the FileZilla row then controls the new server. (1.x can't read 0.9's settings, so FTP users are set up again in its Admin program.)</p></div><div class="card"><b>XAMPP-style configuration</b><p>Editor, browser, XAMPP folder, autostart per module, start minimized, minimize to tray, update check, port check on startup, debug output, two-tone or plain icons, Service and Port Settings, User Defined Files and Log Options.</p></div></div>
 </div></div>
-</main>
-<footer class="foot">
-  <div class="wrap">
-    <div>
-      <a class="brand" href="../"><img src="../assets/img/app.svg" alt="" width="30" height="30">Modern XAMPP Control Panel</a>
+    </main>
+    <footer class="foot">
       <p>An unofficial, community project by CC Software. Not affiliated with or endorsed by Apache Friends. XAMPP is a trademark of Apache Friends.</p>
-    </div>
-    <div>
-      <h4>The panel</h4>
-      <a href="../features/">Features</a>
-      <a href="../compare/">Compare</a>
-      <a href="../download/">Download</a>
-      <a href="../changelog/">Changelog</a>
-    </div>
-    <div>
-      <h4>Help</h4>
-      <a href="../guides/">Guides</a>
-      <a href="../docs/">Reference</a>
-      <a href="https://github.com/ClearanceClarence-Software/Modern-XAMPP-Control-Panel/issues">Report a problem</a>
-    </div>
-    <div>
-      <h4>Source</h4>
-      <a href="https://github.com/ClearanceClarence-Software/Modern-XAMPP-Control-Panel">GitHub</a>
-      <a href="https://github.com/ClearanceClarence-Software/Modern-XAMPP-Control-Panel/blob/main/LICENSE">MIT license</a>
-      <a href="../docs/translating/">Translate it</a>
-    </div>
+      <p><a href="https://github.com/ClearanceClarence-Software/Modern-XAMPP-Control-Panel">GitHub</a><a href="https://github.com/ClearanceClarence-Software/Modern-XAMPP-Control-Panel/blob/main/LICENSE">MIT license</a><a href="../docs/translating/">Translate it</a><a href="../docs/code-signing/">Code signing</a><a href="https://github.com/ClearanceClarence-Software/Modern-XAMPP-Control-Panel/issues">Report a problem</a></p>
+    </footer>
   </div>
-</footer>
-<script src="../assets/js/site.js" defer></script>
+</div>
+<script src="../assets/js/site.js?v=d7dbeb1d0a" defer></script>
 </body>
 </html>
