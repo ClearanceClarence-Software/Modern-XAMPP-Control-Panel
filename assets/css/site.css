@@ -82,9 +82,9 @@ code { font: .92em var(--mono); background: var(--chip); border-radius: 5px; pad
 .side-get small { display: block; margin: 4px 0 10px; color: var(--muted); font-size: 12px; line-height: 1.5; }
 .side-get .btn { width: 100%; height: 34px; }
 .page { min-width: 0; padding: 26px 34px 30px; }
-main { max-width: 1180px; }
+main { width: 100%; max-width: 1240px; margin: 0 auto; }
 .wrap { min-width: 0; }
-.foot { max-width: 1180px; margin-top: 34px; padding-top: 16px; border-top: 1px solid var(--line); color: var(--faint); font-size: 12.5px; }
+.foot { width: 100%; max-width: 1240px; margin: 34px auto 0; padding-top: 16px; border-top: 1px solid var(--line); color: var(--faint); font-size: 12.5px; }
 .foot p + p { margin-top: 6px; display: flex; flex-wrap: wrap; gap: 4px 16px; }
 .foot a { color: var(--muted); }
 
@@ -113,8 +113,11 @@ section { margin-top: 30px; }
 .chips { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 16px !important; }
 .chips > span { font: 12px var(--mono); background: var(--chip); border-radius: 6px; padding: 3px 9px; color: var(--muted); }
 .shot, .frame { border: 1px solid var(--line); border-radius: 10px; overflow: hidden; background: var(--bg); box-shadow: var(--shadow); }
-.shot img, .frame img { width: 100%; height: auto; }
-.missing { min-height: 220px; display: grid; place-items: center; }
+.shot img { width: 100%; height: auto; }
+/* The tour's pictures are windows of different shapes; each keeps its shape inside the same height. */
+.frame { justify-self: center; align-self: center; max-width: 100%; }
+.frame img { width: auto; height: auto; max-width: 100%; max-height: 400px; }
+.missing { width: 100%; min-height: 220px; display: grid; place-items: center; }
 .missing img { display: none; }
 .missing::after { content: "screenshot: " attr(data-scene); font: 12px var(--mono); color: var(--faint); }
 
@@ -149,7 +152,7 @@ section { margin-top: 30px; }
 
 /* Home: the tour. */
 .tour { display: grid; gap: 12px; }
-.stop { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.35fr); gap: 26px; align-items: center; padding: 22px;
+.stop { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr); gap: 26px; align-items: center; padding: 22px;
   background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); }
 .stop:nth-child(even) .words { order: 2; }
 .stop h3 { font-size: 18px; margin-bottom: 6px; }
@@ -157,7 +160,7 @@ section { margin-top: 30px; }
 .stop ul { margin: 10px 0 0; padding: 0; list-style: none; display: grid; gap: 5px; font-size: 13.5px; }
 .stop li { position: relative; padding-left: 20px; }
 .stop li::before { content: ""; position: absolute; left: 3px; top: .5em; width: 9px; height: 5px; border-left: 2px solid var(--ok); border-bottom: 2px solid var(--ok); transform: rotate(-45deg); }
-.frame.tall { max-width: 520px; justify-self: center; }
+.frame.tall img { max-height: 460px; }
 
 /* Home: the three steps, the error cards, the questions, the last card. */
 .steps { margin: 0; padding: 0; list-style: none; counter-reset: step; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
