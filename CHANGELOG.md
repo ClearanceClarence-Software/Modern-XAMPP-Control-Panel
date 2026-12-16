@@ -5,6 +5,16 @@ its GitHub release.
 
 ## [Unreleased]
 
+## [1.2.1] - 2026-12-15
+
+### Changed
+
+- **Sites has room for the folder.** The folder field gets all the width the row has left, and Browse, Editor,
+  Terminal and Remove are icon buttons with tooltips, so a row is no longer crowded in a narrow window.
+- **The panel log fills the Modules page.** In the Modern layout the log now takes all the height the module
+  rows leave, so it grows when modules are hidden or the window is made taller.
+- Avalonia, the framework the panel is drawn with, is updated from 12.2.1 to 12.2.2.
+
 ## [1.2.0] - 2026-12-14
 
 ### Added

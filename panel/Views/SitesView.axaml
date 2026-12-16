@@ -24,10 +24,23 @@
 
         <!-- Sites -->
         <Border Grid.Row="1" Classes="card">
-            <DockPanel>
-                <Border DockPanel.Dock="Top" Height="34" Padding="12,0" Background="{DynamicResource HeaderBrush}" CornerRadius="8,8,0,0"
+            <DockPanel Grid.IsSharedSizeScope="True">
+                <!-- 10 more on the right than the rows' own padding: the rows leave that much for the scroll bar -->
+                <Border DockPanel.Dock="Top" Height="34" Padding="12,0,22,0" Background="{DynamicResource HeaderBrush}" CornerRadius="8,8,0,0"
                         BorderBrush="{DynamicResource RowLineBrush}" BorderThickness="0,0,0,1">
-                    <Grid ColumnDefinitions="200,10,*,10,70,10,160,10,370">
+                    <Grid>
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="180" />
+                            <ColumnDefinition Width="10" />
+                            <ColumnDefinition Width="*" />
+                            <ColumnDefinition Width="10" />
+                            <ColumnDefinition Width="50" />
+                            <ColumnDefinition Width="10" />
+                            <ColumnDefinition Width="150" />
+                            <ColumnDefinition Width="10" />
+                            <!-- As wide as the widest row's buttons, the same in the heading and every row -->
+                            <ColumnDefinition Width="Auto" SharedSizeGroup="SiteActions" />
+                        </Grid.ColumnDefinitions>
                         <TextBlock Grid.Column="0" Classes="colhead" Text="{DynamicResource Sites.HOSTNAME}" />
                         <TextBlock Grid.Column="2" Classes="colhead" Text="{DynamicResource Sites.FOLDER}" />
                         <TextBlock Grid.Column="4" Classes="colhead" Text="HTTPS" />
@@ -49,12 +62,28 @@
                         <ItemsControl.ItemTemplate>
                             <DataTemplate x:DataType="vm:SiteRow">
                                 <Border Padding="12,8" BorderBrush="{DynamicResource RowLineBrush}" BorderThickness="0,0,0,1">
-                                    <Grid ColumnDefinitions="200,10,*,10,70,10,160,10,370">
+                                    <Grid>
+                                        <Grid.ColumnDefinitions>
+                                            <ColumnDefinition Width="180" />
+                                            <ColumnDefinition Width="10" />
+                                            <ColumnDefinition Width="*" />
+                                            <ColumnDefinition Width="10" />
+                                            <ColumnDefinition Width="50" />
+                                            <ColumnDefinition Width="10" />
+                                            <ColumnDefinition Width="150" />
+                                            <ColumnDefinition Width="10" />
+                                            <!-- As wide as the widest row's buttons, the same in the heading and every row -->
+                                            <ColumnDefinition Width="Auto" SharedSizeGroup="SiteActions" />
+                                        </Grid.ColumnDefinitions>
                                         <TextBox Grid.Column="0" Text="{Binding Host}" PlaceholderText="{DynamicResource Sites.MyprojectTestPlaceholder}" />
+                                        <!-- The folder gets the width the row has left: a path is the longest thing in it -->
                                         <Grid Grid.Column="2" ColumnDefinitions="*,6,Auto">
                                             <TextBox Grid.Column="0" Text="{Binding Folder}"
                                                      PlaceholderText="{DynamicResource Sites.CXamppHtdocsMyprojectPlaceholder}" />
-                                            <Button Grid.Column="2" Classes="tool" Content="{DynamicResource Common.Browse}" Click="Browse_Click" />
+                                            <Button Grid.Column="2" Classes="tool icon" Click="Browse_Click"
+                                                    ToolTip.Tip="{DynamicResource Sites.BrowseTip}">
+                                                <v:Glyph Data="{StaticResource IconFolder}" />
+                                            </Button>
                                         </Grid>
                                         <CheckBox Grid.Column="4" IsChecked="{Binding UseHttps}" VerticalAlignment="Center" />
                                         <ComboBox Grid.Column="6" ItemsSource="{Binding PhpChoices}" SelectedIndex="{Binding PhpIndex}"
@@ -65,11 +94,19 @@
                                                     ToolTip.Tip="{Binding Url}" />
                                             <Button Classes="tool" Content="{Binding AdminLabel}" Command="{Binding AdminCommand}"
                                                     IsVisible="{Binding IsCms}" ToolTip.Tip="{Binding AdminTip}" />
-                                            <Button Classes="tool" Content="{DynamicResource Common.Editor}" Command="{Binding EditorCommand}"
-                                                    ToolTip.Tip="{DynamicResource Sites.OpenTheFolderInTheTip}" />
-                                            <Button Classes="tool" Content="{DynamicResource Sites.Terminal}" Command="{Binding TerminalCommand}"
-                                                    ToolTip.Tip="{DynamicResource Sites.CommandPromptInTheFolderTip}" />
-                                            <Button Classes="tool" Content="{DynamicResource Common.Remove}" Click="Remove_Click" />
+                                            <!-- Only Open is a word; the rest are icons, named by their tooltips -->
+                                            <Button Classes="tool icon" Command="{Binding EditorCommand}"
+                                                    ToolTip.Tip="{DynamicResource Sites.EditorTip}">
+                                                <v:Glyph Data="{StaticResource IconCode}" />
+                                            </Button>
+                                            <Button Classes="tool icon" Command="{Binding TerminalCommand}"
+                                                    ToolTip.Tip="{DynamicResource Sites.TerminalTip}">
+                                                <v:Glyph Data="{StaticResource IconShell}" />
+                                            </Button>
+                                            <Button Classes="tool icon" Click="Remove_Click"
+                                                    ToolTip.Tip="{DynamicResource Sites.RemoveTip}">
+                                                <v:Glyph Data="{StaticResource IconTrash}" />
+                                            </Button>
                                         </StackPanel>
                                     </Grid>
                                 </Border>

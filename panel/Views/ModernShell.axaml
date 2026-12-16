@@ -154,8 +154,10 @@
             </DockPanel>
         </Border>
 
-        <!-- The Modules page: every module as a row with its switch, and the panel log below -->
-        <Grid Grid.Column="1" x:Name="ModulesArea" RowDefinitions="Auto,Auto,*,Auto" Margin="24,18,24,20">
+        <!-- The Modules page: every module as a row with its switch, and the panel log below. The rows take the
+             height they need and the log gets the rest, so hiding modules gives the log more room. -->
+        <Grid Grid.Column="1" x:Name="ModulesArea" RowDefinitions="Auto,Auto,Auto,*" Margin="24,18,24,20"
+              SizeChanged="ModulesArea_SizeChanged">
             <Grid Grid.Row="0" ColumnDefinitions="*,Auto,8,Auto" Margin="0,0,0,14">
                 <StackPanel Grid.Column="0" Spacing="2">
                     <TextBlock Text="{DynamicResource Modern.Modules}" FontSize="22" FontWeight="SemiBold" />
@@ -190,7 +192,7 @@
             </Border>
 
             <!-- The scroll bar gets a strip of its own in the margin beside the cards, not on top of them -->
-            <ScrollViewer Grid.Row="2" VerticalScrollBarVisibility="Auto" Margin="0,0,-14,0">
+            <ScrollViewer x:Name="ModuleScroll" Grid.Row="2" VerticalScrollBarVisibility="Auto" Margin="0,0,-14,0">
                 <ItemsControl ItemsSource="{Binding Modules}" Margin="0,0,14,0">
                     <ItemsControl.ItemTemplate>
                         <DataTemplate x:DataType="vm:ModuleViewModel">
@@ -263,7 +265,7 @@
             </ScrollViewer>
 
             <!-- The panel log, docked under the modules -->
-            <Border Grid.Row="3" Classes="card" CornerRadius="12" Margin="0,6,0,0" Height="170">
+            <Border Grid.Row="3" Classes="card" CornerRadius="12" Margin="0,6,0,0" MinHeight="170">
                 <DockPanel>
                     <TextBlock DockPanel.Dock="Top" Text="{DynamicResource Modern.PanelLog}" FontSize="12" FontWeight="SemiBold"
                                Foreground="{DynamicResource MutedBrush}" Margin="14,9,14,2" />

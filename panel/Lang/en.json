@@ -998,5 +998,9 @@
   "Updates.SummaryActive": "{0} active",
   "Updates.SummaryMore": "{0} more installed",
   "Updates.SummaryInstalled": "{0} installed",
-  "Updates.SummaryUpdate": "update available"
+  "Updates.SummaryUpdate": "update available",
+  "Sites.EditorTip": "Editor: open the folder in the editor set under Config (Explorer when none is set)",
+  "Sites.TerminalTip": "Terminal: a command prompt in the folder, with php and mysql on PATH",
+  "Sites.RemoveTip": "Remove this site",
+  "Sites.BrowseTip": "Choose the folder"
 }

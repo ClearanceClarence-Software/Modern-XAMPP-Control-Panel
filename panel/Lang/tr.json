@@ -999,5 +999,9 @@
   "Updates.SummaryActive": "{0} etkin",
   "Updates.SummaryMore": "{0} sürüm daha yüklü",
   "Updates.SummaryInstalled": "{0} yüklü",
-  "Updates.SummaryUpdate": "güncelleme var"
+  "Updates.SummaryUpdate": "güncelleme var",
+  "Sites.EditorTip": "Düzenleyici: klasörü Ayarlar altında seçilen düzenleyicide aç (seçili değilse Gezgin)",
+  "Sites.TerminalTip": "Terminal: klasörde, php ve mysql PATH'te olan bir komut istemi",
+  "Sites.RemoveTip": "Bu siteyi kaldır",
+  "Sites.BrowseTip": "Klasörü seç"
 }

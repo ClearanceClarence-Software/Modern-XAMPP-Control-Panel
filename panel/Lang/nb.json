@@ -998,5 +998,9 @@
   "Updates.SummaryActive": "{0} aktiv",
   "Updates.SummaryMore": "{0} til installert",
   "Updates.SummaryInstalled": "{0} installert",
-  "Updates.SummaryUpdate": "oppdatering tilgjengelig"
+  "Updates.SummaryUpdate": "oppdatering tilgjengelig",
+  "Sites.EditorTip": "Editor: åpne mappen i editoren som er valgt under Konfig (Utforsker når ingen er valgt)",
+  "Sites.TerminalTip": "Terminal: en ledetekst i mappen, med php og mysql på PATH",
+  "Sites.RemoveTip": "Fjern dette nettstedet",
+  "Sites.BrowseTip": "Velg mappen"
 }

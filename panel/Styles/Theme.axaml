@@ -159,6 +159,7 @@
             <StreamGeometry x:Key="IconSitesTint">M6 4.5H18A2.5 2.5 0 0 1 20.5 7V9.5H3.5V7A2.5 2.5 0 0 1 6 4.5Z</StreamGeometry>
             <StreamGeometry x:Key="IconCms">M5.5 4.5H18.5A1 1 0 0 1 19.5 5.5V9A1 1 0 0 1 18.5 10H5.5A1 1 0 0 1 4.5 9V5.5A1 1 0 0 1 5.5 4.5ZM5.5 13H9.5A1 1 0 0 1 10.5 14V18.5A1 1 0 0 1 9.5 19.5H5.5A1 1 0 0 1 4.5 18.5V14A1 1 0 0 1 5.5 13ZM14.5 13H18.5A1 1 0 0 1 19.5 14V18.5A1 1 0 0 1 18.5 19.5H14.5A1 1 0 0 1 13.5 18.5V14A1 1 0 0 1 14.5 13Z</StreamGeometry>
             <StreamGeometry x:Key="IconCmsTint">M5.5 4.5H18.5A1 1 0 0 1 19.5 5.5V9A1 1 0 0 1 18.5 10H5.5A1 1 0 0 1 4.5 9V5.5A1 1 0 0 1 5.5 4.5Z</StreamGeometry>
+            <StreamGeometry x:Key="IconTrash">M5 7H19M10 7V5H14V7M7 7L8 19.5H16L17 7M10.5 10.5V16M13.5 10.5V16</StreamGeometry>
             <StreamGeometry x:Key="IconCode">M8.5 7.5L4 12L8.5 16.5M15.5 7.5L20 12L15.5 16.5M13.6 5L10.4 19</StreamGeometry>
             <StreamGeometry x:Key="IconSun">M8.3 12A3.7 3.7 0 1 0 15.7 12A3.7 3.7 0 1 0 8.3 12ZM18.3 12.0L20.6 12.0M16.45 16.45L18.08 18.08M12.0 18.3L12.0 20.6M7.55 16.45L5.92 18.08M5.7 12.0L3.4 12.0M7.55 7.55L5.92 5.92M12.0 5.7L12.0 3.4M16.45 7.55L18.08 5.92</StreamGeometry>
             <StreamGeometry x:Key="IconSunTint">M8.3 12A3.7 3.7 0 1 0 15.7 12A3.7 3.7 0 1 0 8.3 12Z</StreamGeometry>
@@ -300,6 +301,18 @@
     </Style>
     <Style Selector="Button.tool:pressed /template/ ContentPresenter#PART_ContentPresenter">
         <Setter Property="Background" Value="{DynamicResource ControlPressedBrush}" />
+    </Style>
+
+    <!-- A tool button that is only an icon; what it does is in its tooltip -->
+    <Style Selector="Button.tool.icon">
+        <Setter Property="Width" Value="32" />
+        <Setter Property="MinWidth" Value="0" />
+        <Setter Property="Padding" Value="0" />
+        <Setter Property="HorizontalContentAlignment" Value="Center" />
+    </Style>
+    <Style Selector="Button.tool.icon v|Glyph">
+        <Setter Property="Width" Value="16" />
+        <Setter Property="Height" Value="16" />
     </Style>
 
     <Style Selector="Button.tool.start">

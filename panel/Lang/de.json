@@ -999,5 +999,9 @@
   "Updates.SummaryActive": "{0} aktiv",
   "Updates.SummaryMore": "{0} weitere installiert",
   "Updates.SummaryInstalled": "{0} installiert",
-  "Updates.SummaryUpdate": "Update verfügbar"
+  "Updates.SummaryUpdate": "Update verfügbar",
+  "Sites.EditorTip": "Editor: den Ordner im unter Konfig gewählten Editor öffnen (Explorer, wenn keiner gewählt ist)",
+  "Sites.TerminalTip": "Terminal: eine Eingabeaufforderung im Ordner, mit php und mysql im PATH",
+  "Sites.RemoveTip": "Diese Site entfernen",
+  "Sites.BrowseTip": "Ordner wählen"
 }

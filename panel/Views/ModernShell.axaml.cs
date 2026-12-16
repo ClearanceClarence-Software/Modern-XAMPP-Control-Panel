@@ -88,6 +88,20 @@ public partial class ModernShell : UserControl
         }
     }
 
+    /// <summary>The log's share of the Modules page when the window is too small for everything.</summary>
+    private const double LogMinHeight = 176;
+
+    /// <summary>The fewest pixels of module rows left showing, however small the window.</summary>
+    private const double ModulesMinHeight = 120;
+
+    // The module rows take what they need and the log the rest. In a small window the rows are held back to
+    // leave the log its minimum, and scroll instead.
+    private void ModulesArea_SizeChanged(object? sender, SizeChangedEventArgs e)
+    {
+        double above = ModuleScroll.Bounds.Top;
+        ModuleScroll.MaxHeight = Math.Max(ModulesMinHeight, e.NewSize.Height - above - LogMinHeight);
+    }
+
     /// <summary>Lets go of the open page, for when the layout is switched back to Classic.</summary>
     public void Release()
     {
