@@ -34,7 +34,7 @@
 <header class="bar">
   <button class="menu" type="button" aria-expanded="false" aria-controls="nav" aria-label="Menu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
   <a class="brand" href="../"><img src="../assets/img/app.svg" alt="" width="22" height="22"><span>Modern <i>XAMPP</i> Control Panel</span></a>
-  <a class="ver" href="../changelog/" data-latest="version">1.2.1</a>
+  <a class="ver" href="../changelog/" data-latest="version">1.2.2</a>
   <span class="grow"></span>
   <a class="tool hide-small" href="https://github.com/ClearanceClarence-Software/Modern-XAMPP-Control-Panel">GitHub</a>
   <button class="tool theme" type="button" aria-label="Switch between the light and the dark theme"><svg class="moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4 8 8 0 1 0 20 14.5z"/></svg><svg class="sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg><span class="dark-word">Dark</span><span class="light-word">Light</span></button>
@@ -46,7 +46,7 @@
     <a href="../"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="6" rx="2"/><rect x="3" y="14" width="18" height="6" rx="2"/><path d="M7 7h.01M7 17h.01"/></svg>Overview</a>
     <a href="../features/"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6h11M9 12h11M9 18h11M4 6l1 1 2-2M4 12l1 1 2-2M4 18l1 1 2-2"/></svg>Features</a>
     <a href="../compare/"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="7" height="16" rx="2"/><rect x="14" y="4" width="7" height="16" rx="2"/></svg>Compare</a>
-    <a href="../changelog/" aria-current="page"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>Changelog<em data-latest="version">1.2.1</em></a>
+    <a href="../changelog/" aria-current="page"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>Changelog<em data-latest="version">1.2.2</em></a>
     <a href="../download/"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11M7 11l5 5 5-5M5 20h14"/></svg>Download</a>
     <h6>Help</h6>
     <a href="../guides/"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2zM4 21V5M9 8h6"/></svg>Guides</a>
@@ -54,7 +54,7 @@
     <a href="https://github.com/ClearanceClarence-Software/Modern-XAMPP-Control-Panel/issues"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 8v5M12 16.5h.01"/></svg>Report a problem</a>
     <a class="only-small" href="https://github.com/ClearanceClarence-Software/Modern-XAMPP-Control-Panel"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 6l-6 6 6 6M16 6l6 6-6 6"/></svg>Source on GitHub</a>
     <div class="side-get">
-      <b>Version <span data-latest="version">1.2.1</span></b>
+      <b>Version <span data-latest="version">1.2.2</span></b>
       <small>Windows 10 and 11, 64-bit<br>Free and open source</small>
       <a class="btn go" href="../download/">Download</a>
     </div>
@@ -63,11 +63,35 @@
     <main id="main">
 
 <div class="top"><div class="wrap">
-  <p class="logline"><span class="s">[update]</span><span class="ok">13 releases</span></p>
+  <p class="logline"><span class="s">[update]</span><span class="ok">14 releases</span></p>
   <h1>Changelog</h1>
   <p class="lede">What changed in each version. The panel shows the same notes before it updates itself.</p>
 </div></div>
-<div class="wrap releases"><div class="release" id="v1.2.1"><div class="v"><b>1.2.1</b><span>2026-12-15</span></div><div class="prose"><h3 id="changed">Changed</h3>
+<div class="wrap releases"><div class="release" id="v1.2.2"><div class="v"><b>1.2.2</b><span>2026-12-17</span></div><div class="prose"><h3 id="added">Added</h3>
+<ul>
+<li>
+<p><strong>phpMyAdmin updates from Versions.</strong> The phpMyAdmin that XAMPP ships is often older than a PHP installed
+  since, and then fails with an error page. Versions has a phpMyAdmin section that shows the installed version
+  and the newest one, and updates with one button: the download is checked against phpmyadmin.net's checksum,
+  config.inc.php is carried over, and the previous version is kept in a folder beside the new one.</p>
+</li>
+<li>
+<p><strong>Doctor finds the setting that stops phpMyAdmin on PHP 8.5.</strong> With session.upload_progress.enabled on in
+  php.ini, as XAMPP has it, PHP 8.5 and newer refuse every change an app makes to its session settings, and
+  phpMyAdmin stops with "Call to a member function getDisplay() on null". Doctor reports it with a button that
+  switches it off and restarts the web server.</p>
+</li>
+</ul>
+<h3 id="changed">Changed</h3>
+<ul>
+<li><strong>A new PHP gets a php.ini that works.</strong> Installing or switching to PHP 8.5 or newer switches
+  session.upload_progress.enabled off in its php.ini, and the log says so.</li>
+</ul>
+<h3 id="fixed">Fixed</h3>
+<ul>
+<li><strong>phpMyAdmin opens under nginx.</strong> Open in phpMyAdmin (Databases and Ports) insisted on Apache and offered to
+  start it, also while nginx was running and serving phpMyAdmin. A running nginx is now enough.</li>
+</ul></div></div><div class="release" id="v1.2.1"><div class="v"><b>1.2.1</b><span>2026-12-15</span></div><div class="prose"><h3 id="changed">Changed</h3>
 <ul>
 <li><strong>Sites has room for the folder.</strong> The folder field gets all the width the row has left, and Browse, Editor,
   Terminal and Remove are icon buttons with tooltips, so a row is no longer crowded in a narrow window.</li>
