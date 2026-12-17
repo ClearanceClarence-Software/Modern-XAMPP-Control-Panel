@@ -141,4 +141,38 @@ public sealed class PhpIniTests : IDisposable
         byte[] saved = File.ReadAllBytes(path);
         Assert.Equal(System.Text.Encoding.Latin1.GetBytes("; Blåbær\r\nmemory_limit=256M\r\n"), saved);
     }
+
+    [Theory]
+    [InlineData("8.5.13", "On", true)]
+    [InlineData("8.6.0", "1", true)]
+    [InlineData("8.5.0", "Off", false)]
+    [InlineData("8.4.27", "On", false)]
+    public void PhpSessionGuard_Blocks_OnlyOnNewPhpWithTheSettingOn(string version, string value, bool expected)
+    {
+        Write($"[Session]\nsession.upload_progress.enabled = {value}\n");
+
+        Assert.Equal(expected, PhpSessionGuard.Blocks(_folder, version));
+    }
+
+    [Fact]
+    public void PhpSessionGuard_Blocks_NotWhenNoLineSetsIt()
+    {
+        Write("[Session]\n;session.upload_progress.enabled = On\n");
+
+        Assert.False(PhpSessionGuard.Blocks(_folder, "8.5.13"));
+    }
+
+    [Fact]
+    public void PhpSessionGuard_TurnOff_ChangesTheLineOnceAndKeepsTheRest()
+    {
+        Write("[Session]\nsession.save_handler = files\nsession.upload_progress.enabled = On\n");
+
+        Assert.True(PhpSessionGuard.TurnOff(_folder));
+        Assert.False(PhpSessionGuard.TurnOff(_folder));
+
+        PhpIni ini = PhpIni.Load(Path.Combine(_folder, "php.ini"));
+        Assert.Equal("Off", ini.GetValue(PhpSessionGuard.Directive));
+        Assert.Equal("files", ini.GetValue("session.save_handler"));
+        Assert.False(PhpSessionGuard.Blocks(_folder, "8.5.13"));
+    }
 }

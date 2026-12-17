@@ -1,6 +1,7 @@
 using System.Text.RegularExpressions;
 using XamppControl.Core;
 using XamppControl.Modules;
+using XamppControl.Php;
 using XamppControl.ViewModels;
 
 namespace XamppControl.Updates;
@@ -91,6 +92,7 @@ public static partial class PhpUpdater
 
         await CarryOverXamppFilesAsync(ctx, backup, phpDir);
         DisableMissingExtensions(ctx, phpDir, newVersion);
+        AllowSessionChanges(ctx, phpDir, newVersion);
         WarnAboutMissingIniPaths(ctx, phpDir);
         DllSync.Sync(ctx, phpDir, apacheBin);
 
@@ -404,6 +406,31 @@ public static partial class PhpUpdater
         if (wasRunning && ctx.Main.FindModule(ApacheModule) is { IsRunning: false } apache)
         {
             await apache.StartAfterMaintenanceAsync();
+        }
+    }
+
+    /// <summary>
+    /// Switches session.upload_progress.enabled off in a php.ini carried over to PHP 8.5 or newer, where it
+    /// stops apps such as phpMyAdmin from changing their session settings (see <see cref="PhpSessionGuard"/>).
+    /// </summary>
+    /// <param name="ctx">The update dialog's context; the change is logged.</param>
+    /// <param name="phpDir">The new build's folder.</param>
+    /// <param name="newVersion">The new build's version.</param>
+    internal static void AllowSessionChanges(UpdateContext ctx, string phpDir, string newVersion)
+    {
+        try
+        {
+            if (PhpSessionGuard.Blocks(phpDir, newVersion) && PhpSessionGuard.TurnOff(phpDir))
+            {
+                ctx.Log(
+                    $"php.ini: {PhpSessionGuard.Directive} is now Off. PHP {newVersion} stops apps such as phpMyAdmin from changing their session settings while it is On.",
+                    LogLevel.Warn);
+            }
+        }
+        catch (Exception ex) when (ex is IOException or UnauthorizedAccessException)
+        {
+            // The build works without the change; the Doctor reports the setting and offers the fix.
+            ctx.Log($"php.ini: {PhpSessionGuard.Directive} couldn't be switched off: {ex.Message}", LogLevel.Warn);
         }
     }
 

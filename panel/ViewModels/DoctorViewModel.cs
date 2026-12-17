@@ -2,7 +2,10 @@ using System.Collections.ObjectModel;
 using XamppControl.Core;
 using XamppControl.Databases;
 using XamppControl.Doctor;
+using XamppControl.Modules;
+using XamppControl.Php;
 using XamppControl.Sites;
+using XamppControl.Updates;
 
 namespace XamppControl.ViewModels;
 
@@ -52,6 +55,7 @@ public sealed class DoctorRow(DoctorFinding finding)
         DoctorFix.DownloadRuntime => Loc.T("Doctor.FixRuntime"),
         DoctorFix.SetRootPassword => Loc.T("Doctor.FixRootPassword"),
         DoctorFix.LimitMySql => Loc.T("Doctor.FixLimitMySql"),
+        DoctorFix.PhpSessions => Loc.T("Doctor.FixPhpSessions"),
         _ => "",
     };
 }
@@ -217,6 +221,26 @@ public sealed class DoctorViewModel(MainViewModel main) : ObservableObject
 
             case DoctorFix.LimitMySql:
                 return await SecurityFixes.LimitMySqlToThisPcAsync(main);
+
+            case DoctorFix.PhpSessions:
+                {
+                    // Every build that has it on, then the running web server reads php.ini again.
+                    await Task.Run(() =>
+                    {
+                        foreach (InstalledVersion php in DoctorChecks.PhpWithBlockedSessions(main.Root))
+                        {
+                            PhpSessionGuard.TurnOff(php.Path);
+                        }
+                    });
+                    foreach (string server in new[] { "Apache", NginxDriver.Name })
+                    {
+                        if (main.FindModule(server) is { IsRunning: true } webServer)
+                        {
+                            await webServer.RestartForConfigChangeAsync();
+                        }
+                    }
+                    return Loc.T("Doctor.PhpSessionsFixed");
+                }
 
             case DoctorFix.DownloadRuntime:
                 Shell.OpenUrl(DoctorChecks.RuntimeDownloadUrl, main.Settings.Browser);

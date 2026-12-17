@@ -538,8 +538,8 @@
   "Databases.Total.Other": "{0} veritabanı · {1}",
   "Databases.ExportsGoTo": "Dışa aktarılanlar {0} konumuna gider",
   "Databases.NothingMatches": "Aramayla eşleşen veritabanı yok.",
-  "Databases.ApacheNeededTitle": "phpMyAdmin için Apache gerekli",
-  "Databases.ApacheNeededText": "phpMyAdmin, Apache'nin sunduğu bir web sayfasıdır ve Apache çalışmıyor. Apache başlatılıp phpMyAdmin açılsın mı?",
+  "Databases.ApacheNeededTitle": "phpMyAdmin bir web sunucusu gerektirir",
+  "Databases.ApacheNeededText": "phpMyAdmin, Apache veya nginx'in sunduğu bir web sayfasıdır ve ikisi de çalışmıyor. Apache başlatılıp phpMyAdmin açılsın mı?",
   "Databases.StartApacheAndOpen": "Apache'yi başlat ve aç",
   "Databases.ApacheDidntStart": "Apache başlamadı, bu yüzden phpMyAdmin açılamıyor. Ana penceredeki günlük nedenini gösterir.",
 
@@ -1003,5 +1003,19 @@
   "Sites.EditorTip": "Düzenleyici: klasörü Ayarlar altında seçilen düzenleyicide aç (seçili değilse Gezgin)",
   "Sites.TerminalTip": "Terminal: klasörde, php ve mysql PATH'te olan bir komut istemi",
   "Sites.RemoveTip": "Bu siteyi kaldır",
-  "Sites.BrowseTip": "Klasörü seç"
+  "Sites.BrowseTip": "Klasörü seç",
+  "Updates.PhpMyAdminVersionUnknown": "phpMyAdmin (sürüm bilinmiyor)",
+  "Updates.PhpMyAdminNewestYouHaveIt": "phpMyAdmin {0} en yeni sürüm; sizde yüklü.",
+  "Updates.PhpMyAdminIsAvailable": "phpMyAdmin {0} kullanılabilir.",
+  "Updates.CouldntReachPhpMyAdmin": "phpmyadmin.net'e ulaşılamadı: {0}",
+  "Updates.PhpMyAdminNoVersion": "phpmyadmin.net'in yanıtında sürüm yok.",
+  "Updates.DownloadingPhpMyAdmin": "phpMyAdmin {0} indiriliyor…",
+  "Updates.ZipHoldsNoPhpMyAdmin": "Zip dosyasında phpMyAdmin yok.",
+  "Updates.PhpMyAdminIsInstalled": "phpMyAdmin {0} yüklendi. Ayarlarınız taşındı ve önceki sürüm \"{1}\" klasöründe duruyor; yenisi çalışınca o klasörü silebilirsiniz.",
+  "Updates.PhpMyAdminNote": "XAMPP ile gelen phpMyAdmin, sonradan yüklenen PHP'den çoğu zaman daha eskidir ve o zaman bir hata sayfasıyla durur. Güncelleme config.inc.php dosyasını korur, yani MySQL'e eskisi gibi bağlanır, ve önceki sürümü yenisinin yanındaki bir klasörde saklar.",
+  "Doctor.PhpSessions": "PHP oturumları",
+  "Doctor.PhpSessionsFine": "Uygulamalar oturum ayarlarını değiştirebiliyor.",
+  "Doctor.PhpSessionsBlocked": "{0}: php.ini içinde session.upload_progress.enabled açık. PHP 8.5 ve sonrası bu durumda bir uygulamanın oturum ayarlarında yaptığı her değişikliği reddeder; phpMyAdmin ve başka uygulamalar hata sayfasıyla durur. Kapatmak yalnızca çok az uygulamanın kullandığı yükleme ilerlemesi takibini sona erdirir.",
+  "Doctor.FixPhpSessions": "Kapat",
+  "Doctor.PhpSessionsFixed": "session.upload_progress.enabled artık kapalı. phpMyAdmin'i yeniden açın."
 }

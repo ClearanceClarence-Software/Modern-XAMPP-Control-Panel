@@ -106,6 +106,7 @@ public partial class UpdatesView : ToolView
             "tools" => FileZillaCard,
             "nginx" => NginxCard,
             "mailpit" => MailpitCard,
+            "phpmyadmin" => PhpMyAdminCard,
             _ => null,
         };
         if (card is null || Sections is null)
@@ -136,7 +137,7 @@ public partial class UpdatesView : ToolView
         }
     }
 
-    private static readonly string[] _sections = ["php", "mariadb", "filezilla", "nginx", "mailpit"];
+    private static readonly string[] _sections = ["php", "mariadb", "phpmyadmin", "filezilla", "nginx", "mailpit"];
 
     private void Fold_Click(object? sender, RoutedEventArgs e)
     {
@@ -165,6 +166,7 @@ public partial class UpdatesView : ToolView
             "mariadb" => MariaChevron,
             "filezilla" => FileZillaChevron,
             "nginx" => NginxChevron,
+            "phpmyadmin" => PhpMyAdminChevron,
             "mailpit" => MailpitChevron,
             _ => null,
         };
@@ -180,6 +182,7 @@ public partial class UpdatesView : ToolView
         "mariadb" => MariaBody,
         "filezilla" => FileZillaBody,
         "nginx" => NginxBody,
+        "phpmyadmin" => PhpMyAdminBody,
         "mailpit" => MailpitBody,
         _ => null,
     };
@@ -187,6 +190,16 @@ public partial class UpdatesView : ToolView
     private void MailpitPage_Click(object? sender, RoutedEventArgs e) => ViewModel?.OpenMailpitPage();
 
     private void NginxPage_Click(object? sender, RoutedEventArgs e) => ViewModel?.OpenNginxPage();
+
+    private void PhpMyAdminPage_Click(object? sender, RoutedEventArgs e) => ViewModel?.OpenPhpMyAdminPage();
+
+    private async void PhpMyAdminInstall_Click(object? sender, RoutedEventArgs e)
+    {
+        if (ViewModel is { } viewModel)
+        {
+            await viewModel.InstallPhpMyAdminAsync();
+        }
+    }
 
     private async void NginxInstall_Click(object? sender, RoutedEventArgs e)
     {

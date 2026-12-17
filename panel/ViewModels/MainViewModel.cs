@@ -594,7 +594,8 @@ public sealed class MainViewModel : ObservableObject, IModuleHost, IDisposable
     }
 
     /// <summary>
-    /// Opens phpMyAdmin in the browser; Apache serves it, so a stopped Apache is offered to be started first.
+    /// Opens phpMyAdmin in the browser. The running web server serves it, Apache or nginx; when neither runs,
+    /// Apache is offered to be started first.
     /// </summary>
     /// <param name="database">A database to open in it; null opens phpMyAdmin's start page.</param>
     /// <param name="confirmStartApache">Asks whether to start Apache; only called when it isn't running.</param>
@@ -603,21 +604,26 @@ public sealed class MainViewModel : ObservableObject, IModuleHost, IDisposable
     /// </returns>
     public async Task<bool> OpenPhpMyAdminAsync(string? database, Func<Task<bool>> confirmStartApache)
     {
-        if (Find("Apache") is not { IsInstalled: true } apache)
+        // nginx serves phpMyAdmin at the same address as Apache, so a running nginx needs no Apache.
+        bool isNginxServing = Find(NginxDriver.Name) is { IsRunning: true };
+        if (!isNginxServing)
         {
-            return false;
-        }
-        if (!apache.IsRunning)
-        {
-            if (!await confirmStartApache())
-            {
-                return true;
-            }
-
-            await apache.StartIfStoppedAsync();
-            if (!apache.IsRunning)
+            if (Find("Apache") is not { IsInstalled: true } apache)
             {
                 return false;
+            }
+            if (!apache.IsRunning)
+            {
+                if (!await confirmStartApache())
+                {
+                    return true;
+                }
+
+                await apache.StartIfStoppedAsync();
+                if (!apache.IsRunning)
+                {
+                    return false;
+                }
             }
         }
 

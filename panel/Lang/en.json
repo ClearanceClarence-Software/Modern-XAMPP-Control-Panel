@@ -537,8 +537,8 @@
   "Databases.Total.Other": "{0} databases · {1}",
   "Databases.ExportsGoTo": "Exports go to {0}",
   "Databases.NothingMatches": "No database matches the search.",
-  "Databases.ApacheNeededTitle": "phpMyAdmin needs Apache",
-  "Databases.ApacheNeededText": "phpMyAdmin is a web page that Apache serves, and Apache isn't running. Start Apache and open phpMyAdmin?",
+  "Databases.ApacheNeededTitle": "phpMyAdmin needs a web server",
+  "Databases.ApacheNeededText": "phpMyAdmin is a web page that Apache or nginx serves, and neither is running. Start Apache and open phpMyAdmin?",
   "Databases.StartApacheAndOpen": "Start Apache and open",
   "Databases.ApacheDidntStart": "Apache didn't start, so phpMyAdmin can't be opened. The log in the main window says why.",
 
@@ -1002,5 +1002,19 @@
   "Sites.EditorTip": "Editor: open the folder in the editor set under Config (Explorer when none is set)",
   "Sites.TerminalTip": "Terminal: a command prompt in the folder, with php and mysql on PATH",
   "Sites.RemoveTip": "Remove this site",
-  "Sites.BrowseTip": "Choose the folder"
+  "Sites.BrowseTip": "Choose the folder",
+  "Updates.PhpMyAdminVersionUnknown": "phpMyAdmin (version unknown)",
+  "Updates.PhpMyAdminNewestYouHaveIt": "phpMyAdmin {0} is the newest release; you have it.",
+  "Updates.PhpMyAdminIsAvailable": "phpMyAdmin {0} is available.",
+  "Updates.CouldntReachPhpMyAdmin": "Couldn't reach phpmyadmin.net: {0}",
+  "Updates.PhpMyAdminNoVersion": "phpmyadmin.net's answer names no version.",
+  "Updates.DownloadingPhpMyAdmin": "Downloading phpMyAdmin {0}…",
+  "Updates.ZipHoldsNoPhpMyAdmin": "The zip holds no phpMyAdmin.",
+  "Updates.PhpMyAdminIsInstalled": "phpMyAdmin {0} is installed. Your settings were carried over, and the previous version is kept in \"{1}\"; delete that folder when the new one works.",
+  "Updates.PhpMyAdminNote": "The phpMyAdmin that XAMPP ships is often older than a PHP installed since, and then fails with an error page. The update keeps config.inc.php, so it signs in to MySQL as before, and keeps the previous version in a folder beside the new one.",
+  "Doctor.PhpSessions": "PHP sessions",
+  "Doctor.PhpSessionsFine": "Apps can change their session settings.",
+  "Doctor.PhpSessionsBlocked": "{0}: php.ini has session.upload_progress.enabled on. PHP 8.5 and newer then refuse every change an app makes to its session settings, so phpMyAdmin and other apps stop with an error page. Switching it off only ends the tracking of upload progress, which few apps use.",
+  "Doctor.FixPhpSessions": "Switch it off",
+  "Doctor.PhpSessionsFixed": "session.upload_progress.enabled is off now. Open phpMyAdmin again."
 }

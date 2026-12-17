@@ -537,8 +537,8 @@
   "Databases.Total.Other": "{0} databaser · {1}",
   "Databases.ExportsGoTo": "Eksporter lagres i {0}",
   "Databases.NothingMatches": "Ingen database passer til søket.",
-  "Databases.ApacheNeededTitle": "phpMyAdmin trenger Apache",
-  "Databases.ApacheNeededText": "phpMyAdmin er en nettside som Apache leverer, og Apache kjører ikke. Vil du starte Apache og åpne phpMyAdmin?",
+  "Databases.ApacheNeededTitle": "phpMyAdmin trenger en webserver",
+  "Databases.ApacheNeededText": "phpMyAdmin er en nettside som Apache eller nginx viser, og ingen av dem kjører. Starte Apache og åpne phpMyAdmin?",
   "Databases.StartApacheAndOpen": "Start Apache og åpne",
   "Databases.ApacheDidntStart": "Apache startet ikke, så phpMyAdmin kan ikke åpnes. Loggen i hovedvinduet sier hvorfor.",
 
@@ -1002,5 +1002,19 @@
   "Sites.EditorTip": "Editor: åpne mappen i editoren som er valgt under Konfig (Utforsker når ingen er valgt)",
   "Sites.TerminalTip": "Terminal: en ledetekst i mappen, med php og mysql på PATH",
   "Sites.RemoveTip": "Fjern dette nettstedet",
-  "Sites.BrowseTip": "Velg mappen"
+  "Sites.BrowseTip": "Velg mappen",
+  "Updates.PhpMyAdminVersionUnknown": "phpMyAdmin (ukjent versjon)",
+  "Updates.PhpMyAdminNewestYouHaveIt": "phpMyAdmin {0} er den nyeste utgaven; du har den.",
+  "Updates.PhpMyAdminIsAvailable": "phpMyAdmin {0} er tilgjengelig.",
+  "Updates.CouldntReachPhpMyAdmin": "Fikk ikke kontakt med phpmyadmin.net: {0}",
+  "Updates.PhpMyAdminNoVersion": "Svaret fra phpmyadmin.net nevner ingen versjon.",
+  "Updates.DownloadingPhpMyAdmin": "Laster ned phpMyAdmin {0}…",
+  "Updates.ZipHoldsNoPhpMyAdmin": "Zip-filen inneholder ikke phpMyAdmin.",
+  "Updates.PhpMyAdminIsInstalled": "phpMyAdmin {0} er installert. Innstillingene dine ble med, og den forrige versjonen ligger i «{1}»; slett den mappen når den nye fungerer.",
+  "Updates.PhpMyAdminNote": "phpMyAdmin som følger med XAMPP er ofte eldre enn en PHP som er installert senere, og stopper da med en feilside. Oppdateringen beholder config.inc.php, så den logger inn i MySQL som før, og beholder den forrige versjonen i en mappe ved siden av den nye.",
+  "Doctor.PhpSessions": "PHP-økter",
+  "Doctor.PhpSessionsFine": "Apper kan endre øktinnstillingene sine.",
+  "Doctor.PhpSessionsBlocked": "{0}: php.ini har session.upload_progress.enabled på. PHP 8.5 og nyere nekter da alle endringer en app gjør i øktinnstillingene sine, så phpMyAdmin og andre apper stopper med en feilside. Å slå det av fjerner bare sporing av opplastingsfremdrift, som få apper bruker.",
+  "Doctor.FixPhpSessions": "Slå det av",
+  "Doctor.PhpSessionsFixed": "session.upload_progress.enabled er nå av. Åpne phpMyAdmin på nytt."
 }

@@ -162,6 +162,35 @@
                     </StackPanel>
                 </Border>
 
+                <!-- phpMyAdmin: the one XAMPP ships is often older than a PHP installed since -->
+                <Border x:Name="PhpMyAdminCard" Classes="card" Padding="16">
+                    <StackPanel Spacing="8">
+                        <!-- The heading folds the section; folded, it still says what is installed -->
+                        <Button Classes="fold" Tag="phpmyadmin" Click="Fold_Click">
+                            <Grid ColumnDefinitions="Auto,12,*,12,Auto">
+                                <TextBlock Text="phpMyAdmin" FontSize="16" FontWeight="Bold" VerticalAlignment="Center" />
+                                <TextBlock Grid.Column="2" Classes="note" Text="{Binding PhpMyAdminInstalled}" VerticalAlignment="Center"
+                                           TextWrapping="NoWrap" TextTrimming="CharacterEllipsis" />
+                                <Path Grid.Column="4" x:Name="PhpMyAdminChevron" Data="M1,1 L6,6 L11,1" Width="12" Height="7"
+                                      Stroke="{DynamicResource MutedBrush}" StrokeThickness="1.8" StrokeLineCap="Round"
+                                      StrokeJoin="Round" VerticalAlignment="Center" />
+                            </Grid>
+                        </Button>
+                        <StackPanel x:Name="PhpMyAdminBody" Spacing="8">
+                            <TextBlock Classes="section" Text="{DynamicResource Updates.INSTALLED}" />
+                            <TextBlock Text="{Binding PhpMyAdminInstalled}" FontSize="13" TextWrapping="Wrap" />
+                            <TextBlock Text="{Binding PhpMyAdminAvailable}" FontSize="13" TextWrapping="Wrap" />
+                            <StackPanel Orientation="Horizontal" Spacing="8">
+                                <Button Classes="accent" Content="{Binding PhpMyAdminAction}" Click="PhpMyAdminInstall_Click"
+                                        IsEnabled="{Binding CanInstallPhpMyAdmin}" />
+                                <Button Classes="tool" Content="{DynamicResource Updates.ProjectPage}" Click="PhpMyAdminPage_Click" IsEnabled="{Binding IsIdle}" />
+                            </StackPanel>
+                            <TextBlock Classes="note" TextWrapping="Wrap"
+                                       Text="{DynamicResource Updates.PhpMyAdminNote}" />
+                        </StackPanel>
+                    </StackPanel>
+                </Border>
+
                 <!-- FileZilla Server -->
                 <Border x:Name="FileZillaCard" Classes="card" Padding="16">
                     <StackPanel Spacing="8">

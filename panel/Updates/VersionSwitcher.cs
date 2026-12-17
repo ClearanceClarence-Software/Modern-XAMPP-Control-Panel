@@ -55,6 +55,10 @@ public static class VersionSwitcher
         Func<Task> rollback = RollbackTo(ctx, previous);
         string rollbackLabel = Loc.T("Updates.SwitchBackToPhp", currentVersion);
 
+        // The build that is active now brought its own php.ini; on PHP 8.5 and newer one setting in it would
+        // stop phpMyAdmin.
+        PhpUpdater.AllowSessionChanges(ctx, Path.Combine(ctx.Root, "php"), target.Version);
+
         if (apacheWasRunning)
         {
             ctx.Status(Loc.T("Updates.StartingApache"));

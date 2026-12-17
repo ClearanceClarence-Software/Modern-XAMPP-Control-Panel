@@ -5,6 +5,30 @@ its GitHub release.
 
 ## [Unreleased]
 
+## [1.2.2] - 2026-12-17
+
+### Added
+
+- **phpMyAdmin updates from Versions.** The phpMyAdmin that XAMPP ships is often older than a PHP installed
+  since, and then fails with an error page. Versions has a phpMyAdmin section that shows the installed version
+  and the newest one, and updates with one button: the download is checked against phpmyadmin.net's checksum,
+  config.inc.php is carried over, and the previous version is kept in a folder beside the new one.
+
+- **Doctor finds the setting that stops phpMyAdmin on PHP 8.5.** With session.upload_progress.enabled on in
+  php.ini, as XAMPP has it, PHP 8.5 and newer refuse every change an app makes to its session settings, and
+  phpMyAdmin stops with "Call to a member function getDisplay() on null". Doctor reports it with a button that
+  switches it off and restarts the web server.
+
+### Changed
+
+- **A new PHP gets a php.ini that works.** Installing or switching to PHP 8.5 or newer switches
+  session.upload_progress.enabled off in its php.ini, and the log says so.
+
+### Fixed
+
+- **phpMyAdmin opens under nginx.** Open in phpMyAdmin (Databases and Ports) insisted on Apache and offered to
+  start it, also while nginx was running and serving phpMyAdmin. A running nginx is now enough.
+
 ## [1.2.1] - 2026-12-15
 
 ### Changed

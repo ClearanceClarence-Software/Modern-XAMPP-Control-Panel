@@ -538,8 +538,8 @@
   "Databases.Total.Other": "{0} Datenbanken · {1}",
   "Databases.ExportsGoTo": "Exporte landen in {0}",
   "Databases.NothingMatches": "Keine Datenbank entspricht der Suche.",
-  "Databases.ApacheNeededTitle": "phpMyAdmin benötigt Apache",
-  "Databases.ApacheNeededText": "phpMyAdmin ist eine Webseite, die Apache ausliefert, und Apache läuft nicht. Apache starten und phpMyAdmin öffnen?",
+  "Databases.ApacheNeededTitle": "phpMyAdmin braucht einen Webserver",
+  "Databases.ApacheNeededText": "phpMyAdmin ist eine Webseite, die Apache oder nginx ausliefert, und keiner von beiden läuft. Apache starten und phpMyAdmin öffnen?",
   "Databases.StartApacheAndOpen": "Apache starten und öffnen",
   "Databases.ApacheDidntStart": "Apache wurde nicht gestartet, daher kann phpMyAdmin nicht geöffnet werden. Das Log im Hauptfenster zeigt, warum.",
 
@@ -1003,5 +1003,19 @@
   "Sites.EditorTip": "Editor: den Ordner im unter Konfig gewählten Editor öffnen (Explorer, wenn keiner gewählt ist)",
   "Sites.TerminalTip": "Terminal: eine Eingabeaufforderung im Ordner, mit php und mysql im PATH",
   "Sites.RemoveTip": "Diese Site entfernen",
-  "Sites.BrowseTip": "Ordner wählen"
+  "Sites.BrowseTip": "Ordner wählen",
+  "Updates.PhpMyAdminVersionUnknown": "phpMyAdmin (Version unbekannt)",
+  "Updates.PhpMyAdminNewestYouHaveIt": "phpMyAdmin {0} ist die neueste Version; sie ist installiert.",
+  "Updates.PhpMyAdminIsAvailable": "phpMyAdmin {0} ist verfügbar.",
+  "Updates.CouldntReachPhpMyAdmin": "phpmyadmin.net war nicht erreichbar: {0}",
+  "Updates.PhpMyAdminNoVersion": "Die Antwort von phpmyadmin.net nennt keine Version.",
+  "Updates.DownloadingPhpMyAdmin": "phpMyAdmin {0} wird heruntergeladen…",
+  "Updates.ZipHoldsNoPhpMyAdmin": "Die Zip-Datei enthält kein phpMyAdmin.",
+  "Updates.PhpMyAdminIsInstalled": "phpMyAdmin {0} ist installiert. Die Einstellungen wurden übernommen, und die vorherige Version liegt in „{1}“; dieser Ordner kann gelöscht werden, wenn die neue funktioniert.",
+  "Updates.PhpMyAdminNote": "Das phpMyAdmin, das XAMPP mitliefert, ist oft älter als ein später installiertes PHP und bricht dann mit einer Fehlerseite ab. Das Update behält config.inc.php, meldet sich also wie bisher bei MySQL an, und bewahrt die vorherige Version in einem Ordner daneben auf.",
+  "Doctor.PhpSessions": "PHP-Sitzungen",
+  "Doctor.PhpSessionsFine": "Apps können ihre Sitzungseinstellungen ändern.",
+  "Doctor.PhpSessionsBlocked": "{0}: In php.ini ist session.upload_progress.enabled eingeschaltet. PHP 8.5 und neuer verweigern dann jede Änderung, die eine App an ihren Sitzungseinstellungen vornimmt, sodass phpMyAdmin und andere Apps mit einer Fehlerseite abbrechen. Das Ausschalten beendet nur die Verfolgung des Upload-Fortschritts, die kaum eine App nutzt.",
+  "Doctor.FixPhpSessions": "Ausschalten",
+  "Doctor.PhpSessionsFixed": "session.upload_progress.enabled ist jetzt aus. phpMyAdmin erneut öffnen."
 }

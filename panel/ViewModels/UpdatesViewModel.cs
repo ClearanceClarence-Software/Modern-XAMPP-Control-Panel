@@ -49,6 +49,11 @@ public sealed class UpdatesViewModel : ObservableObject
     private string _nginxAction = Loc.T("Updates.Install");
     private NginxRelease? _nginxLatest;
     private string? _nginxVersion;
+    private string _phpMyAdminInstalled = "";
+    private string _phpMyAdminAvailable = Loc.T("Updates.Checking");
+    private string _phpMyAdminAction = Loc.T("Updates.Install");
+    private PhpMyAdminRelease? _phpMyAdminLatest;
+    private string? _phpMyAdminVersion;
 
     // The installed versions as numbers only; the *Installed properties are display text and may be translated.
     private string? _phpVersion;
@@ -173,6 +178,30 @@ public sealed class UpdatesViewModel : ObservableObject
     /// <summary>True once nginx.org has answered, so the nginx button can install.</summary>
     public bool CanInstallNginx => IsIdle && _nginxLatest is not null;
 
+    /// <summary>The installed phpMyAdmin, such as "phpMyAdmin 5.2.1" or "Not installed".</summary>
+    public string PhpMyAdminInstalled
+    {
+        get => _phpMyAdminInstalled;
+        private set => SetField(ref _phpMyAdminInstalled, value);
+    }
+
+    /// <summary>One line comparing the newest phpMyAdmin with the installed one, or why it can't.</summary>
+    public string PhpMyAdminAvailable
+    {
+        get => _phpMyAdminAvailable;
+        private set => SetField(ref _phpMyAdminAvailable, value);
+    }
+
+    /// <summary>The phpMyAdmin button's text: "Install", "Update to …" or "Reinstall".</summary>
+    public string PhpMyAdminAction
+    {
+        get => _phpMyAdminAction;
+        private set => SetField(ref _phpMyAdminAction, value);
+    }
+
+    /// <summary>True once phpmyadmin.net has answered, so the phpMyAdmin button can install.</summary>
+    public bool CanInstallPhpMyAdmin => IsIdle && _phpMyAdminLatest is not null;
+
     /// <summary>
     /// One line comparing the selected branch's newest build with the active PHP, or the feed's error.
     /// </summary>
@@ -237,6 +266,7 @@ public sealed class UpdatesViewModel : ObservableObject
                 OnPropertyChanged(nameof(IsIdle));
                 OnPropertyChanged(nameof(CanInstallMailpit));
                 OnPropertyChanged(nameof(CanInstallNginx));
+                OnPropertyChanged(nameof(CanInstallPhpMyAdmin));
             }
         }
     }
@@ -337,11 +367,21 @@ public sealed class UpdatesViewModel : ObservableObject
             _ => $"nginx {nginxVersion}",
         };
 
+        string? phpMyAdminVersion = PhpMyAdminUpdater.InstalledVersion(root);
+        _phpMyAdminVersion = phpMyAdminVersion;
+        PhpMyAdminInstalled = phpMyAdminVersion switch
+        {
+            null => Loc.T("Updates.NotInstalled"),
+            "?" => Loc.T("Updates.PhpMyAdminVersionUnknown"),
+            _ => $"phpMyAdmin {phpMyAdminVersion}",
+        };
+
         UpdatePhpAvailable();
         UpdateMariaAvailable();
         UpdateFileZillaAvailable();
         UpdateMailpitAvailable();
         UpdateNginxAvailable();
+        UpdatePhpMyAdminAvailable();
         MarkActiveUpdates();
 
         // After a switch to another series the row needs that series' newest release; a no-op when it is known.
@@ -534,6 +574,33 @@ public sealed class UpdatesViewModel : ObservableObject
         }
 
         RemoveNow(version);
+    }
+
+    /// <summary>Sets <see cref="PhpMyAdminAvailable"/> and the button text from the release phpmyadmin.net reported.</summary>
+    private void UpdatePhpMyAdminAvailable()
+    {
+        if (_phpMyAdminLatest is not { } latest)
+        {
+            return;
+        }
+
+        // One without its release mark counts as not current, so the button offers the update.
+        bool isInstalled = _phpMyAdminVersion is not null;
+        bool isCurrent = isInstalled
+            && _phpMyAdminVersion != "?"
+            && VersionUtil.Parse(_phpMyAdminVersion) >= VersionUtil.Parse(latest.Version);
+        PhpMyAdminAvailable = isCurrent
+            ? Loc.T("Updates.PhpMyAdminNewestYouHaveIt", latest.Version)
+            : Loc.T("Updates.PhpMyAdminIsAvailable", latest.Version);
+        if (!isInstalled)
+        {
+            PhpMyAdminAction = Loc.T("Updates.Install");
+        }
+        else
+        {
+            PhpMyAdminAction = isCurrent ? Loc.T("Updates.Reinstall") : Loc.T("Updates.UpdateTo", latest.Version);
+        }
+        OnPropertyChanged(nameof(CanInstallPhpMyAdmin));
     }
 
     /// <summary>Sets <see cref="NginxAvailable"/> and the button text from the release nginx.org reported.</summary>
@@ -839,12 +906,30 @@ public sealed class UpdatesViewModel : ObservableObject
         FileZillaAvailable = Loc.T("Updates.Checking");
         MailpitAvailable = Loc.T("Updates.Checking");
         NginxAvailable = Loc.T("Updates.Checking");
+        PhpMyAdminAvailable = Loc.T("Updates.Checking");
         await Task.WhenAll(
             LoadPhpAsync(),
             LoadMariaMajorsAsync(),
             LoadFileZillaLatestAsync(),
             LoadMailpitLatestAsync(),
-            LoadNginxLatestAsync());
+            LoadNginxLatestAsync(),
+            LoadPhpMyAdminLatestAsync());
+    }
+
+    /// <summary>Reads the newest phpMyAdmin from phpmyadmin.net.</summary>
+    private async Task LoadPhpMyAdminLatestAsync()
+    {
+        try
+        {
+            _phpMyAdminLatest = await PhpMyAdminUpdater.GetLatestAsync();
+            UpdatePhpMyAdminAvailable();
+        }
+        catch (Exception ex)
+        {
+            // An update check: whatever goes wrong with the network or the answer is shown in the line and the
+            // dialog stays usable.
+            PhpMyAdminAvailable = Loc.T("Updates.CouldntReachPhpMyAdmin", ex.Message);
+        }
     }
 
     /// <summary>Reads the newest stable nginx from nginx.org.</summary>
@@ -1085,6 +1170,16 @@ public sealed class UpdatesViewModel : ObservableObject
     /// <returns>A task that completes when the install has finished or failed.</returns>
     public Task InstallNginxAsync() =>
         _nginxLatest is { } release ? RunAsync(ctx => NginxUpdater.InstallAsync(ctx, release)) : Task.CompletedTask;
+
+    /// <summary>Downloads the newest phpMyAdmin into root\phpMyAdmin, keeping its settings and the old version.</summary>
+    /// <returns>A task that completes when the install has finished or failed.</returns>
+    public Task InstallPhpMyAdminAsync() =>
+        _phpMyAdminLatest is { } release
+            ? RunAsync(ctx => PhpMyAdminUpdater.InstallAsync(ctx, release))
+            : Task.CompletedTask;
+
+    /// <summary>Opens phpmyadmin.net in the configured browser.</summary>
+    public void OpenPhpMyAdminPage() => Shell.OpenUrl(PhpMyAdminUpdater.ProjectUrl, _main.Settings.Browser);
 
     /// <summary>Opens nginx.org in the configured browser.</summary>
     public void OpenNginxPage() => Shell.OpenUrl(NginxUpdater.ProjectUrl, _main.Settings.Browser);

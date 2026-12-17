@@ -333,6 +333,29 @@ public sealed class SitesTests
     }
 
     [Fact]
+    public void PhpMyAdmin_ParseVersionText_ReadsTheVersionAndBuildsTheZipAddress()
+    {
+        PhpMyAdminRelease? release = PhpMyAdminUpdater.ParseVersionText(
+            "5.2.3\n2025-10-08\nhttps://files.phpmyadmin.net/phpMyAdmin/5.2.3/phpMyAdmin-5.2.3-all-languages.zip\n");
+
+        Assert.NotNull(release);
+        Assert.Equal("5.2.3", release.Version);
+        Assert.Equal(
+            "https://files.phpmyadmin.net/phpMyAdmin/5.2.3/phpMyAdmin-5.2.3-all-languages.zip", release.ZipUrl);
+        Assert.Null(PhpMyAdminUpdater.ParseVersionText("<html>Not found</html>"));
+        Assert.Null(PhpMyAdminUpdater.ParseVersionText(""));
+    }
+
+    [Theory]
+    [InlineData("RELEASE-DATE-5.2.1", "5.2.1")]
+    [InlineData("release-date-6.0.0", "6.0.0")]
+    [InlineData("README", null)]
+    public void PhpMyAdmin_VersionOf_ReadsTheReleaseMark(string fileName, string? expected)
+    {
+        Assert.Equal(expected, PhpMyAdminUpdater.VersionOf(fileName));
+    }
+
+    [Fact]
     public void Nginx_ParseDownloadPage_PicksTheNewestStableRelease()
     {
         string page = "<a href=\"/download/nginx-1.29.4.zip\">nginx/Windows-1.29.4</a> "

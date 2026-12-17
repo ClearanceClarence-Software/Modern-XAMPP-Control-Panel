@@ -6,6 +6,7 @@ using XamppControl.Cms;
 using XamppControl.Core;
 using XamppControl.Databases;
 using XamppControl.Modules;
+using XamppControl.Php;
 using XamppControl.Sites;
 using XamppControl.Updates;
 using XamppControl.ViewModels;
@@ -54,6 +55,9 @@ public enum DoctorFix
 
     /// <summary>Make MySQL answer this PC only (<see cref="SecurityFixes.LimitMySqlToThisPcAsync"/>).</summary>
     LimitMySql,
+
+    /// <summary>Switch off the php.ini setting that stops apps from changing their sessions (<see cref="PhpSessionGuard"/>).</summary>
+    PhpSessions,
 }
 
 /// <summary>One line of the Doctor's report.</summary>
@@ -111,6 +115,10 @@ public static partial class DoctorChecks
         findings.AddRange(await Task.Run(() => CheckPorts(main)));
         findings.Add(await CheckApacheConfigAsync(main));
         findings.Add(await Task.Run(() => CheckMySqlData(main)));
+        if (await Task.Run(() => CheckPhpSessions(main)) is { } sessions)
+        {
+            findings.Add(sessions);
+        }
         if (main.Settings.Sites.Count > 0)
         {
             findings.Add(await Task.Run(() => CheckHosts(main.Settings.Sites)));
@@ -147,6 +155,39 @@ public static partial class DoctorChecks
     {
         Match match = RequiredPhpLine().Match(versionFile);
         return match.Success ? match.Groups["version"].Value : null;
+    }
+
+    /// <summary>The installed PHP builds whose php.ini stops apps from changing their session settings.</summary>
+    /// <param name="root">The XAMPP folder.</param>
+    /// <returns>The builds, the active one and those parked for single sites.</returns>
+    internal static List<InstalledVersion> PhpWithBlockedSessions(string root) =>
+        VersionStore.List(root, Component.Php)
+            .Where(php => PhpSessionGuard.Blocks(php.Path, php.Version))
+            .ToList();
+
+    /// <summary>
+    /// Whether apps can change their session settings: on PHP 8.5 and newer they cannot while php.ini has
+    /// session.upload_progress.enabled on, and phpMyAdmin then fails with an error page.
+    /// </summary>
+    /// <param name="main">The panel.</param>
+    /// <returns>The finding; null when no installed PHP is new enough for the question to come up.</returns>
+    private static DoctorFinding? CheckPhpSessions(MainViewModel main)
+    {
+        List<InstalledVersion> installed = VersionStore.List(main.Root, Component.Php);
+        if (!installed.Any(php => PhpSessionGuard.Applies(php.Version)))
+        {
+            return null;
+        }
+
+        string title = Loc.T("Doctor.PhpSessions");
+        List<InstalledVersion> blocked = PhpWithBlockedSessions(main.Root);
+        return blocked.Count == 0
+            ? new DoctorFinding(title, DoctorState.Ok, Loc.T("Doctor.PhpSessionsFine"))
+            : new DoctorFinding(
+                title,
+                DoctorState.Problem,
+                Loc.T("Doctor.PhpSessionsBlocked", string.Join(", ", blocked.Select(php => "PHP " + php.Version))),
+                DoctorFix.PhpSessions);
     }
 
     /// <summary>Whether the Visual C++ runtime the servers are built against is installed.</summary>
